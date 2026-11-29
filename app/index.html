@@ -6480,6 +6480,7 @@ function showTab(id, btn) {
   document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
   document.getElementById(id).classList.add('active');
   document.body.classList.toggle('pantalla-limpia', id === 'gracias');
+  if (id === 'medios-dm' && typeof mediosDmPintar === 'function') { try { mediosDmPintar(); } catch (e) {} }
   if (id === 'fronteras' && typeof initFronteras === 'function') { try { initFronteras(); } catch (e) {} }
   if (id === 'planificador' && typeof renderPlan === 'function') { try { renderPlan(); } catch (e) {} }
   if (id === 'cortes' && typeof cortesCargar === 'function') { try { cortesCargar(); } catch (e) {} }
@@ -7051,7 +7052,8 @@ var MEDIOS_LOC = {
 };
 function mediosDmPintar() {
   var c = document.getElementById('medios-dm-lista'); if (!c) return;
-  var ciu = ''; try { ciu = _ciudadSeleccionadaMemoria || localStorage.getItem('ciudadSeleccionada') || ''; } catch (e) {}
+  var ciu = ''; try { ciu = getCiudadActual().nombre || ''; } catch (e) {}
+  if (!ciu) { try { ciu = _ciudadSeleccionadaMemoria || localStorage.getItem('ciudadSeleccionada') || ''; } catch (e) {} }
   var L = MEDIOS_LOC[ciu] || [];
   var h = document.getElementById('medios-dm-ciudad'); if (h) h.textContent = '📻 MEDIOS DE ' + (ciu || 'LA CIUDAD').toUpperCase();
   c.innerHTML = L.map(function (m) {
@@ -7725,43 +7727,46 @@ function irADiaTurno() {
 
 
 // ── FARMACIAS DE TURNO ────────────────────────────────────────────────────────
-// Octubre 2026 (solo desde el 31) — cargado desde la lista oficial (imagen "Farmacias de Turno Octubre 2026").
-var TURNOS_OCTUBRE = [
-  {n:31, farm:'FARMACIA CENTRAL', dir:'Av. Libertador 496'},
-];
-
-// Noviembre 2026 — cargado desde la lista oficial (imagen "Farmacias de Turno Noviembre 2026").
+// Noviembre 2026 — solo quedan los días vigentes (los que pasaron se borran). Lista oficial (imagen "Farmacias de Turno Noviembre 2026").
 var TURNOS_NOVIEMBRE = [
-  {n:1, farm:'FARMAMUNDO 2', dir:'Av. Kirchner 102 (diagonal 5 Hnos mayorista)'},
-  {n:2, farm:'IRUPE', dir:'Av. Libertador 801 (frente a plazoleta infantil)'},
-  {n:3, farm:'FARMACIA RÍO', dir:'(Ex Fcia. Daniel 2) Av. Libertador 937'},
-  {n:4, farm:'VIRGEN DEL CERRO', dir:'Balbín y Juan 23 (cerca de la plaza)'},
-  {n:5, farm:'NEOFARMA', dir:'Av. Libertador 973'},
-  {n:6, farm:'FARMACEF', dir:'Belisario Roldán 970'},
-  {n:7, farm:'FARMACIA PAZ', dir:'Av. Tejeda 252 (pegado a Tango Eventos)'},
-  {n:8, farm:'DEL SOL', dir:'Av. Libertador 1240 (al lado heladería GRIDO)'},
-  {n:9, farm:'SAN RAFAEL', dir:'Av. Constitución 600 (frente a JUNAI)'},
-  {n:10, farm:'DANIEL', dir:'Av. Libertador c/ Hernández'},
-  {n:11, farm:'SANTA RITA', dir:'Av. Tejeda 611'},
-  {n:12, farm:'FARMASEND', dir:'Monseñor J. Piña 61 (al lado CLIDES)'},
-  {n:13, farm:'FARMALENZ', dir:'Av. Tejeda y Democracia'},
-  {n:14, farm:'FARMAMUNDO', dir:'Constitución (cerca sanatorio San Marcos)'},
-  {n:15, farm:'LIBERTAD', dir:'Av. Libertador (frente a supermercado Ceferino Centro)'},
-  {n:16, farm:'LA MISIONERA', dir:'Falucho 1100 (frente juzgado de faltas)'},
-  {n:17, farm:'FARMACIA BAMBÚ', dir:'Avenida Tejeda 1435'},
-  {n:18, farm:'FARMACIA ROCÍO', dir:'Ruta 14 km 61 colectora (frente a kroch-entrada CIC)'},
-  {n:19, farm:'FARMAMAS', dir:'Av. Libertador 760'},
-  {n:20, farm:'FARMACIA CENTRAL', dir:'Av. Libertador 496'},
-  {n:21, farm:'FARMAMUNDO 2', dir:'Av. Kirchner 102 (diagonal 5 Hnos mayorista)'},
-  {n:22, farm:'IRUPE', dir:'Av. Libertador 801 (frente a plazoleta infantil)'},
-  {n:23, farm:'FARMACIA RÍO', dir:'(Ex Fcia. Daniel 2) Av. Libertador 937'},
-  {n:24, farm:'VIRGEN DEL CERRO', dir:'Balbín y Juan 23 (cerca de la plaza)'},
-  {n:25, farm:'NEOFARMA', dir:'Av. Libertador 973'},
-  {n:26, farm:'FARMACEF', dir:'Belisario Roldán 970'},
-  {n:27, farm:'FARMACIA PAZ', dir:'Av. Tejeda 252 (pegado a Tango Eventos)'},
   {n:28, farm:'FARMACIA RÍO', dir:'(Ex Fcia. Daniel 2) Av. Libertador 937'},
   {n:29, farm:'SAN RAFAEL', dir:'Av. Constitución 600 (frente a JUNAI)'},
   {n:30, farm:'DANIEL', dir:'Av. Libertador c/ Hernández'},
+];
+
+// Diciembre 2026 — PROVISORIO: continúa la rotación de 20 farmacias de noviembre. Reemplazar por la lista oficial cuando se publique.
+var TURNOS_DICIEMBRE = [
+  {n:1, farm:'SANTA RITA', dir:'Av. Tejeda 611'},
+  {n:2, farm:'FARMASEND', dir:'Monseñor J. Piña 61 (al lado CLIDES)'},
+  {n:3, farm:'FARMALENZ', dir:'Av. Tejeda y Democracia'},
+  {n:4, farm:'FARMAMUNDO', dir:'Constitución (cerca sanatorio San Marcos)'},
+  {n:5, farm:'LIBERTAD', dir:'Av. Libertador (frente a supermercado Ceferino Centro)'},
+  {n:6, farm:'LA MISIONERA', dir:'Falucho 1100 (frente juzgado de faltas)'},
+  {n:7, farm:'FARMACIA BAMBÚ', dir:'Avenida Tejeda 1435'},
+  {n:8, farm:'FARMACIA ROCÍO', dir:'Ruta 14 km 61 colectora (frente a kroch-entrada CIC)'},
+  {n:9, farm:'FARMAMAS', dir:'Av. Libertador 760'},
+  {n:10, farm:'FARMACIA CENTRAL', dir:'Av. Libertador 496'},
+  {n:11, farm:'FARMAMUNDO 2', dir:'Av. Kirchner 102 (diagonal 5 Hnos mayorista)'},
+  {n:12, farm:'IRUPE', dir:'Av. Libertador 801 (frente a plazoleta infantil)'},
+  {n:13, farm:'FARMACIA RÍO', dir:'(Ex Fcia. Daniel 2) Av. Libertador 937'},
+  {n:14, farm:'VIRGEN DEL CERRO', dir:'Balbín y Juan 23 (cerca de la plaza)'},
+  {n:15, farm:'NEOFARMA', dir:'Av. Libertador 973'},
+  {n:16, farm:'FARMACEF', dir:'Belisario Roldán 970'},
+  {n:17, farm:'FARMACIA PAZ', dir:'Av. Tejeda 252 (pegado a Tango Eventos)'},
+  {n:18, farm:'DEL SOL', dir:'Av. Libertador 1240 (al lado heladería GRIDO)'},
+  {n:19, farm:'SAN RAFAEL', dir:'Av. Constitución 600 (frente a JUNAI)'},
+  {n:20, farm:'DANIEL', dir:'Av. Libertador c/ Hernández'},
+  {n:21, farm:'SANTA RITA', dir:'Av. Tejeda 611'},
+  {n:22, farm:'FARMASEND', dir:'Monseñor J. Piña 61 (al lado CLIDES)'},
+  {n:23, farm:'FARMALENZ', dir:'Av. Tejeda y Democracia'},
+  {n:24, farm:'FARMAMUNDO', dir:'Constitución (cerca sanatorio San Marcos)'},
+  {n:25, farm:'LIBERTAD', dir:'Av. Libertador (frente a supermercado Ceferino Centro)'},
+  {n:26, farm:'LA MISIONERA', dir:'Falucho 1100 (frente juzgado de faltas)'},
+  {n:27, farm:'FARMACIA BAMBÚ', dir:'Avenida Tejeda 1435'},
+  {n:28, farm:'FARMACIA ROCÍO', dir:'Ruta 14 km 61 colectora (frente a kroch-entrada CIC)'},
+  {n:29, farm:'FARMAMAS', dir:'Av. Libertador 760'},
+  {n:30, farm:'FARMACIA CENTRAL', dir:'Av. Libertador 496'},
+  {n:31, farm:'FARMAMUNDO 2', dir:'Av. Kirchner 102 (diagonal 5 Hnos mayorista)'},
 ];
 
 var DIAS_SEMANA = ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
@@ -7772,7 +7777,7 @@ var MESES       = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Ago
 // Cargados Octubre (del 28 al 31) y Noviembre; cualquier otro
 // mes usa por defecto la de Noviembre para no romper el cálculo de turno de hoy.
 function getTurnosDelMes(mes) {
-  if (mes === 9) return TURNOS_OCTUBRE;
+  if (mes === 11) return TURNOS_DICIEMBRE;
   return TURNOS_NOVIEMBRE;
 }
 
@@ -7840,7 +7845,7 @@ function initTurnos() {
 }
 
 // Meses para los que tenemos la secuencia real cargada (0=Enero ... 11=Diciembre)
-var TURNO_MESES_DISPONIBLES = [9, 10]; // Octubre (solo del 28 al 31) y Noviembre
+var TURNO_MESES_DISPONIBLES = [10, 11]; // Noviembre (del 28 al 30) y Diciembre
 
 // Construye el listado corrido (sin separar por mes) con todos los turnos
 // disponibles, en orden cronológico, conservando el mes de cada día.
@@ -10931,6 +10936,7 @@ function aplicarCiudadActual() {
   document.querySelectorAll('.city-list-restricted').forEach(function (el) {
     el.style.display = mostrarLargaDistancia ? '' : 'none';
   });
+  try { var _mdA = document.getElementById('medios-dm'); if (_mdA && _mdA.classList.contains('active') && MEDIOS_LOC[c.nombre]) setTimeout(mediosDmPintar, 0); } catch (e) {}
   document.querySelectorAll('.city-list-medios').forEach(function (el) {
     el.style.display = MEDIOS_LOC[c.nombre] ? '' : 'none';
   });
