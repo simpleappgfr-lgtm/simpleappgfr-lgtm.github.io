@@ -719,6 +719,26 @@ body.city-ext .solo-ar { display:none !important; }
 /* Pré-Cadastro Migratório (Brasil): solo en localidades de Misiones y de Brasil */
 body.city-nopc .solo-pc { display:none !important; }
 body.city-ext .solo-ext { display:block; }
+/* Cortes de rutas: solo para ciudades de Misiones */
+body.city-nomis .solo-mis { display:none !important; }
+#playas-brasil .pl-bar{display:flex;gap:8px;margin:0 0 10px;}
+#playas-brasil .pl-bar button{flex:1;background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:9px 6px;font-weight:800;font-size:12px;cursor:pointer;}
+#playas-mapa{position:relative;height:min(62vh,560px);min-height:320px;border-radius:14px;overflow:hidden;border:1px solid var(--border);}
+#playas-brasil .pl-ctr{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px;z-index:5;}
+#playas-brasil .pl-ctr button{width:38px;height:38px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:20px;font-weight:800;cursor:pointer;}
+#playas-brasil .pl-nota{position:absolute;left:8px;top:8px;font-size:10px;font-weight:700;color:#5b4a35;background:rgba(255,255,255,.8);border-radius:8px;padding:3px 7px;z-index:4;}
+#playas-chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0;}
+.playas-chip{background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:16px;padding:6px 10px;font-size:11.5px;font-weight:700;cursor:pointer;}
+.playas-chip.on{background:#e9a53d;color:#1a1405;border-color:#e9a53d;}
+#playas-card{display:none;background:var(--card);border:1px solid var(--border);border-left:4px solid #e9a53d;border-radius:12px;padding:12px;margin-top:6px;}
+#playas-card .pc-t{font-size:16px;font-weight:900;color:var(--text);}
+#playas-card .pc-e{font-size:11px;font-weight:700;color:var(--muted);margin:2px 0 8px;}
+#playas-card .pc-x{font-size:13px;line-height:1.45;color:var(--text);}
+#playas-card .pc-open{width:100%;margin-top:10px;background:linear-gradient(135deg,#2a4a7a,#1a3560);color:#fff;border:none;border-radius:10px;padding:12px 8px;font-weight:800;font-size:13px;cursor:pointer;}
+#playas-card .pc-b{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px;}
+#playas-card .pc-b button{background:#e9a53d;color:#1a1405;border:none;border-radius:10px;padding:9px 6px;font-weight:800;font-size:11.5px;cursor:pointer;}
+#playas-card .pc-n{font-size:9.5px;color:var(--muted);margin-top:8px;line-height:1.4;}
+
 .dp-tit { font-size:12.5px; font-weight:800; color:var(--verde3); margin:14px 0 8px 2px; }
 .dp-nota { font-size:9.5px; color:var(--muted); margin:-4px 0 8px 2px; line-height:1.4; }
 .dp-grid { display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-bottom:14px; }
@@ -788,6 +808,7 @@ body.modo-solo-noticias #footer-link-mapa { display:none !important; }
 #main-nav button[onclick*="showTab('rutas-misiones'"],
 #main-nav button[onclick*="showTab('rutas-argentina'"],
 #main-nav button[onclick*="showTab('rutas-brasil'"],
+#main-nav button[onclick*="showTab('playas-brasil'"],
 #main-nav button[onclick*="showTab('fronteras'"],
 #main-nav button[onclick*="showTab('planificador'"],
 #main-nav button[onclick*="showTab('navaja'"] { display:none !important; }
@@ -1624,7 +1645,7 @@ footer { background:var(--card); border-top:1px solid var(--border); padding:12p
 <div id="hdr-dropdown">
   <button onclick="hdrMenuGo('inicio')"><span class="hdr-dd-ic">🏠</span>Inicio</button>
   <button onclick="hdrMenuGo('emergencias')"><span class="hdr-dd-ic">🆘</span>Emergencia</button>
-  <button class="solo-ar modo-normal-only" onclick="hdrMenuGo('cortes')"><span class="hdr-dd-ic">🚧</span>Novedades de cortes de rutas</button>
+  <button class="solo-ar solo-mis modo-normal-only" onclick="hdrMenuGo('cortes')"><span class="hdr-dd-ic">🚧</span>Novedades de cortes de rutas</button>
   <button onclick="closeHdrMenu();abrirLinkFooterWiki()"><span class="hdr-dd-ic">📖</span>Wikipedia</button>
   <button onclick="closeHdrMenu();abrirLinkFooterMapa()"><span class="hdr-dd-ic">🗺️</span>Ver en mapa</button>
   <button onclick="closeHdrMenu();abrirLinkWaze()"><span class="hdr-dd-ic">🚙</span>Abrir en Waze</button>
@@ -1640,6 +1661,7 @@ footer { background:var(--card); border-top:1px solid var(--border); padding:12p
   <button onclick="hdrMenuGo('empresas')"><span class="hdr-dd-ic">🏪</span>Negocios</button>
   <button onclick="hdrMenuGo('gracias');graciasCargar();" class="solo-sanvicente"><span class="hdr-dd-ic">💚</span>Gracias a quienes nos ayudan</button>
   <button onclick="hdrMenuGo('calendario')"><span class="hdr-dd-ic">📆</span>Calendario</button>
+  <button onclick="hdrMenuGo('playas-brasil')"><span class="hdr-dd-ic">🏖️</span>Playas de Brasil</button>
   <button onclick="closeHdrMenu();irAJuegos()"><span class="hdr-dd-ic">🧩</span>Juegos</button>
   <button onclick="closeHdrMenu();activarModoSoloApps()"><span class="hdr-dd-ic">📲</span>Aplicaciones SimpleApp</button>
   <div class="hdr-dd-section-title">⚙️ Ajustes</div>
@@ -1703,6 +1725,9 @@ footer { background:var(--card); border-top:1px solid var(--border); padding:12p
 
       <button onclick="toggleMenuRutasBienvenida()" style="width:100%;background:linear-gradient(135deg,#6b4a10,#4a3308);color:#fff;border:none;border-radius:14px;padding:16px;margin-bottom:12px;font-family:'Barlow',sans-serif;font-weight:800;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;">
         🛣️ Rutas SimpleApp
+      </button>
+      <button onclick="elegirPlayasDesdeBienvenida()" style="width:100%;background:linear-gradient(135deg,#1f6f8b,#14506a);color:#fff;border:none;border-radius:14px;padding:16px;margin-bottom:12px;font-family:'Barlow',sans-serif;font-weight:800;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;">
+        🏖️ Playas de Brasil SimpleApp
       </button>
 
       <button onclick="mpAbrir()" style="width:100%;background:linear-gradient(135deg,#b8761d,#8a5510);color:#fff;border:none;border-radius:14px;padding:16px;margin-bottom:12px;font-family:'Barlow',sans-serif;font-weight:800;font-size:16px;cursor:pointer;">⭐ Armar mi pantalla</button>
@@ -1800,7 +1825,7 @@ footer { background:var(--card); border-top:1px solid var(--border); padding:12p
   <button type="button" class="nav-buscar" onclick="bsAbrir()">🔍 <span class="nav-label">Buscar</span></button>
   <button onclick="showTab('inicio',this)" class="active">🏠 <span class="nav-label">Inicio</span></button>
   <button onclick="showTab('emergencias',this)">🆘 <span class="nav-label">Emergencia</span></button>
-  <button class="solo-ar modo-normal-only" onclick="showTab('cortes',this)">🚧 <span class="nav-label">Cortes de rutas</span></button>
+  <button class="solo-ar solo-mis modo-normal-only" onclick="showTab('cortes',this)">🚧 <span class="nav-label">Cortes de rutas</span></button>
   <button onclick="showTab('farmacias',this)" class="city-only-sv" data-city-only="San Vicente"><svg class="nav-svg-ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 38 38" width="16" height="16" style="vertical-align:middle;margin-right:3px;"><circle cx="19" cy="19" r="19" fill="#0b3d1e"/><rect x="14" y="8" width="10" height="22" rx="3" fill="#2da653"/><rect x="8" y="14" width="22" height="10" rx="3" fill="#2da653"/></svg><span class="nav-label"> Farmacias</span></button>
   <button onclick="showTab('urbanos',this)" class="city-only-sv" data-city-only="San Vicente">🚍 <span class="nav-label">Urbanos</span></button>
   <button onclick="showTab('urbanos',this)" class="city-only" data-city="Posadas">🚍 <span class="nav-label">Urbanos</span></button>
@@ -1828,6 +1853,7 @@ footer { background:var(--card); border-top:1px solid var(--border); padding:12p
   <button onclick="showTab('rutas-misiones',this)">🛣️ <span class="nav-label">Rutas SimpleApp</span></button>
   <button onclick="showTab('rutas-argentina',this)">🇦🇷 <span class="nav-label">Rutas Argentina</span></button>
   <button onclick="showTab('rutas-brasil',this)">🇧🇷 <span class="nav-label">Rutas Brasil</span></button>
+  <button onclick="showTab('playas-brasil',this)">🏖️ <span class="nav-label">Playas de Brasil</span></button>
   <button onclick="showTab('fronteras',this)">🛂 <span class="nav-label">Fronteras SimpleApp</span></button>
   <button onclick="showTab('planificador',this)">🗓️ <span class="nav-label">Plan de Viaje SimpleApp</span></button>
   <button onclick="showTab('navaja',this)">🧰 <span class="nav-label">Navaja Suiza SimpleApp</span></button>
@@ -1843,6 +1869,12 @@ footer { background:var(--card); border-top:1px solid var(--border); padding:12p
     <div id="aviso-texto"></div>
   </div>
 
+
+  <a id="btn-volver-playas" class="ini-cortes city-list-playas" style="display:none;background:linear-gradient(135deg,#1f6f8b,#14506a);" onclick="showTab('playas-brasil',null)" role="button">
+    <span class="ini-cortes-ic">🏖️</span>
+    <span class="ini-cortes-tx"><b>Volver a Playas de Brasil</b><small>Mapa de la costa · elegí otra playa</small></span>
+    <span class="ini-cortes-fl">›</span>
+  </a>
 
   <!-- BUSCADOR -->
   <div class="search-wrap">
@@ -1861,7 +1893,7 @@ footer { background:var(--card); border-top:1px solid var(--border); padding:12p
     <span class="ini-cortes-fl">›</span>
   </a>
 
-  <a id="ini-cortes" class="ini-cortes solo-ar modo-normal-only" onclick="showTab('cortes',null)" role="button">
+  <a id="ini-cortes" class="ini-cortes solo-ar solo-mis modo-normal-only" onclick="showTab('cortes',null)" role="button">
     <span class="ini-cortes-ic">🚧</span>
     <span class="ini-cortes-tx"><b>Novedades de cortes de rutas</b><small>Rutas y puentes de Misiones · tocá para ver</small></span>
     <span class="ini-cortes-fl">›</span>
@@ -1962,6 +1994,12 @@ footer { background:var(--card); border-top:1px solid var(--border); padding:12p
     <div style="flex:1;"><div style="font-size:12px;font-weight:800;color:#fff;">Tiempo y Radar</div><div style="font-size:9.5px;color:#90caf9;">Pronóstico extendido y radar en vivo de <span id="clima-tyr-ciudad">tu ciudad</span></div></div>
     <div style="font-size:15px;color:#2a4a7a;">›</div>
   </div>
+  <div id="clima-meteored-card" onclick="abrirLink(document.getElementById('clima-link-meteored').href)" style="display:flex;align-items:center;gap:9px;background:linear-gradient(135deg,#0a1a30,#102545);border:1px solid #2a4a7a;border-radius:10px;padding:10px 12px;margin:-8px 0 16px;cursor:pointer;">
+    <div style="font-size:24px;">🌤️</div>
+    <div style="flex:1;"><div style="font-size:12px;font-weight:800;color:#fff;">Meteored</div><div id="clima-meteored-sub" style="font-size:9.5px;color:#90caf9;">Pronóstico del tiempo de tu ciudad</div></div>
+    <div style="font-size:15px;color:#2a4a7a;">›</div>
+  </div>
+  <a id="clima-link-meteored" href="https://www.meteored.com.ar/" onclick="return false;" style="display:none"></a>
 
   <!-- ALERTAS METEOROLÓGICAS DE BRASIL (INMET) -->
   <div id="alerta-br-card-wrap" style="display:none;background:linear-gradient(135deg,#241505,#3a2408);border:1px solid #6b4a1a;border-radius:12px;padding:11px 13px;margin-bottom:14px;">
@@ -2899,6 +2937,14 @@ footer { background:var(--card); border-top:1px solid var(--border); padding:12p
       </div>
     </a>
 
+    <a onclick="showTab('playas-brasil',null)" style="text-decoration:none;cursor:pointer;" class="link-util">
+      <div style="background:var(--card);border:1px solid var(--border);border-left:4px solid #2980b9;border-radius:10px;padding:11px 12px;display:flex;flex-direction:column;justify-content:space-between;gap:4px;height:100%;box-sizing:border-box;">
+        <div style="font-size:18px;">🏖️</div>
+        <div class="lu-titulo" style="font-size:12px;font-weight:800;color:var(--text);">Playas de Brasil SimpleApp</div>
+        <div class="lu-detalle" style="font-size:10px;color:var(--muted);">Mapa de la costa, sin conexión</div>
+      </div>
+    </a>
+
     <a onclick="showTab('fronteras',null)" style="text-decoration:none;cursor:pointer;" class="link-util">
       <div style="background:var(--card);border:1px solid var(--border);border-left:4px solid #2980b9;border-radius:10px;padding:11px 12px;display:flex;flex-direction:column;justify-content:space-between;gap:4px;height:100%;box-sizing:border-box;">
         <div style="font-size:18px;">🛂</div>
@@ -3441,6 +3487,15 @@ footer { background:var(--card); border-top:1px solid var(--border); padding:12p
           </div>
         </div>
       </a>
+      <a onclick="showTab('playas-brasil',null)" style="text-decoration:none;display:block;">
+        <div style="aspect-ratio:1;background:#e8f1f8;border:1px solid #b9d3e8;border-radius:20px;padding:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;box-shadow:0 3px 10px rgba(0,0,0,0.06);text-align:center;">
+          <div style="font-size:42px;width:76px;height:76px;background:#d3e5f3;border-radius:20px;display:flex;align-items:center;justify-content:center;">🏖️</div>
+          <div>
+            <div style="font-size:15px;font-weight:900;color:#1a5276;">Playas de Brasil SimpleApp</div>
+            <div style="font-size:10.5px;color:#5d86a8;margin-top:2px;">Mapa sin conexión</div>
+          </div>
+        </div>
+      </a>
       <a onclick="showTab('fronteras',null)" style="text-decoration:none;display:block;">
         <div style="aspect-ratio:1;background:#e8f1f8;border:1px solid #b9d3e8;border-radius:20px;padding:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;box-shadow:0 3px 10px rgba(0,0,0,0.06);text-align:center;">
           <div style="font-size:42px;width:76px;height:76px;background:#d3e5f3;border-radius:20px;display:flex;align-items:center;justify-content:center;">🛂</div>
@@ -3491,6 +3546,15 @@ footer { background:var(--card); border-top:1px solid var(--border); padding:12p
       <div>
         <div class="t" style="color:#90caf9;">Tiempo en <span id="clima-curio-ciudad">San Vicente</span></div>
         <div class="d">Pronóstico del tiempo y radar meteorológico para <span id="clima-curio-ciudad-sub">San Vicente, Misiones</span>.</div>
+      </div>
+    </div>
+  </a>
+  <a href="https://www.meteored.com.ar/" target="_blank" rel="noopener" id="clima-link-meteored-curio" style="text-decoration:none;display:block;">
+    <div class="curio-item" style="cursor:pointer;border-left-color:#2980b9;background:rgba(41,128,185,0.06);">
+      <div class="ic">🌤️</div>
+      <div>
+        <div class="t" style="color:#90caf9;">Meteored · <span id="clima-curio-meteored-ciudad">San Vicente</span></div>
+        <div class="d">Otro pronóstico del tiempo para tu ciudad.</div>
       </div>
     </div>
   </a>
@@ -4476,6 +4540,11 @@ footer { background:var(--card); border-top:1px solid var(--border); padding:12p
 
 <!-- ============ RUTAS DEL SUR DE BRASIL SIMPLEAPP ============ -->
 <div id="rutas-brasil" class="section">
+  <a class="ini-cortes pl-volver" style="display:none;background:linear-gradient(135deg,#1f6f8b,#14506a);animation:none;" onclick="showTab('playas-brasil',null)" role="button">
+    <span class="ini-cortes-ic">🏖️</span>
+    <span class="ini-cortes-tx"><b>Volver a Playas de Brasil</b><small>Mapa de la costa · elegí otra playa</small></span>
+    <span class="ini-cortes-fl">›</span>
+  </a>
   <div class="alert-banner red" id="rb-banner-offline" style="display:none;">
     <span class="ab-ic">📴</span>
     <span>Estás sin conexión: no vamos a poder abrir Google Maps hasta que vuelva la señal.</span>
@@ -4613,11 +4682,34 @@ footer { background:var(--card); border-top:1px solid var(--border); padding:12p
   </div>
 </div>
 
+<div id="playas-brasil" class="section">
+  <div class="hero-banner">
+    <div class="hb-city">PLAYAS DE BRASIL</div>
+    <div class="hb-sub">Elegí una playa en el mapa · el mapa funciona sin conexión</div>
+  </div>
+  <div class="pl-bar">
+    <button type="button" onclick="playasIr('rutas-brasil')">🇧🇷 Rutas Brasil</button>
+    <button type="button" onclick="playasIr('fronteras')">🛂 Fronteras</button>
+  </div>
+  <div id="playas-mapa">
+    <div class="pl-nota">Mapa simplificado sin conexión</div>
+    <div class="pl-ctr">
+      <button type="button" onclick="_playasZoom(0.6)">+</button>
+      <button type="button" onclick="_playasZoom(1/0.6)">−</button>
+      <button type="button" onclick="_playasVerTodo()" style="font-size:11px;">Todo</button>
+    </div>
+  </div>
+  <div id="playas-chips"></div>
+  <div id="playas-card"></div>
+</div>
+
 <div id="cortes" class="section">
   <div class="hero-banner">
     <div class="hb-city">NOVEDADES DE CORTES DE RUTAS</div>
     <div class="hb-sub">Rutas, puentes y balsas con cortes en Misiones</div>
   </div>
+  <div class="ct-grupo">⛴️ Balsas con posible corte</div>
+  <div id="ct-balsas" class="ct-balsas">Consultando la altura de los ríos…</div>
   <div id="ct-web-off" class="ct-aviso" style="display:none">📡 Sin conexión: esta sección se carga desde internet. Cuando tengas señal, volvé a entrar. Mientras tanto podés abrir los mapas desde los botones de abajo.</div>
   <iframe id="ct-web" class="ct-web" title="Novedades de cortes de rutas" data-src="https://simpleappgfr-lgtm.github.io/cortes/" referrerpolicy="no-referrer-when-downgrade"></iframe>
 
@@ -4697,6 +4789,11 @@ footer { background:var(--card); border-top:1px solid var(--border); padding:12p
 </div>
 
 <div id="fronteras" class="section">
+  <a class="ini-cortes pl-volver" style="display:none;background:linear-gradient(135deg,#1f6f8b,#14506a);animation:none;" onclick="showTab('playas-brasil',null)" role="button">
+    <span class="ini-cortes-ic">🏖️</span>
+    <span class="ini-cortes-tx"><b>Volver a Playas de Brasil</b><small>Mapa de la costa · elegí otra playa</small></span>
+    <span class="ini-cortes-fl">›</span>
+  </a>
 
 
   <div class="hero-banner">
@@ -6474,13 +6571,213 @@ footer { background:var(--card); border-top:1px solid var(--border); padding:12p
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script>
 // ===== NAVEGACIÓN =====
+var PLAYAS_GEO = {"W":700,"H":940.5,"L0":-53,"L1":-30,"B0":-31.4,"B1":-2.2,"br":"M-91.3 897.4L-91.3 838.5L-88.4 837.4L-88.1 835.4L-88.5 834.4L-86.5 833.3L-83.2 834.0L-82.7 835.3L-82.0 835.1L-81.0 832.6L-81.8 831.3L-84.2 830.2L-84.4 829.4L-81.7 828.1L-79.8 826.4L-79.3 825.4L-78.6 825.5L-78.4 826.3L-77.7 826.4L-76.3 824.1L-75.9 823.9L-75.3 824.3L-74.3 824.1L-72.7 822.2L-72.4 820.4L-71.2 820.1L-70.9 818.9L-70.4 818.4L-68.7 818.6L-66.9 816.5L-66.2 816.3L-64.5 817.2L-63.9 816.0L-62.9 815.8L-61.7 816.2L-62.1 815.1L-63.4 813.7L-62.8 813.5L-61.2 814.0L-60.4 813.9L-58.2 812.3L-57.7 809.7L-57.8 808.4L-56.1 808.0L-55.6 805.7L-54.9 805.1L-54.5 804.9L-54.6 805.8L-54.0 806.3L-51.4 805.9L-51.0 805.6L-50.7 804.3L-50.2 805.1L-49.5 804.6L-48.4 802.5L-47.8 802.6L-46.9 803.7L-44.1 802.7L-44.5 801.5L-44.0 801.0L-42.2 801.1L-41.8 802.6L-41.0 801.9L-41.0 800.5L-39.8 801.7L-39.2 801.7L-38.4 800.3L-37.5 800.0L-37.5 799.0L-35.9 795.3L-35.2 795.9L-35.2 796.6L-33.2 796.8L-30.9 794.3L-30.6 793.5L-29.3 793.5L-29.3 792.3L-29.0 792.1L-27.7 792.8L-26.9 791.1L-25.6 792.6L-25.2 792.4L-24.9 791.8L-25.2 790.9L-24.5 790.2L-24.4 788.3L-23.5 788.1L-21.6 783.8L-22.3 779.4L-22.9 779.3L-22.7 778.1L-23.6 777.3L-22.7 776.6L-22.5 776.0L-22.6 773.4L-22.1 771.6L-22.4 770.6L-21.7 770.0L-22.1 765.8L-20.1 761.8L-20.3 760.5L-22.3 757.3L-23.3 754.0L-25.4 751.8L-25.6 745.9L-26.9 744.1L-26.7 742.8L-27.7 740.5L-29.4 741.3L-29.7 739.7L-30.4 738.6L-31.4 738.2L-32.1 738.5L-32.9 737.8L-33.1 739.4L-33.8 739.1L-34.2 738.5L-33.8 736.0L-35.4 737.3L-37.0 737.2L-36.2 738.9L-37.8 738.7L-38.2 739.4L-39.1 738.0L-39.5 737.9L-40.3 738.0L-41.0 738.9L-42.2 738.7L-42.7 739.1L-42.8 740.2L-43.8 741.0L-43.7 742.1L-44.1 742.5L-44.4 740.9L-44.9 740.3L-46.0 739.7L-46.6 739.8L-47.1 738.6L-48.7 738.6L-48.5 736.9L-49.0 733.9L-48.6 732.7L-45.7 728.7L-45.1 726.5L-43.4 724.3L-44.5 721.7L-44.5 720.6L-42.8 713.3L-41.7 711.5L-40.3 706.9L-40.6 702.4L-38.4 697.8L-38.4 696.9L-39.1 695.1L-40.0 693.6L-40.6 690.8L-40.4 689.8L-37.8 687.5L-41.6 685.3L-43.9 682.5L-49.9 679.4L-51.7 680.7L-55.6 682.1L-57.6 683.2L-59.1 684.8L-62.2 685.5L-64.0 685.5L-65.9 686.4L-67.0 686.5L-73.0 685.1L-74.0 683.5L-74.4 677.0L-75.1 675.0L-77.0 672.7L-77.4 668.1L-76.5 666.2L-76.5 665.2L-77.9 662.9L-77.2 660.2L-77.9 657.5L-79.2 656.5L-78.9 654.8L-80.4 652.1L-80.1 650.4L-80.9 647.9L-80.9 646.7L-79.7 643.6L-80.0 642.5L-79.8 640.7L-80.0 640.3L-82.1 639.3L-82.9 638.4L-83.4 637.4L-84.0 632.6L-85.5 631.3L-87.0 629.3L-87.5 630.1L-89.9 629.6L-91.3 628.8L-91.3 629.1L-91.3 622.1L-91.3 629.4L-91.3 -91.3L-91.3 -86.7L-91.3 -91.3L95.2 -91.3L81.8 -91.3L80.6 -89.1L78.1 -87.7L77.1 -86.6L76.1 -83.9L72.8 -78.4L67.2 -72.1L65.4 -72.3L63.1 -71.7L61.5 -70.6L58.4 -66.0L54.7 -65.5L54.3 -64.9L52.8 -64.4L50.9 -64.6L52.3 -63.9L52.8 -63.1L53.2 -63.1L51.0 -60.4L49.6 -56.6L48.7 -55.1L47.4 -53.9L47.1 -52.1L45.0 -50.6L43.2 -51.0L44.0 -50.4L43.0 -50.0L44.1 -50.1L44.2 -50.4L44.7 -50.2L39.6 -44.2L39.2 -42.8L38.8 -40.3L39.2 -35.9L38.8 -35.3L36.5 -33.7L35.9 -32.8L33.3 -31.7L32.6 -31.1L33.0 -27.1L30.5 -24.5L27.8 -24.3L25.8 -24.9L24.5 -26.0L23.2 -26.0L21.8 -24.6L17.6 -23.5L16.0 -21.8L13.4 -20.7L11.6 -20.5L9.2 -19.7L8.8 -18.6L9.2 -18.3L12.3 -19.1L17.6 -19.3L20.0 -19.7L22.0 -20.8L22.9 -20.0L23.4 -18.2L22.5 -16.6L22.5 -15.4L22.9 -15.1L24.3 -15.5L24.4 -16.2L26.1 -17.6L28.1 -17.6L31.7 -18.5L40.5 -24.3L42.8 -24.7L46.8 -26.5L48.2 -27.7L48.7 -28.9L50.9 -29.5L50.2 -28.7L50.9 -28.8L52.2 -29.5L55.2 -32.8L60.8 -36.1L61.1 -36.9L60.5 -38.5L61.0 -38.9L61.5 -39.0L62.2 -38.1L62.8 -37.9L62.3 -38.6L62.6 -39.3L65.8 -39.2L66.4 -38.5L66.2 -35.6L65.9 -34.8L63.8 -32.9L62.2 -32.6L65.5 -30.5L66.4 -29.5L66.1 -25.3L66.8 -24.3L66.4 -23.3L68.3 -19.6L70.6 -17.4L71.4 -14.0L70.8 -13.3L70.3 -13.2L68.9 -14.0L69.7 -12.5L69.5 -11.5L68.2 -10.8L68.0 -9.7L67.3 -9.2L66.5 -9.3L64.5 -10.6L64.2 -9.8L65.4 -8.9L65.3 -8.1L65.6 -7.5L66.4 -7.1L66.4 -8.4L70.0 -8.9L70.1 -10.6L71.2 -12.1L72.7 -11.7L74.7 -8.9L76.0 -8.2L77.1 -8.3L77.2 -7.9L76.5 -6.7L77.9 -8.0L77.4 -6.6L78.6 -3.9L79.1 -5.0L79.7 -5.6L79.9 -6.9L81.8 -8.9L82.8 -9.3L83.7 -9.1L84.2 -9.3L86.4 -8.7L86.6 -9.7L87.2 -10.3L91.3 -11.5L93.4 -10.9L95.3 -9.5L95.3 -8.5L94.5 -7.2L95.6 -8.4L95.8 -6.6L94.7 -3.4L95.7 -4.7L97.0 -2.8L96.2 -5.9L96.3 -8.3L95.9 -9.1L96.5 -8.6L96.4 -7.6L97.0 -9.1L98.6 -9.2L99.7 -8.2L99.8 -9.0L100.3 -8.4L100.6 -8.9L101.2 -8.9L103.4 -7.1L103.7 -5.7L104.2 -6.3L103.7 -7.2L102.4 -8.9L102.1 -8.7L101.9 -9.3L103.5 -10.9L104.6 -11.1L105.4 -10.3L105.8 -12.3L107.0 -13.3L107.5 -13.3L107.7 -12.0L108.9 -12.8L108.8 -12.2L108.0 -11.4L107.9 -10.4L108.5 -9.7L110.5 -9.0L110.5 -7.9L109.7 -6.6L109.7 -6.3L110.2 -6.3L108.9 -4.9L108.8 -2.1L108.2 -0.5L107.4 0.1L106.5 1.8L106.5 3.3L104.9 6.5L105.1 9.7L103.3 12.3L101.1 13.7L100.8 14.3L101.5 14.5L102.8 14.3L105.7 13.1L106.1 11.4L107.0 10.9L107.2 10.1L108.3 8.9L108.4 6.0L108.8 5.1L111.6 0.1L112.6 -3.3L114.7 -7.7L117.3 -10.4L118.0 -13.2L120.3 -14.6L121.5 -15.8L122.8 -18.3L124.6 -18.7L125.8 -19.5L126.1 -19.3L125.0 -18.3L124.4 -16.1L123.3 -15.1L123.5 -14.6L123.1 -13.2L122.7 -12.6L121.4 -11.9L120.7 -10.8L121.7 -10.9L122.2 -11.7L123.9 -12.6L124.4 -13.9L125.3 -14.7L125.1 -15.6L126.2 -16.4L126.5 -17.0L127.4 -17.1L129.8 -21.4L130.9 -22.1L132.2 -24.8L132.6 -24.8L135.9 -18.8L136.3 -18.9L137.2 -17.7L138.4 -17.5L139.1 -16.4L139.3 -16.9L139.0 -18.6L137.6 -20.3L137.5 -21.0L138.6 -20.5L140.7 -21.0L142.3 -22.2L139.8 -22.6L138.3 -22.1L137.0 -22.5L136.8 -22.9L137.5 -28.0L138.9 -29.9L139.3 -29.5L139.2 -27.5L141.8 -26.9L142.9 -30.8L143.6 -31.5L144.6 -30.8L143.7 -32.0L143.7 -32.6L145.3 -33.1L143.8 -33.1L143.2 -34.9L143.3 -35.2L145.7 -35.4L146.4 -35.9L146.6 -36.9L147.3 -37.7L147.5 -39.1L147.9 -39.4L147.9 -41.3L147.3 -42.7L148.7 -44.9L151.0 -46.8L151.6 -45.8L151.5 -44.9L153.3 -43.2L153.8 -44.4L155.9 -45.8L156.2 -46.5L158.2 -46.0L157.5 -47.5L157.9 -49.8L159.0 -48.7L159.2 -47.6L160.6 -47.4L160.8 -45.3L160.0 -44.3L160.2 -43.9L162.8 -44.9L164.4 -46.4L165.0 -47.6L164.9 -49.4L166.3 -48.4L166.1 -47.9L167.8 -44.8L167.5 -43.7L170.2 -43.5L170.2 -42.6L170.7 -42.2L171.1 -43.5L170.7 -44.0L169.0 -45.8L168.4 -44.7L168.4 -48.0L168.5 -48.4L169.0 -48.5L168.6 -49.0L169.6 -49.3L170.4 -49.0L170.0 -48.3L170.2 -46.2L170.2 -46.9L170.7 -47.3L170.9 -46.5L171.4 -46.2L171.0 -46.9L171.2 -47.7L171.6 -47.8L172.7 -47.1L172.1 -48.5L172.6 -48.3L173.6 -49.0L174.2 -48.7L174.2 -47.3L174.9 -47.3L174.8 -46.4L175.5 -47.2L175.3 -48.1L176.6 -47.2L176.6 -46.4L176.2 -46.2L175.8 -46.6L175.0 -45.6L175.5 -45.2L176.2 -45.7L177.3 -45.4L177.7 -46.2L177.8 -44.8L176.7 -43.8L176.8 -43.6L177.6 -43.9L177.9 -43.7L178.3 -42.7L178.3 -44.4L178.8 -44.7L179.0 -44.1L179.4 -46.4L180.0 -46.8L180.3 -46.7L180.1 -44.1L180.2 -43.9L180.4 -44.3L180.7 -42.9L181.3 -42.9L180.2 -41.8L180.8 -40.6L181.3 -42.6L181.7 -43.1L182.2 -42.9L182.2 -43.9L183.0 -44.2L183.6 -45.8L183.9 -45.4L183.6 -43.1L184.0 -43.5L184.2 -43.4L184.2 -42.7L184.8 -42.7L184.4 -41.8L184.8 -42.0L185.0 -41.6L183.7 -40.6L183.7 -39.8L184.2 -39.5L184.1 -40.7L185.7 -40.9L185.7 -41.4L185.9 -41.2L185.9 -43.1L186.4 -42.2L187.3 -42.7L186.4 -43.3L187.6 -44.7L188.2 -44.9L187.8 -45.4L188.1 -45.3L188.8 -44.5L188.4 -44.4L188.8 -43.7L188.2 -43.5L188.3 -42.9L187.8 -42.5L188.2 -42.2L188.0 -41.6L189.0 -42.5L188.7 -40.6L189.2 -39.5L189.4 -40.0L189.1 -40.7L189.4 -41.2L189.6 -40.6L189.9 -40.7L190.1 -42.0L191.1 -40.6L191.1 -39.8L190.3 -38.3L191.8 -40.2L192.1 -41.9L192.7 -41.6L193.0 -40.7L193.8 -40.7L193.0 -42.2L193.1 -42.6L194.3 -42.2L194.9 -40.6L194.1 -39.7L194.0 -39.3L194.5 -39.2L194.2 -38.5L193.3 -38.2L193.0 -38.4L193.0 -38.9L192.7 -38.9L192.2 -38.2L190.6 -37.0L190.3 -35.9L191.1 -37.0L192.4 -37.6L194.7 -37.9L195.3 -37.4L196.0 -38.7L197.7 -40.1L200.0 -40.5L200.2 -39.8L198.4 -39.0L198.6 -38.5L198.2 -37.3L198.7 -37.0L198.4 -35.8L198.9 -35.6L198.6 -35.2L199.3 -35.2L199.8 -35.8L200.7 -35.3L201.3 -36.3L201.9 -36.3L202.2 -34.3L202.5 -35.5L203.2 -35.9L203.2 -33.3L203.9 -34.2L204.0 -35.6L205.5 -33.7L204.4 -35.6L205.0 -36.1L204.5 -37.0L205.4 -38.6L206.9 -39.3L207.8 -38.9L207.8 -37.9L207.3 -37.8L206.3 -36.2L207.0 -36.2L206.5 -35.8L206.7 -35.3L206.3 -34.8L206.6 -34.3L205.1 -31.0L206.3 -32.2L208.0 -32.0L208.6 -33.1L208.9 -32.7L208.6 -31.2L209.2 -32.1L209.3 -33.6L210.0 -34.3L211.1 -32.0L210.4 -31.6L210.1 -30.6L210.4 -30.1L210.9 -30.4L211.5 -31.6L211.9 -31.2L211.5 -30.1L212.1 -30.4L212.0 -32.0L212.5 -33.7L213.3 -33.4L213.3 -34.5L213.7 -34.9L214.2 -34.6L214.3 -33.9L213.8 -33.7L214.3 -33.3L213.7 -32.9L213.6 -32.2L214.6 -32.2L213.1 -31.9L213.0 -30.7L214.3 -30.1L214.6 -28.9L215.0 -29.2L214.8 -29.7L215.3 -29.9L215.4 -31.3L216.3 -33.8L217.1 -34.6L217.4 -34.5L217.4 -33.5L215.9 -31.3L215.9 -30.1L216.7 -31.6L216.6 -31.0L216.9 -30.4L216.1 -28.7L217.1 -29.5L217.1 -28.7L216.6 -27.9L217.2 -28.2L218.0 -29.4L218.0 -30.3L218.5 -28.5L217.9 -28.0L218.8 -26.6L218.5 -27.5L218.9 -28.2L219.3 -28.4L219.6 -28.1L220.0 -28.5L220.3 -30.1L220.7 -30.3L221.5 -32.5L222.2 -32.5L222.3 -31.6L221.2 -28.9L222.5 -30.4L222.8 -30.1L222.9 -28.7L223.6 -28.2L223.4 -27.6L223.7 -27.4L222.9 -25.4L224.0 -25.3L224.6 -25.7L224.9 -26.3L224.6 -27.9L224.9 -28.1L225.9 -28.0L225.3 -27.6L225.7 -27.5L225.7 -26.6L227.0 -28.3L227.3 -27.9L226.8 -27.7L226.8 -27.1L227.3 -27.2L226.8 -25.8L227.2 -26.0L227.5 -27.1L227.9 -25.8L227.3 -23.9L229.2 -25.9L229.5 -27.1L230.7 -27.6L229.8 -27.6L230.5 -27.8L231.0 -27.5L230.9 -25.9L229.1 -25.1L228.6 -22.9L228.8 -22.4L228.2 -22.6L227.0 -21.6L227.6 -21.8L227.7 -22.4L228.2 -22.2L228.4 -21.9L228.0 -21.2L228.5 -21.2L228.8 -21.6L229.4 -21.3L229.5 -19.9L229.8 -20.5L229.7 -22.7L230.6 -23.5L230.7 -23.0L230.3 -22.4L231.2 -23.0L232.7 -25.9L232.6 -26.8L233.5 -27.0L234.1 -26.6L234.4 -23.9L234.1 -24.1L233.1 -22.7L231.6 -21.8L231.7 -21.6L232.2 -22.1L232.8 -22.0L232.1 -20.2L231.2 -19.5L231.6 -18.9L231.7 -19.9L232.8 -19.5L233.1 -18.8L232.3 -15.1L232.8 -14.3L233.7 -13.8L234.9 -14.3L235.2 -14.6L235.1 -15.1L236.7 -16.1L235.8 -17.5L236.0 -18.9L237.3 -20.5L238.0 -20.5L238.5 -21.9L238.9 -21.9L239.2 -21.2L240.7 -22.4L241.0 -21.9L240.3 -21.8L241.1 -21.8L241.5 -23.5L241.8 -22.0L243.3 -21.6L243.6 -21.0L243.5 -20.6L242.9 -20.8L243.2 -20.3L244.5 -19.9L242.9 -18.9L242.9 -18.3L243.2 -18.8L244.5 -18.5L244.3 -18.9L244.8 -21.2L245.7 -21.6L245.5 -22.0L246.7 -22.6L247.5 -23.7L247.7 -23.6L248.0 -21.8L246.9 -21.2L246.1 -19.9L246.1 -18.3L244.8 -18.3L245.8 -17.4L246.0 -16.8L245.5 -16.6L246.1 -16.6L246.4 -17.8L246.9 -18.3L248.1 -17.0L248.7 -17.2L248.1 -17.4L248.0 -17.8L248.4 -19.3L248.9 -19.0L249.2 -17.4L249.4 -18.3L249.8 -17.7L249.2 -16.7L250.1 -15.7L249.4 -15.1L250.4 -14.5L248.9 -13.4L249.1 -13.2L250.3 -14.0L250.3 -15.1L251.3 -14.6L252.4 -14.7L252.0 -13.7L249.2 -11.8L251.6 -12.6L252.4 -11.8L253.3 -11.8L254.0 -13.7L254.0 -14.7L255.7 -13.8L254.9 -13.3L254.3 -11.2L253.8 -11.0L255.0 -11.4L255.7 -10.8L256.4 -11.8L256.8 -11.2L256.3 -10.6L256.6 -10.3L257.7 -11.3L258.0 -10.8L257.5 -10.2L255.9 -9.1L257.5 -9.4L258.3 -9.0L259.1 -6.5L258.4 -5.6L256.8 -5.7L255.1 -4.9L255.7 -4.7L257.4 -5.2L258.9 -5.0L258.9 -4.7L257.0 -3.5L255.5 -1.4L254.3 -1.3L255.7 -1.3L256.0 -1.0L253.9 1.0L252.4 1.1L252.8 2.0L251.1 1.6L249.5 2.6L248.9 2.4L249.4 2.8L252.1 2.0L252.6 3.0L253.7 2.1L253.8 2.9L252.3 5.1L252.0 6.2L252.2 6.4L252.4 5.8L253.7 4.8L253.7 6.7L254.0 7.0L253.9 6.3L254.4 5.3L254.0 3.9L254.7 2.2L256.1 0.9L257.1 0.5L257.4 -0.4L258.7 -1.6L259.8 -1.7L260.9 -1.1L261.8 -0.1L262.3 2.4L262.9 3.4L262.6 5.4L261.9 6.2L259.5 6.2L258.4 5.1L257.1 5.8L256.6 6.6L258.0 5.7L258.4 5.8L258.6 6.7L258.1 9.1L257.7 9.7L256.7 9.8L256.0 11.0L253.9 12.0L253.8 12.4L256.2 11.1L256.8 10.2L257.4 10.3L255.5 14.3L254.7 15.2L254.9 15.4L254.1 17.9L254.1 20.0L252.9 22.1L253.1 24.7L254.9 25.1L255.0 25.9L252.4 28.5L252.0 29.8L250.1 30.4L250.1 32.0L250.8 33.1L249.7 33.5L250.8 33.7L251.0 31.1L251.8 30.4L253.8 30.0L255.2 27.8L256.4 27.5L257.8 25.4L259.5 24.4L261.0 22.4L261.6 20.5L261.6 18.4L262.0 18.0L261.6 17.6L262.8 13.1L263.2 14.1L262.7 10.6L263.1 10.0L264.4 10.1L265.1 11.6L265.1 10.7L264.7 10.1L265.0 8.6L267.2 8.2L270.5 6.6L271.3 6.6L271.7 6.1L272.9 6.6L273.0 7.4L271.8 7.2L271.1 7.4L270.9 7.8L272.0 8.0L272.2 9.3L272.7 8.2L272.9 9.6L272.4 10.7L271.9 10.7L270.1 12.0L270.7 12.2L270.6 12.8L269.7 14.3L268.1 14.9L267.4 14.3L267.8 15.2L264.3 17.1L263.6 17.8L263.4 18.6L263.9 19.1L263.9 18.4L264.4 17.6L264.9 18.0L264.4 18.7L264.9 19.3L265.1 18.5L265.8 18.4L266.1 17.2L267.2 18.0L267.3 17.3L268.3 17.0L268.2 17.6L268.6 18.5L268.4 19.0L267.3 19.7L267.6 19.7L267.8 20.4L269.6 18.9L270.1 17.3L270.7 16.8L270.7 17.2L271.3 16.8L271.6 17.0L271.6 17.6L271.8 17.2L271.3 18.5L271.8 18.1L272.1 15.8L273.4 13.3L274.6 12.5L275.5 13.1L275.2 12.2L276.3 10.6L277.6 13.3L277.6 11.3L279.9 10.6L281.0 9.9L281.6 10.0L281.9 8.7L282.3 8.4L282.9 9.6L282.4 11.0L282.6 10.7L283.1 11.0L283.3 10.3L284.3 10.5L283.6 10.0L283.6 9.3L283.9 8.6L284.7 8.4L284.1 9.5L285.0 9.1L285.6 9.9L286.1 9.6L287.3 10.1L287.9 9.9L287.2 9.5L287.7 8.7L287.7 9.3L287.9 8.9L287.9 8.1L287.5 7.8L288.0 7.2L288.4 7.4L288.4 8.9L288.9 8.9L289.1 9.9L289.5 10.1L289.3 10.5L290.2 9.7L290.5 10.7L290.9 10.1L290.2 8.7L291.6 8.7L291.1 8.6L290.3 7.4L291.0 7.8L291.8 7.8L290.0 6.6L289.5 6.0L289.6 5.4L290.1 4.5L291.9 4.2L294.9 4.5L298.3 5.5L306.8 8.9L309.8 10.5L311.2 11.0L313.5 11.1L315.6 13.5L317.1 14.4L318.7 14.7L320.0 14.3L319.9 15.2L319.1 15.2L319.3 15.9L321.0 16.8L322.1 16.2L322.4 16.8L323.3 17.0L326.8 17.0L327.0 17.8L326.7 18.7L327.6 18.4L327.4 19.3L328.5 18.3L329.4 18.7L332.3 18.3L332.3 19.1L332.7 18.9L334.1 19.0L334.3 18.6L336.5 19.4L336.7 17.5L336.0 17.6L334.3 16.5L334.5 16.0L339.7 16.1L340.3 16.2L339.6 17.2L340.6 16.6L341.5 17.7L345.0 20.0L345.2 20.4L344.3 20.0L344.5 20.4L344.0 20.2L344.3 20.6L345.0 20.7L345.4 20.4L345.7 20.9L346.9 21.4L349.5 21.5L351.0 21.0L351.6 21.5L351.2 22.2L351.7 22.2L351.4 22.6L352.1 22.4L351.8 21.8L352.3 21.6L354.9 22.0L355.3 22.6L354.8 22.9L356.0 23.7L356.3 23.3L357.8 24.8L357.8 23.6L357.1 22.2L356.5 21.4L355.6 21.4L357.4 20.6L361.0 20.9L362.7 21.9L362.1 20.6L368.2 20.6L368.6 20.2L369.8 20.1L370.4 20.8L372.7 19.5L378.0 19.1L380.1 18.3L380.5 17.8L383.4 18.5L387.3 18.5L389.9 18.9L391.3 19.7L392.0 19.1L394.1 19.7L396.0 19.7L398.6 21.4L399.9 21.8L401.5 23.4L403.5 24.5L404.0 25.0L403.8 25.4L404.7 25.6L404.4 25.1L404.8 24.9L407.2 25.6L407.5 26.2L411.3 28.8L414.0 30.0L415.2 30.0L417.8 31.4L418.2 32.0L421.0 34.2L422.6 34.6L423.6 35.9L426.5 36.4L427.8 37.9L428.7 39.8L429.2 39.6L430.4 40.6L432.0 41.1L433.3 42.6L435.4 43.8L436.5 45.0L440.5 46.3L441.5 46.4L441.9 45.6L444.0 48.6L445.0 50.9L447.1 52.7L448.8 53.7L453.2 59.7L455.6 62.1L461.0 66.3L463.5 67.0L465.3 70.6L467.1 72.5L468.5 73.4L470.7 74.3L471.3 73.9L472.1 74.1L478.1 76.8L480.0 80.6L481.4 82.7L482.8 83.3L484.0 83.0L485.4 83.5L487.5 83.3L490.0 83.5L492.5 85.6L493.3 87.0L496.2 87.7L496.2 88.1L498.9 88.3L500.8 89.3L501.4 88.6L499.7 87.9L500.8 88.1L504.5 87.9L508.8 88.6L509.5 88.3L508.5 88.1L513.9 88.2L517.4 86.9L530.1 89.0L532.3 89.8L536.0 92.9L536.8 94.6L537.0 96.0L538.1 97.1L539.9 100.2L540.3 102.1L541.0 103.2L540.8 103.4L541.9 106.5L541.9 108.6L542.6 109.7L542.6 111.2L543.4 112.5L543.3 113.6L544.6 115.5L544.4 117.8L544.8 118.0L545.0 121.7L544.2 121.0L543.2 122.6L543.7 122.8L544.9 121.8L545.7 122.9L546.7 123.2L547.0 126.2L547.5 127.1L548.1 127.5L548.7 129.2L549.1 132.4L548.8 134.9L549.8 137.6L549.5 139.4L550.7 143.1L552.1 144.0L552.1 145.5L551.4 146.8L551.5 147.9L551.1 149.2L550.6 149.5L550.2 149.2L550.6 149.8L550.4 150.6L552.1 148.8L552.8 146.4L552.7 145.8L553.2 146.2L553.0 150.6L554.0 151.5L554.1 152.0L553.8 153.0L553.8 158.0L553.5 160.2L553.8 162.4L553.4 163.5L551.1 163.2L550.0 163.7L552.8 163.9L553.7 165.7L553.0 167.5L552.7 166.4L552.5 167.2L551.6 165.6L551.9 168.2L551.3 168.3L550.6 169.1L551.5 168.5L551.9 168.6L551.1 170.0L551.1 171.3L552.5 171.9L552.5 173.8L552.9 172.9L553.6 174.4L553.6 175.2L552.4 179.4L551.9 179.5L550.5 178.4L550.0 178.4L550.9 179.2L551.0 180.2L551.3 180.5L551.5 180.1L550.9 182.8L549.6 185.7L549.6 188.1L547.0 195.0L545.4 198.2L545.2 200.1L544.0 202.1L543.3 205.4L538.6 214.1L535.8 217.5L533.1 219.4L532.8 220.6L530.1 224.5L527.8 225.9L526.6 228.9L524.9 229.2L524.1 229.7L525.1 227.9L524.3 226.6L523.5 226.1L523.1 226.7L523.7 227.9L523.7 229.0L521.7 230.7L520.2 227.8L520.3 227.3L519.2 226.6L518.5 226.9L520.2 228.4L521.3 231.4L521.6 231.5L521.8 230.9L522.9 230.8L523.6 230.3L521.6 232.6L520.9 234.5L519.0 236.3L516.3 240.9L514.7 241.8L513.1 243.9L508.9 247.6L508.6 248.1L508.5 249.8L504.9 254.5L499.8 255.9L499.2 256.6L494.0 259.8L489.9 262.8L487.6 266.4L485.8 268.3L485.4 269.9L482.7 273.8L482.6 272.7L482.0 272.1L481.6 272.5L480.8 271.2L479.0 270.4L478.5 270.6L479.1 272.1L479.7 272.1L480.9 272.7L480.4 272.7L480.4 273.2L481.1 273.3L481.4 273.0L481.9 273.3L481.9 275.2L482.4 275.7L480.2 277.0L479.7 278.0L478.9 278.5L476.9 283.0L475.1 283.2L475.3 282.4L474.7 282.3L475.8 280.8L476.3 279.3L478.6 277.6L478.2 277.2L477.9 275.9L477.7 277.4L476.5 275.6L476.3 276.3L477.2 277.7L477.2 278.3L476.3 277.6L476.7 278.9L476.0 279.1L475.4 279.8L474.3 282.5L473.9 282.5L473.5 280.8L473.2 281.4L472.6 281.0L473.2 282.4L474.9 283.5L474.6 284.5L473.8 285.2L472.0 285.9L472.5 286.1L474.3 285.5L475.5 284.2L476.0 284.0L475.8 284.6L473.7 287.6L471.4 292.4L471.3 293.5L470.3 294.9L467.0 302.5L465.1 305.2L463.0 309.2L455.0 321.0L454.3 321.3L446.2 330.6L443.8 331.3L443.3 331.9L441.0 332.8L440.3 332.7L440.2 332.2L441.4 329.6L441.7 329.5L441.9 330.1L441.6 328.4L442.1 327.5L441.2 326.0L441.1 323.5L440.0 323.4L439.1 322.9L438.1 323.2L437.5 322.9L436.8 320.8L435.4 320.1L435.5 318.7L434.7 319.8L434.5 321.8L433.6 323.2L434.1 323.9L432.8 326.1L432.0 327.0L431.4 327.1L430.8 326.7L430.2 325.7L429.7 323.0L430.7 322.0L430.3 321.3L430.2 321.8L429.2 322.6L428.8 323.7L428.4 323.9L429.2 325.4L429.9 325.7L430.1 327.0L430.5 327.5L431.3 328.0L432.3 327.4L432.6 328.2L433.2 327.9L434.5 328.2L433.6 329.4L433.5 331.1L432.2 332.9L429.2 334.7L429.6 336.0L432.0 336.6L431.9 336.9L430.5 337.4L427.7 339.8L426.9 342.3L427.5 343.8L427.2 344.0L425.8 343.4L424.9 343.6L424.9 342.5L424.0 345.9L424.3 346.9L423.4 348.2L423.5 350.2L423.3 350.7L422.6 350.9L423.4 351.0L423.8 350.6L423.8 348.3L424.3 347.6L425.0 347.3L425.7 347.7L426.3 348.9L426.1 350.5L427.0 353.2L426.3 355.1L426.3 357.5L426.7 358.3L426.1 358.3L425.2 357.6L424.3 355.7L423.4 355.3L423.3 354.4L422.0 354.3L421.6 355.2L421.7 355.4L422.6 354.8L422.6 355.8L424.3 356.9L425.1 358.4L426.2 358.8L426.3 359.1L425.8 359.7L424.1 359.3L423.9 360.1L424.2 361.4L425.4 362.0L426.2 363.0L426.2 364.4L426.7 365.4L426.4 365.7L425.3 365.9L424.4 365.3L424.0 365.9L424.3 366.5L423.9 367.1L423.9 367.9L424.9 368.9L424.2 366.9L427.4 365.5L426.9 364.3L426.9 363.0L427.6 362.6L427.4 362.0L426.7 361.8L426.9 361.4L426.5 361.6L426.4 361.2L427.2 360.2L428.0 360.0L428.2 360.2L428.4 363.6L427.7 366.7L426.3 370.6L426.6 372.9L425.9 374.3L425.9 376.5L425.3 378.0L424.1 384.6L424.4 387.1L425.1 388.4L424.4 388.9L425.4 389.0L426.1 402.2L426.7 405.1L428.4 417.4L430.3 421.8L429.2 423.9L427.8 428.6L427.4 432.2L425.9 435.2L425.8 437.9L424.4 440.3L423.3 447.3L422.0 451.9L422.0 453.6L422.4 454.8L421.6 456.6L420.9 460.6L419.7 463.4L419.5 467.6L419.7 470.4L420.5 472.6L420.4 476.7L421.9 479.8L421.6 480.9L418.2 484.4L417.7 485.8L416.5 486.6L414.4 487.0L412.4 488.4L407.1 496.3L406.0 498.9L404.0 506.7L403.4 512.0L403.5 519.0L404.8 529.9L404.7 534.3L402.2 541.6L400.6 543.4L397.1 545.0L394.8 546.9L392.6 552.3L390.9 553.2L391.5 553.2L391.7 553.6L391.2 555.2L390.2 555.9L390.7 557.6L389.8 560.7L388.6 563.2L388.3 563.5L387.6 563.0L386.9 563.6L386.6 563.4L386.5 562.0L384.4 562.0L385.0 562.8L384.2 563.2L384.6 563.6L384.5 565.0L385.8 565.0L385.7 565.5L387.1 564.7L387.7 564.9L386.4 566.5L386.2 568.0L385.4 569.3L385.1 570.7L382.9 574.5L382.4 574.9L381.9 574.5L381.1 575.2L379.7 577.7L378.5 579.0L377.8 580.6L377.1 580.7L376.5 581.8L376.1 580.7L375.8 580.7L372.6 582.5L371.3 584.7L370.8 588.2L366.7 594.8L366.2 595.9L366.3 598.9L363.7 602.3L363.1 604.1L363.4 605.3L364.7 606.9L364.5 610.5L365.0 613.9L366.2 618.0L366.0 619.3L365.4 620.1L357.8 624.5L351.0 626.4L345.0 629.0L341.8 631.4L341.4 632.5L339.8 633.5L337.4 636.4L335.8 637.3L334.9 639.8L335.0 642.8L336.8 645.0L337.7 644.2L338.7 643.9L338.7 644.4L338.1 645.4L337.5 645.3L336.4 646.4L335.1 646.9L334.9 648.5L334.1 648.7L333.8 649.7L334.1 650.8L334.6 650.5L334.7 650.9L334.3 652.0L333.0 651.1L318.6 650.5L314.4 650.9L313.6 651.6L308.5 651.9L303.3 651.8L302.1 650.9L301.6 651.1L300.4 650.0L301.2 650.2L301.6 649.9L301.4 649.4L300.4 649.2L300.5 648.8L301.3 647.2L303.3 645.2L302.7 645.3L302.5 644.9L303.6 643.9L303.6 642.0L302.0 641.6L301.2 642.5L299.7 642.6L297.8 643.9L296.1 644.3L296.1 645.7L297.0 647.5L297.6 647.0L297.8 647.6L298.3 648.0L297.9 648.2L299.4 649.2L299.4 650.7L299.7 650.5L299.7 651.0L299.2 651.6L297.6 652.5L290.7 653.3L287.9 654.3L287.3 654.9L286.7 654.3L285.5 654.0L276.0 655.0L274.3 655.9L273.8 655.7L273.9 654.3L275.4 654.0L276.8 654.5L277.2 653.4L277.9 654.0L281.5 654.3L283.9 653.9L285.9 652.9L284.7 652.6L283.9 651.9L282.9 651.8L282.0 650.6L279.9 650.4L279.7 649.7L278.0 649.6L278.5 649.1L273.8 650.6L273.0 651.7L272.4 651.8L272.8 650.8L272.7 650.5L272.2 650.6L271.5 652.2L270.4 653.4L269.3 653.6L268.3 654.3L268.0 653.8L267.2 654.3L266.6 654.2L266.6 653.0L266.3 652.5L265.7 652.5L264.8 653.1L264.7 652.5L263.9 653.1L263.1 652.6L263.1 652.2L264.4 651.7L263.9 650.7L264.2 650.2L264.0 650.1L263.0 650.0L263.2 650.5L262.6 651.4L262.3 650.6L261.8 650.9L261.4 650.6L260.5 652.0L260.6 652.5L260.0 653.0L257.7 653.5L255.6 654.5L255.7 653.8L253.9 654.1L252.6 656.2L252.8 656.9L252.2 658.8L252.4 659.7L254.3 658.8L254.8 659.1L253.4 660.2L253.3 660.9L253.9 660.3L254.9 660.4L254.1 661.4L254.0 662.1L255.7 660.4L257.0 660.2L256.3 660.9L256.9 661.4L258.4 661.7L258.6 662.5L258.0 662.3L256.1 664.3L253.4 663.8L251.7 664.3L251.6 664.8L251.2 664.9L250.1 665.2L249.5 664.9L248.8 665.4L248.2 665.4L247.5 664.5L246.6 664.7L246.8 663.9L245.9 664.2L244.4 665.3L244.1 665.9L242.6 666.5L242.2 666.1L242.0 666.8L243.2 667.9L242.0 668.4L241.3 669.7L240.7 669.0L240.8 669.7L239.0 668.8L239.0 670.2L237.4 670.0L236.9 670.7L237.4 671.6L235.8 672.2L234.6 671.6L231.7 673.3L230.9 673.1L230.3 674.7L230.6 676.2L231.4 676.5L231.1 677.7L231.5 679.3L231.1 679.9L228.0 680.4L226.6 679.2L224.7 679.3L224.2 678.8L221.6 678.2L219.6 678.2L218.4 677.7L214.4 678.4L212.8 679.2L212.2 680.1L211.2 680.0L208.9 680.9L208.6 680.6L207.6 682.2L205.8 682.9L205.8 683.2L207.0 683.1L208.6 681.5L209.7 681.3L208.1 683.2L208.0 685.3L207.4 685.7L206.7 685.2L205.9 685.4L204.3 686.5L203.4 686.4L203.6 685.9L204.6 685.3L204.0 683.3L203.7 683.0L202.1 682.6L202.1 681.8L201.3 681.7L201.2 682.7L200.6 683.1L200.6 683.6L199.3 683.4L200.5 685.3L201.8 685.6L201.8 686.4L201.3 686.8L200.7 686.2L195.0 688.9L184.6 694.9L182.9 696.9L182.3 698.4L182.6 699.5L182.2 700.0L181.1 700.1L181.1 699.4L180.4 700.8L178.4 702.2L177.1 703.6L169.1 708.5L167.5 709.0L166.4 708.8L166.2 709.3L163.3 711.1L157.0 716.2L155.4 718.0L154.2 720.4L153.3 721.0L151.9 720.8L152.1 720.2L153.3 720.0L153.0 719.6L151.7 719.6L151.2 721.0L150.6 720.5L150.6 721.1L151.2 721.4L153.7 722.0L154.8 721.3L155.6 721.2L154.6 724.6L153.7 726.1L151.6 726.9L150.1 728.7L149.4 730.2L147.1 731.7L145.8 734.7L144.8 734.4L144.6 733.7L145.5 730.6L148.3 728.7L147.9 728.3L146.9 729.1L145.5 729.2L144.6 730.0L143.5 729.0L143.6 729.9L143.2 730.8L142.1 731.3L142.5 730.2L142.1 730.4L142.0 730.0L142.3 727.0L140.9 728.4L141.4 729.0L141.0 729.5L139.8 728.8L139.0 727.4L139.0 728.1L138.3 727.7L139.1 730.2L137.0 730.4L137.0 730.7L138.7 731.0L139.0 731.3L138.2 732.1L139.0 732.0L139.5 733.1L139.4 733.7L138.6 733.9L138.1 735.2L137.8 735.3L137.0 735.0L136.5 734.3L135.8 734.6L135.2 734.3L134.7 734.8L133.2 734.4L131.3 733.2L129.6 731.1L130.3 733.7L131.3 734.9L131.2 735.2L130.0 735.0L130.6 736.0L133.3 736.0L133.1 736.5L132.6 736.2L132.3 736.7L133.1 736.9L133.7 737.6L134.1 737.0L136.3 736.6L137.9 737.6L136.8 738.5L137.5 738.8L138.3 737.8L139.8 738.0L140.4 737.6L141.2 738.5L139.0 740.2L136.5 745.2L135.9 747.6L135.2 747.6L134.4 746.8L134.6 746.2L133.3 746.8L134.2 747.2L134.4 748.1L132.3 747.8L129.6 748.0L128.8 748.5L128.9 749.2L129.6 748.7L134.6 748.7L135.0 748.4L135.3 749.3L134.4 752.8L133.5 754.4L134.4 758.3L134.2 759.3L132.9 759.6L131.9 761.0L129.8 760.6L128.7 756.5L128.1 755.1L127.9 755.3L128.4 756.9L128.1 757.9L128.8 758.6L129.1 759.9L129.1 761.5L128.5 761.9L129.1 762.9L128.4 762.9L127.9 763.3L129.7 763.8L130.2 764.7L132.4 765.8L132.9 767.2L133.6 767.9L132.0 771.9L131.3 775.5L131.8 778.1L133.1 779.2L134.2 778.9L134.6 779.4L133.1 782.0L133.1 783.5L133.5 784.2L133.3 786.4L134.7 787.6L133.7 790.6L134.5 792.4L135.4 792.4L135.9 791.5L136.5 791.2L137.0 792.1L137.7 792.3L137.0 793.0L137.3 793.8L137.1 794.4L136.3 794.6L136.0 794.2L136.6 793.8L135.7 793.3L133.7 794.6L133.3 795.4L133.6 797.5L134.7 797.7L135.0 798.2L135.4 800.2L134.9 799.6L134.5 801.3L133.1 802.0L132.4 803.4L133.6 806.2L134.5 806.7L134.4 808.0L134.1 807.6L132.4 809.2L133.0 810.3L133.1 811.7L133.7 812.8L133.1 813.4L134.5 814.9L134.7 815.6L134.2 815.9L134.3 816.3L134.9 816.5L133.7 819.0L133.4 821.0L134.0 822.8L132.9 825.0L132.2 828.7L132.9 829.3L131.2 830.9L131.0 833.2L129.9 834.6L128.9 837.1L129.0 838.2L128.4 838.2L127.7 837.0L128.0 834.1L126.3 832.5L125.8 832.4L125.6 833.3L126.0 834.5L125.6 835.8L125.7 836.1L126.6 836.1L126.2 837.8L128.1 839.3L129.4 839.0L128.9 840.1L127.4 842.4L125.3 842.9L123.5 843.7L111.3 853.3L104.9 860.4L97.0 871.4L95.6 874.4L93.3 878.1L91.3 882.7L89.9 884.4L81.7 907.2L73.3 921.7L69.3 927.8L66.1 931.3L64.4 934.1L59.8 939.7L56.3 943.4L43.7 954.0L34.6 959.5L28.1 968.0L27.9 967.2L29.3 963.0L28.7 961.5L30.1 960.2L29.6 959.1L27.8 956.9L27.8 955.8L29.0 955.1L30.4 955.6L32.8 957.2L34.1 957.3L35.5 956.7L36.1 955.8L35.5 954.8L39.4 954.5L40.6 953.7L43.8 950.0L44.2 949.1L45.3 948.2L45.6 946.7L47.0 948.2L47.3 948.1L46.8 945.4L48.1 943.5L48.3 944.7L49.4 945.0L50.7 944.7L53.4 942.8L55.4 939.1L56.1 936.5L56.2 933.8L55.5 931.5L56.2 928.7L57.9 929.1L60.4 928.5L60.8 931.0L61.6 930.9L62.0 929.9L62.8 929.4L62.7 929.0L61.7 928.9L61.2 927.9L62.1 925.1L62.2 923.5L61.5 922.5L63.5 922.5L66.4 920.3L68.2 919.7L69.1 918.9L70.2 916.6L70.6 913.6L70.3 907.3L69.2 903.7L70.1 903.3L71.7 904.8L71.5 906.4L72.8 908.0L74.1 906.8L73.9 905.3L75.0 902.2L74.9 900.3L74.7 899.8L73.4 898.9L72.6 897.5L71.9 897.4L70.7 898.6L70.6 899.0L71.4 899.8L70.8 901.1L67.6 901.2L67.1 901.6L67.0 902.3L63.5 902.1L63.0 904.3L63.4 906.3L59.9 904.2L59.7 902.9L60.5 901.4L60.2 900.2L59.8 900.0L59.2 900.3L59.1 899.5L58.5 899.3L57.1 899.9L55.5 898.9L55.4 898.0L53.8 897.6L54.3 896.4L54.2 895.8L53.2 894.8L53.6 892.3L53.0 892.6L52.9 891.4L52.2 891.2L52.2 892.1L51.6 893.4L52.0 893.9L51.3 896.4L51.6 897.5L50.9 898.9L52.3 898.7L52.8 899.6L52.0 900.5L53.6 902.0L54.6 901.0L55.2 903.6L55.8 903.7L57.4 903.1L58.1 903.3L57.7 904.8L56.7 905.3L55.9 904.9L54.7 905.0L53.2 907.3L52.0 913.0L52.8 916.9L52.7 918.5L52.3 919.1L51.8 919.0L51.3 918.2L52.1 918.0L51.0 913.6L50.0 913.3L49.4 913.6L49.3 918.4L49.9 921.1L49.8 922.0L49.6 922.3L47.0 922.3L46.3 923.5L46.1 925.1L46.1 926.7L46.5 928.2L47.4 929.1L41.9 931.1L41.3 932.2L41.0 933.6L41.5 935.4L40.1 935.2L38.5 935.8L35.9 935.9L34.8 937.3L32.8 937.2L32.3 937.9L31.5 938.1L32.2 939.1L30.5 940.8L30.3 945.5L30.9 946.7L30.2 949.3L29.2 946.6L28.2 946.0L27.9 946.2L27.6 946.8L27.7 947.9L29.0 947.9L29.0 949.2L28.1 950.5L23.7 952.7L23.6 953.9L24.1 954.8L23.6 956.3L23.0 956.3L22.9 957.0L23.3 957.7L24.1 957.2L24.8 958.4L25.9 958.7L26.4 959.5L26.2 959.8L25.3 959.7L23.2 960.7L22.5 963.9L24.1 964.0L23.2 964.9L23.9 965.0L25.7 964.3L26.7 963.0L28.0 963.1L25.3 965.6L25.7 966.4L26.1 966.3L27.8 964.4L27.3 965.8L27.7 968.0L26.6 968.3L23.5 971.0L22.7 972.1L19.0 979.9L16.9 986.6L16.1 990.9L11.6 1001.8L7.8 1007.1L5.5 1009.8L-2.8 1017.3L-8.2 1022.7L-11.6 1025.0L-12.5 1025.1L-13.9 1023.1L-15.6 1023.2L-16.4 1021.7L-16.4 1018.4L-15.6 1012.4L-16.4 1004.3L-15.6 1001.6L-14.7 1000.5L-9.9 997.1L-9.1 994.0L-6.2 991.6L-3.4 988.7L-3.3 988.0L-3.7 987.4L-5.6 985.2L-8.2 983.8L-9.1 983.8L-12.6 982.3L-14.4 980.2L-17.0 978.1L-19.5 974.8L-20.4 970.1L-22.0 967.8L-22.8 965.7L-23.1 964.0L-26.1 962.7L-27.5 960.5L-28.9 959.7L-30.7 959.3L-31.9 957.9L-33.1 957.6L-34.9 958.7L-38.8 955.7L-44.5 950.2L-45.5 946.4L-47.6 944.7L-48.8 942.6L-56.3 941.4L-57.8 939.8L-59.1 939.3L-61.7 935.8L-62.2 935.9L-63.2 937.7L-64.0 937.8L-66.0 936.1L-68.3 935.0L-69.8 931.7L-71.2 930.7L-71.6 928.2L-76.4 922.9L-78.1 921.9L-78.9 920.9L-80.1 920.9L-80.7 921.4L-80.7 924.1L-81.1 924.5L-83.1 924.3L-83.5 924.8L-84.1 926.6L-86.6 928.7L-88.8 929.2L-91.3 929.2L-91.3 923.2L-91.0 921.2L-91.3 919.1L-91.3 897.4ZM427.8 344.5L428.9 344.3L429.2 346.3L428.0 349.6L429.0 350.9L428.9 351.6L429.3 352.1L429.0 353.1L428.7 353.1L428.5 352.6L428.0 352.7L427.6 352.7L426.5 350.1L427.0 347.7L424.7 346.4L425.1 346.0L424.7 345.4L425.1 344.4L425.6 344.2L427.8 344.5ZM437.8 329.8L438.7 331.7L437.5 332.2L434.6 334.4L432.8 336.3L432.4 334.0L433.4 333.3L436.1 331.0L435.7 330.5L435.9 330.1L436.1 330.3L436.1 329.8L435.3 328.4L435.7 328.2L437.0 328.8L437.8 329.8ZM258.7 18.5L258.3 18.7L258.2 19.3L259.3 18.0L259.0 21.0L258.5 21.8L258.7 22.8L257.5 23.4L255.9 26.2L255.7 26.0L255.6 25.0L256.3 23.8L256.8 22.0L256.1 20.2L256.3 18.3L257.2 16.6L259.3 15.4L258.7 18.5ZM333.5 15.4L333.9 16.6L333.7 16.8L332.2 17.0L331.6 16.6L332.3 16.2L331.6 16.0L331.6 15.4L330.4 15.3L329.1 14.5L332.0 14.6L333.4 15.6L333.5 15.4ZM285.3 1.6L285.9 1.7L286.1 2.6L285.3 3.5L284.8 5.6L285.0 6.1L283.4 6.1L283.0 6.6L282.6 6.9L281.8 6.5L282.1 5.3L282.0 4.1L282.5 2.7L283.5 1.9L285.3 1.6ZM113.0 -13.4L113.4 -13.2L112.8 -12.0L110.5 -9.3L108.3 -10.1L108.1 -11.1L108.9 -11.8L109.2 -12.9L111.5 -14.8L112.0 -14.7L112.3 -13.9L113.0 -13.4ZM246.8 -28.2L247.2 -27.5L246.9 -26.6L245.9 -27.2L246.6 -26.4L245.5 -25.4L244.6 -25.4L244.6 -24.6L243.4 -24.7L242.9 -25.1L242.6 -26.2L243.0 -27.1L243.6 -26.6L243.6 -25.8L244.2 -27.4L243.7 -27.6L244.0 -28.3L244.3 -28.6L245.1 -28.2L245.8 -28.7L246.8 -28.2ZM141.8 -34.5L143.2 -32.6L142.5 -31.7L142.5 -30.8L140.6 -29.9L140.2 -30.6L139.5 -30.5L138.0 -31.7L139.0 -32.8L139.3 -34.1L139.9 -34.5L141.8 -34.5ZM55.2 -48.3L55.9 -48.1L56.3 -47.6L56.2 -46.2L53.9 -41.4L52.7 -36.0L52.2 -35.6L51.4 -36.5L50.8 -36.3L47.6 -30.9L43.9 -27.8L40.5 -25.8L40.2 -25.1L37.0 -22.8L33.0 -21.9L32.2 -22.6L31.8 -23.7L33.6 -26.6L33.9 -28.8L36.7 -30.8L37.1 -31.8L39.1 -32.6L40.1 -33.6L40.5 -34.8L39.8 -35.9L39.9 -40.1L40.3 -41.2L41.9 -42.9L43.1 -45.7L44.7 -47.7L47.9 -50.1L50.2 -50.8L49.3 -47.1L50.1 -47.9L50.1 -49.3L50.5 -49.5L50.7 -49.0L50.7 -49.5L51.8 -49.0L50.9 -50.2L50.9 -50.8L51.4 -51.2L53.6 -50.6L55.2 -48.3ZM138.1 -49.4L137.0 -46.4L137.3 -46.1L137.0 -44.3L134.7 -46.2L136.3 -43.5L135.8 -42.7L136.1 -42.0L136.1 -40.4L135.2 -39.1L132.9 -38.1L133.0 -37.5L132.0 -36.5L132.5 -36.2L133.1 -36.3L133.1 -35.8L132.3 -35.2L132.3 -34.9L133.1 -35.1L132.6 -34.0L129.1 -31.9L127.3 -30.3L126.3 -30.5L124.3 -32.5L124.1 -32.2L125.0 -31.0L126.5 -30.0L126.5 -29.0L125.7 -28.9L127.5 -28.7L128.0 -28.0L126.8 -23.9L126.1 -24.4L123.5 -27.5L122.9 -27.9L122.0 -27.6L123.0 -27.5L123.4 -27.1L123.1 -26.6L122.2 -26.4L122.4 -25.7L122.0 -25.2L123.4 -26.0L124.1 -24.7L124.9 -24.5L125.3 -23.9L126.6 -23.0L124.7 -22.0L124.4 -21.3L123.4 -21.6L123.1 -21.0L119.7 -20.3L119.5 -20.9L118.3 -21.5L117.1 -24.3L116.2 -24.3L115.8 -24.7L115.3 -24.5L116.1 -23.5L115.5 -20.4L115.7 -19.7L116.2 -19.3L115.8 -19.1L115.5 -19.5L114.8 -19.1L115.7 -18.7L115.8 -18.3L116.6 -18.7L115.0 -17.6L112.8 -17.8L109.8 -20.1L110.0 -21.8L109.1 -20.1L109.3 -19.4L110.9 -17.9L110.8 -17.1L110.4 -16.9L107.4 -17.5L107.0 -18.2L106.7 -21.4L105.6 -21.4L106.3 -20.6L106.5 -18.7L105.8 -18.9L106.1 -18.5L105.9 -17.6L104.9 -17.3L104.9 -14.6L103.4 -14.7L102.7 -14.5L101.4 -13.0L100.8 -13.1L100.2 -13.7L98.9 -17.0L99.1 -18.9L98.5 -16.9L99.5 -13.6L99.3 -13.0L98.1 -11.9L97.1 -11.6L92.3 -13.8L91.2 -13.8L90.3 -14.8L90.5 -16.6L89.7 -16.3L89.5 -14.7L88.5 -13.7L86.6 -12.8L85.6 -13.7L84.4 -14.0L84.1 -15.1L84.1 -17.6L83.0 -18.0L82.8 -18.4L83.7 -19.4L83.2 -20.8L83.4 -21.8L82.9 -21.4L83.4 -19.5L82.5 -18.7L82.8 -17.9L83.9 -17.0L83.2 -13.8L82.0 -16.6L82.7 -13.5L82.3 -13.0L81.7 -12.8L80.2 -13.0L82.2 -12.1L81.6 -11.6L79.0 -11.2L74.2 -12.2L72.8 -13.3L73.5 -14.2L74.0 -14.3L73.4 -15.7L68.8 -20.4L66.8 -23.6L67.3 -24.7L66.6 -26.3L67.7 -31.3L66.8 -33.4L67.6 -33.8L74.2 -31.0L73.9 -31.7L72.5 -32.9L73.8 -33.4L74.9 -33.3L75.4 -33.6L75.4 -33.9L74.5 -34.3L74.7 -34.9L75.2 -35.4L76.8 -35.3L75.2 -35.7L73.8 -34.6L71.4 -33.7L69.0 -33.8L68.0 -34.4L67.0 -37.0L67.0 -39.2L67.7 -42.0L68.2 -42.4L68.9 -41.8L68.8 -42.6L67.3 -43.5L67.3 -44.6L67.8 -45.0L67.3 -45.6L67.6 -46.8L68.9 -50.2L70.1 -47.8L72.8 -46.4L74.6 -46.3L74.2 -46.9L70.5 -48.0L69.3 -51.7L70.0 -55.7L70.7 -56.8L71.4 -58.9L72.9 -60.2L73.6 -61.1L74.9 -61.2L76.3 -62.2L78.7 -62.0L79.3 -62.3L80.0 -63.8L80.7 -64.0L88.4 -62.9L90.1 -62.3L97.6 -60.9L101.9 -59.6L108.1 -60.2L110.0 -59.1L109.3 -60.4L109.4 -60.9L111.8 -62.3L115.4 -62.7L118.1 -62.1L118.9 -62.3L121.5 -62.1L122.3 -61.3L125.0 -62.3L125.4 -62.0L125.1 -60.4L127.3 -60.7L130.8 -59.7L133.8 -60.1L135.6 -59.5L139.2 -59.1L140.7 -58.2L141.1 -57.4L140.9 -55.6L139.3 -54.4L138.3 -52.2L138.1 -49.4ZM720.1 573.5L719.9 572.4L720.8 572.9L720.1 573.5ZM139.0 800.9L139.2 800.3L140.6 801.9L140.4 803.4L139.5 805.3L139.8 806.9L137.0 811.1L137.3 813.6L136.4 814.0L135.7 815.0L134.9 814.9L135.0 812.4L135.6 810.4L135.2 810.2L136.3 808.7L135.5 806.8L136.5 806.6L136.8 806.1L136.8 805.5L136.3 805.2L136.4 804.0L135.8 803.3L136.6 802.3L136.5 801.7L139.0 800.9ZM135.6 764.6L134.5 766.1L134.6 767.3L133.5 767.0L132.6 765.2L130.8 763.6L131.7 762.3L132.5 762.1L133.0 761.1L135.2 760.0L134.9 759.1L135.5 758.7L136.0 758.8L137.2 761.0L135.6 764.6ZM166.8 709.3L167.9 709.3L169.0 708.8L169.0 709.0L167.6 710.0L165.8 710.6L158.7 716.8L157.6 717.3L155.9 720.2L155.5 720.7L155.2 720.5L155.2 719.8L155.9 718.1L157.3 716.4L160.8 713.6L162.1 713.0L164.0 711.0L165.5 710.4L166.8 709.3ZM203.1 683.4L204.2 685.5L202.7 684.9L201.9 685.3L200.9 685.0L200.2 684.1L201.2 683.8L201.0 683.2L203.1 683.4ZM236.9 682.7L236.6 682.8L236.8 684.2L236.1 684.7L235.5 684.5L234.6 682.9L231.7 683.8L230.6 683.7L229.8 682.9L229.8 681.8L232.7 679.2L233.5 676.7L234.1 676.5L236.5 678.3L236.3 680.6L235.4 680.5L235.2 681.5L235.7 682.4L236.7 682.3L236.9 682.7ZM270.8 657.6L271.5 658.3L270.6 658.6L270.4 658.1L269.5 658.4L269.0 658.1L268.2 658.8L266.5 659.1L265.0 658.4L264.1 660.0L263.5 659.2L263.7 658.6L262.8 658.4L262.7 658.1L264.1 657.4L264.9 656.5L265.7 656.4L266.7 654.9L268.3 655.7L267.6 656.1L268.3 656.5L268.7 656.3L269.6 657.0L270.1 656.3L270.5 656.4L270.4 657.0L270.8 657.6ZM626.9 49.9L627.3 50.0L627.0 50.6L625.7 51.3L625.0 51.1L625.8 50.3L626.9 49.9ZM142.4 732.2L144.4 731.0L144.6 731.6L144.0 733.6L144.4 735.0L143.9 735.3L143.3 735.7L142.3 735.0L142.5 734.6L141.8 733.6L141.8 733.0L142.4 732.2ZM552.3 168.0L553.0 168.2L553.3 169.3L552.5 171.6L551.4 171.3L551.4 170.1L552.3 168.0ZM327.8 15.0L328.8 15.8L330.3 16.3L331.6 17.4L329.6 17.3L327.2 16.3L326.9 15.1L327.4 14.7L327.8 15.0ZM279.0 7.8L278.5 6.8L279.2 6.3L279.8 6.7L279.6 7.8L280.0 7.8L280.8 7.0L281.1 7.0L281.3 7.6L280.6 9.3L278.8 9.4L278.7 8.5L279.0 7.8ZM287.1 4.9L287.8 4.9L287.8 5.8L287.2 6.6L286.9 6.8L286.6 6.6L286.0 6.5L285.8 5.3L287.1 4.9ZM107.1 -16.6L108.9 -16.0L108.9 -15.3L106.7 -13.9L105.8 -14.2L105.7 -15.7L106.1 -16.4L107.1 -16.6Z","otros":"M-91.3 646.8L-91.3 807.1L-91.3 797.2L-91.3 798.3L-88.0 798.5L-86.8 800.8L-83.9 802.2L-78.8 798.3L-78.2 795.4L-79.0 792.7L-77.7 792.3L-77.1 790.4L-74.9 790.4L-73.5 786.3L-69.4 784.8L-65.1 785.5L-64.7 782.3L-62.7 780.4L-60.1 779.8L-58.4 775.9L-57.2 775.2L-55.3 775.6L-54.6 774.9L-54.5 771.0L-51.7 767.5L-49.9 759.7L-50.7 758.1L-50.0 755.9L-50.6 752.3L-48.9 751.2L-48.4 746.6L-50.0 741.5L-48.1 741.0L-48.7 738.6L-47.1 738.6L-46.6 739.8L-44.9 740.3L-44.1 742.5L-42.2 738.7L-41.0 738.9L-39.5 737.9L-38.2 739.4L-37.8 738.7L-36.2 738.9L-37.0 737.2L-35.4 737.3L-33.8 736.0L-33.8 739.1L-33.1 739.4L-32.9 737.8L-30.4 738.6L-29.4 741.3L-27.7 740.5L-26.9 744.1L-25.6 745.9L-25.4 751.8L-23.3 754.0L-20.1 761.8L-22.1 765.8L-21.7 770.0L-22.4 770.6L-22.5 776.0L-23.6 777.3L-22.3 779.4L-21.6 783.8L-23.5 788.1L-24.4 788.3L-25.2 792.4L-26.9 791.1L-27.7 792.8L-29.3 792.3L-29.3 793.5L-30.6 793.5L-33.2 796.8L-35.2 796.6L-35.9 795.3L-37.5 800.0L-39.2 801.7L-41.0 800.5L-41.8 802.6L-42.2 801.1L-44.0 801.0L-44.5 801.5L-44.1 802.7L-46.9 803.7L-48.4 802.5L-49.5 804.6L-50.2 805.1L-50.7 804.3L-51.4 805.9L-54.0 806.3L-54.9 805.1L-56.1 808.0L-57.8 808.4L-58.2 812.3L-60.4 813.9L-63.4 813.7L-61.7 816.2L-63.9 816.0L-64.5 817.2L-66.2 816.3L-68.7 818.6L-70.4 818.4L-74.3 824.1L-76.3 824.1L-77.7 826.4L-79.3 825.4L-81.7 828.1L-84.4 829.4L-81.0 832.6L-82.0 835.1L-82.7 835.3L-83.2 834.0L-86.5 833.3L-88.5 834.4L-88.4 837.4L-91.3 838.5L-91.3 1049.3L-91.3 646.8ZM-11.6 1025.0L-14.4 1028.5L-16.4 1036.9L-21.1 1041.2L-23.1 1044.4L-23.7 1046.9L-23.3 1048.9L-91.3 1049.3L-91.3 936.8L-91.3 894.3L-91.3 929.2L-86.6 928.7L-84.1 926.6L-83.1 924.3L-80.7 924.1L-80.7 921.4L-78.9 920.9L-71.6 928.2L-71.2 930.7L-69.8 931.7L-68.3 935.0L-64.0 937.8L-61.7 935.8L-59.1 939.3L-56.3 941.4L-48.8 942.6L-45.5 946.4L-44.5 950.2L-38.8 955.7L-34.9 958.7L-33.1 957.6L-31.9 957.9L-30.7 959.3L-27.5 960.5L-26.1 962.7L-23.1 964.0L-20.4 970.1L-19.5 974.8L-17.0 978.1L-12.6 982.3L-5.6 985.2L-3.3 988.0L-9.1 994.0L-9.9 997.1L-14.7 1000.5L-16.4 1004.3L-15.6 1012.4L-16.4 1021.7L-15.6 1023.2L-13.9 1023.1L-12.5 1025.1L-11.6 1025.0Z"};
+var PLAYAS_DATA = [{"n": "Guaratuba", "e": "Paraná", "t": "Balneario del litoral de Paraná, sobre la bahía de Guaratuba. Playas amplias y tranquilas, muy elegidas en verano por familias.", "q": "Guaratuba, Paraná, Brasil"}, {"n": "Caiobá", "e": "Paraná", "t": "Playa del litoral de Paraná, dentro del municipio de Matinhos y frente al Atlántico. Cerca de Guaratuba.", "q": "Caiobá, Matinhos, Paraná, Brasil"}, {"n": "Balneário Camboriú", "e": "Santa Catarina", "t": "Ciudad balnearia de Santa Catarina, conocida por sus edificios altos frente al mar y su vida nocturna. Muy visitada por turistas argentinos.", "q": "Balneário Camboriú, Santa Catarina, Brasil"}, {"n": "Itapema", "e": "Santa Catarina", "t": "Balneario de Santa Catarina, al norte de Bombinhas y al sur de Balneário Camboriú. Playas más tranquilas que su vecina.", "q": "Itapema, Santa Catarina, Brasil"}, {"n": "Bombinhas", "e": "Santa Catarina", "t": "Península de Santa Catarina con muchas playas y aguas claras, ideal para snorkel y buceo.", "q": "Bombinhas, Santa Catarina, Brasil"}, {"n": "Florianópolis", "e": "Santa Catarina", "t": "Capital de Santa Catarina, ubicada en una isla con decenas de playas. Uno de los destinos preferidos por argentinos.", "q": "Florianópolis, Santa Catarina, Brasil"}, {"n": "Torres", "e": "Rio Grande do Sul", "t": "Ciudad del litoral de Rio Grande do Sul, famosa por sus acantilados y el Parque da Guarita. Es la playa gaúcha más cercana a Santa Catarina.", "q": "Torres, Rio Grande do Sul, Brasil"}, {"n": "Río de Janeiro", "e": "Río de Janeiro", "t": "Playas icónicas como Copacabana e Ipanema, con el Pan de Azúcar y el Cristo Redentor como postales.", "q": "Rio de Janeiro, Brasil"}, {"n": "Búzios", "e": "Río de Janeiro", "t": "Península con más de veinte playas y un centro peatonal muy turístico. Está a unas horas de la ciudad de Río.", "q": "Búzios, Río de Janeiro, Brasil"}, {"n": "Salvador de Bahía", "e": "Bahía", "t": "Capital de Bahía, con centro histórico (Pelourinho), cultura afrobrasileña y playas urbanas como las de Barra.", "q": "Salvador, Bahía, Brasil"}, {"n": "Maceió", "e": "Alagoas", "t": "Capital de Alagoas, conocida por sus piscinas naturales cerca de la costa, como las de Pajuçara, y sus aguas cálidas.", "q": "Maceió, Alagoas, Brasil"}, {"n": "Porto de Galinhas", "e": "Pernambuco", "t": "Playa de Pernambuco famosa por sus piscinas naturales entre arrecifes, donde se hacen paseos en balsa.", "q": "Porto de Galinhas, Pernambuco, Brasil"}, {"n": "Natal (RN)", "e": "Río Grande do Norte", "t": "Capital de Río Grande do Norte, con dunas y playas como Ponta Negra. Paseos en buggy por las dunas.", "q": "Natal, Río Grande do Norte, Brasil"}, {"n": "Canoa Quebrada", "e": "Ceará", "t": "Playa de Ceará con acantilados rojizos, dunas y paseos en buggy. Ambiente relajado y muy turístico.", "q": "Canoa Quebrada, Ceará, Brasil"}, {"n": "Fernando de Noronha", "e": "Pernambuco", "t": "Archipiélago en el Atlántico, con parque nacional marino. Se llega por avión y se cobra una tasa ambiental.", "q": "Fernando de Noronha, Pernambuco, Brasil"}];
+
+var _playasInit = false, _playasSel = -1, _playasVB = null;
+function _playasProy(lat, lng) {
+  var D = PLAYAS_GEO;
+  var m = function (la) { return Math.log(Math.tan(Math.PI / 4 + la * Math.PI / 360)); };
+  var y0 = m(D.B1), y1 = m(D.B0);
+  return [(lng - D.L0) / (D.L1 - D.L0) * D.W, (y0 - m(lat)) / (y0 - y1) * D.H];
+}
+function _playasCiudad(n) {
+  for (var i = 0; i < CIUDADES.length; i++) if (CIUDADES[i].nombre === n) return CIUDADES[i];
+  return null;
+}
+function playasInit() {
+  var cont = document.getElementById('playas-mapa');
+  if (!cont || _playasInit) { if (_playasInit) _playasSel >= 0 && playasMostrar(_playasSel, false); return; }
+  _playasInit = true;
+  var D = PLAYAS_GEO, NS = 'http://www.w3.org/2000/svg';
+  var svg = document.createElementNS(NS, 'svg');
+  _playasVB = { x: 0, y: 0, w: D.W, h: D.H };
+  svg.setAttribute('viewBox', '0 0 ' + D.W + ' ' + D.H);
+  svg.style.cssText = 'width:100%;height:100%;display:block;touch-action:none;background:#cfe3f1;user-select:none;-webkit-user-select:none;';
+  function mk(tag, attrs) {
+    var el = document.createElementNS(NS, tag);
+    for (var k in attrs) el.setAttribute(k, attrs[k]);
+    return el;
+  }
+  var defs = mk('defs', {});
+  var gMar = mk('linearGradient', { id: 'pl-mar', x1: '0', y1: '0', x2: '1', y2: '1' });
+  gMar.appendChild(mk('stop', { offset: '0', 'stop-color': '#a9d6ec' }));
+  gMar.appendChild(mk('stop', { offset: '1', 'stop-color': '#7fbbdc' }));
+  var gTierra = mk('linearGradient', { id: 'pl-tierra', x1: '0', y1: '0', x2: '0', y2: '1' });
+  gTierra.appendChild(mk('stop', { offset: '0', 'stop-color': '#f7efd6' }));
+  gTierra.appendChild(mk('stop', { offset: '1', 'stop-color': '#ecdcae' }));
+  defs.appendChild(gMar); defs.appendChild(gTierra); svg.appendChild(defs);
+  svg.appendChild(mk('rect', { x: -2000, y: -2000, width: 5000, height: 5000, fill: 'url(#pl-mar)' }));
+  var gg = mk('g', { 'pointer-events': 'none' });
+  for (var la = -30; la <= -5; la += 5) {
+    var yy = _playasProy(la, D.L0)[1];
+    gg.appendChild(mk('line', { x1: -2000, x2: 3000, y1: yy, y2: yy, stroke: '#ffffff', 'stroke-opacity': '.28', 'stroke-width': '0.8', 'vector-effect': 'non-scaling-stroke', 'stroke-dasharray': '4 4' }));
+  }
+  for (var lo = -50; lo <= -32; lo += 6) {
+    var xx = _playasProy(D.B1, lo)[0];
+    gg.appendChild(mk('line', { y1: -2000, y2: 3000, x1: xx, x2: xx, stroke: '#ffffff', 'stroke-opacity': '.28', 'stroke-width': '0.8', 'vector-effect': 'non-scaling-stroke', 'stroke-dasharray': '4 4' }));
+  }
+  svg.appendChild(gg);
+  svg.appendChild(mk('path', { d: D.otros, fill: '#e3dccb', stroke: '#b9ad8e', 'stroke-width': '0.8', 'vector-effect': 'non-scaling-stroke', 'stroke-linejoin': 'round' }));
+  svg.appendChild(mk('path', { d: D.br, fill: 'none', stroke: '#d7eef8', 'stroke-opacity': '.85', 'stroke-width': '9', 'vector-effect': 'non-scaling-stroke', 'stroke-linejoin': 'round' }));
+  svg.appendChild(mk('path', { d: D.br, fill: 'url(#pl-tierra)', stroke: '#a58b55', 'stroke-width': '1', 'vector-effect': 'non-scaling-stroke', 'stroke-linejoin': 'round' }));
+  var gEst = mk('g', { 'pointer-events': 'none' });
+  var estLbl = [['RIO GRANDE DO SUL', -30.5, -46.6], ['SANTA CATARINA', -28.3, -44.3], ['PARANÁ', -25.9, -44.3], ['SÃO PAULO', -24.9, -41.4], ['RÍO DE JANEIRO', -24.0, -38.2], ['ESPÍRITO SANTO', -20.0, -36.6], ['BAHÍA', -14.2, -36.0], ['SERGIPE', -11.2, -30.4, 1], ['ALAGOAS', -9.9, -30.4, 1], ['PERNAMBUCO', -8.4, -30.4, 1], ['R. G. NORTE', -6.8, -30.4, 1], ['CEARÁ', -3.4, -35.6]];
+  var estEls = estLbl.map(function (e) {
+    var xy = _playasProy(e[1], e[2]);
+    var t = mk('text', { x: xy[0], y: xy[1], 'text-anchor': e[3] ? 'end' : 'middle', fill: '#2d6a8a', 'fill-opacity': '.8', 'font-weight': '700', 'letter-spacing': '1.2' });
+    t.textContent = e[0]; gEst.appendChild(t); return t;
+  });
+  svg.appendChild(gEst);
+  var gp = document.createElementNS(NS, 'g'); svg.appendChild(gp);
+  var pts = PLAYAS_DATA.map(function (pl, i) {
+    var c = _playasCiudad(pl.n); var xy = c ? _playasProy(c.lat, c.lng) : [0, 0];
+    var ci = document.createElementNS(NS, 'circle');
+    ci.setAttribute('cx', xy[0]); ci.setAttribute('cy', xy[1]); ci.setAttribute('fill', '#e9a53d'); ci.setAttribute('stroke', '#ffffff');
+    ci.style.cursor = 'pointer';
+    ci.addEventListener('click', function (ev) { ev.stopPropagation(); playasMostrar(i, true); });
+    var hit = document.createElementNS(NS, 'circle');
+    hit.setAttribute('cx', xy[0]); hit.setAttribute('cy', xy[1]); hit.setAttribute('fill', 'transparent');
+    hit.addEventListener('click', function (ev) { ev.stopPropagation(); playasMostrar(i, true); });
+    var tx = document.createElementNS(NS, 'text');
+    tx.setAttribute('x', xy[0]); tx.setAttribute('text-anchor', 'middle'); tx.setAttribute('fill', '#3a2a1a');
+    tx.setAttribute('paint-order', 'stroke'); tx.setAttribute('stroke', '#fff'); tx.style.pointerEvents = 'none';
+    tx.textContent = pl.n.replace(' (RN)', '');
+    gp.appendChild(ci); gp.appendChild(hit); gp.appendChild(tx);
+    return { x: xy[0], y: xy[1], ci: ci, hit: hit, tx: tx };
+  });
+  cont.appendChild(svg);
+  function px() { var r = svg.getBoundingClientRect(); return (_playasVB.w / (r.width || 1)); }
+  function aplicar() {
+    svg.setAttribute('viewBox', _playasVB.x + ' ' + _playasVB.y + ' ' + _playasVB.w + ' ' + _playasVB.h);
+    var u = px(), k = D.W / _playasVB.w;
+    estEls.forEach(function (t) { t.setAttribute('font-size', 7.5 * u); t.style.display = (k >= 7) ? 'none' : ''; });
+    pts.forEach(function (p, i) {
+      var sel = (i === _playasSel);
+      p.ci.setAttribute('r', (sel ? 8 : 5) * u); p.ci.setAttribute('stroke-width', 2 * u);
+      p.ci.setAttribute('fill', sel ? '#c0392b' : '#e9a53d');
+      p.hit.setAttribute('r', 15 * u);
+      p.tx.setAttribute('font-size', 11 * u); p.tx.setAttribute('y', p.y - 10 * u); p.tx.setAttribute('stroke-width', 3 * u);
+      p.tx.style.display = (k >= 9 || sel) ? '' : 'none';
+    });
+  }
+  window._playasAplicar = aplicar;
+  function limitar() {
+    var v = _playasVB;
+    v.w = Math.max(D.W / 40, Math.min(D.W, v.w)); v.h = v.w * D.H / D.W;
+    v.x = Math.max(0, Math.min(D.W - v.w, v.x)); v.y = Math.max(0, Math.min(D.H - v.h, v.y));
+  }
+  function zoomEn(cx, cy, f) {
+    var v = _playasVB, nw = v.w * f;
+    v.x = cx - (cx - v.x) * (nw / v.w); v.y = cy - (cy - v.y) * (nw / v.w); v.w = nw; v.h = nw * D.H / D.W;
+    limitar(); aplicar();
+  }
+  function aUnid(cx, cy) {
+    var r = svg.getBoundingClientRect(), v = _playasVB;
+    return [v.x + (cx - r.left) / r.width * v.w, v.y + (cy - r.top) / r.height * v.h];
+  }
+  window._playasZoom = function (f) { var v = _playasVB; zoomEn(v.x + v.w / 2, v.y + v.h / 2, f); };
+  window._playasVerTodo = function () { _playasVB = { x: 0, y: 0, w: D.W, h: D.H }; _playasSel = -1; aplicar(); var c = document.getElementById('playas-card'); if (c) c.style.display = 'none'; playasMarcarChip(-1); };
+  window._playasCentrar = function (i) {
+    var p = pts[i], v = _playasVB, nw = Math.min(v.w, D.W / 5);
+    v.w = nw; v.h = nw * D.H / D.W; v.x = p.x - v.w / 2; v.y = p.y - v.h / 2; limitar(); aplicar();
+  };
+  // arrastrar y pellizcar
+  var ptr = {}, last = null, moved = false;
+  svg.addEventListener('pointerdown', function (e) { ptr[e.pointerId] = { x: e.clientX, y: e.clientY }; moved = false; last = null; });
+  svg.addEventListener('pointermove', function (e) {
+    if (!ptr[e.pointerId]) return;
+    var ids = Object.keys(ptr), prev = ptr[e.pointerId];
+    if (ids.length >= 2) {
+      var a = ptr[ids[0]], b = ptr[ids[1]];
+      var d0 = Math.hypot(a.x - b.x, a.y - b.y);
+      ptr[e.pointerId] = { x: e.clientX, y: e.clientY };
+      a = ptr[ids[0]]; b = ptr[ids[1]];
+      var d1 = Math.hypot(a.x - b.x, a.y - b.y);
+      if (d0 > 0 && d1 > 0) { var c = aUnid((a.x + b.x) / 2, (a.y + b.y) / 2); zoomEn(c[0], c[1], d0 / d1); }
+      moved = true; return;
+    }
+    var dx = e.clientX - prev.x, dy = e.clientY - prev.y;
+    if (Math.abs(dx) + Math.abs(dy) > 2) moved = true;
+    var r = svg.getBoundingClientRect();
+    _playasVB.x -= dx / r.width * _playasVB.w; _playasVB.y -= dy / r.height * _playasVB.h;
+    ptr[e.pointerId] = { x: e.clientX, y: e.clientY }; limitar(); aplicar();
+  });
+  var fin = function (e) { delete ptr[e.pointerId]; };
+  svg.addEventListener('pointerup', fin); svg.addEventListener('pointercancel', fin); svg.addEventListener('pointerleave', fin);
+  svg.addEventListener('wheel', function (e) { e.preventDefault(); var c = aUnid(e.clientX, e.clientY); zoomEn(c[0], c[1], e.deltaY > 0 ? 1.25 : 0.8); }, { passive: false });
+  // chips
+  var ch = document.getElementById('playas-chips');
+  if (ch) ch.innerHTML = PLAYAS_DATA.map(function (pl, i) {
+    return '<button type="button" class="playas-chip" data-i="' + i + '" onclick="playasMostrar(' + i + ',true)">' + pl.n.replace(' (RN)', '') + '</button>';
+  }).join('');
+  aplicar();
+  setTimeout(aplicar, 150);
+}
+function playasMarcarChip(i) {
+  document.querySelectorAll('#playas-chips .playas-chip').forEach(function (b) {
+    b.classList.toggle('on', parseInt(b.getAttribute('data-i'), 10) === i);
+  });
+}
+function playasMostrar(i, centrar) {
+  var pl = PLAYAS_DATA[i]; if (!pl) return;
+  _playasSel = i;
+  playasMarcarChip(i);
+  if (centrar && window._playasCentrar) window._playasCentrar(i); else if (window._playasAplicar) window._playasAplicar();
+  var c = _playasCiudad(pl.n);
+  var card = document.getElementById('playas-card'); if (!card) return;
+  var esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); };
+  card.innerHTML =
+    '<div class="pc-t">🏖️ ' + esc(pl.n.replace(' (RN)', '')) + '</div>' +
+    '<div class="pc-e">' + esc(pl.e) + ', Brasil</div>' +
+    '<div class="pc-x">' + esc(pl.t) + '</div>' +
+    '<button type="button" class="pc-open" onclick="playasAbrirCiudad(' + i + ')">📍 Abrir ' + esc(pl.n.replace(' (RN)', '')) + ' en la app</button>' +
+    '<div class="pc-b">' +
+      '<button type="button" onclick="playasAbrir(' + i + ',\'clima\')">🌦️ Tiempo y Radar</button>' +
+      '<button type="button" onclick="playasAbrir(' + i + ',\'mapa\')">🗺️ Google Maps</button>' +
+      '<button type="button" onclick="playasRuta(' + i + ')">🛣️ Ruta desde Misiones</button>' +
+      '<button type="button" onclick="playasAbrir(' + i + ',\'wiki\')">📖 Wikipedia</button>' +
+    '</div>' +
+    '<div class="pc-n">Texto orientativo. Los botones de clima, mapas y Wikipedia necesitan internet; confirmá datos y precios antes de viajar.</div>';
+  card.style.display = 'block';
+  try { card.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
+}
+function playasIr(id) { window._desdePlayas = true; showTab(id, null); }
+function playasAbrirCiudad(i) {
+  var pl = PLAYAS_DATA[i]; if (!pl) return;
+  selectCiudad(pl.n);
+}
+function playasAbrir(i, tipo) {
+  var pl = PLAYAS_DATA[i], c = _playasCiudad(pl.n), u;
+  if (tipo === 'clima') u = (c && c.radar) || 'https://www.tiempoyradar.com.ar/';
+  else if (tipo === 'mapa') u = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(pl.q);
+  else u = 'https://es.wikipedia.org/wiki/' + ((c && c.wikiSlug) ? c.wikiSlug : encodeURIComponent(pl.n.replace(' (RN)', '').replace(/ /g, '_')));
+  try { abrirLink(u); } catch (e) { window.open(u, '_blank'); }
+}
+function playasRuta(i) {
+  var pl = PLAYAS_DATA[i], sel = document.getElementById('rb-destino');
+  if (sel) {
+    var ok = false;
+    for (var k = 0; k < sel.options.length; k++) {
+      if (sel.options[k].value === pl.n) { sel.value = pl.n; ok = true; break; }
+    }
+    if (ok) { try { sel.dispatchEvent(new Event('change')); } catch (e) {} }
+  }
+  window._desdePlayas = true;
+  showTab('rutas-brasil', null);
+}
+
 function showTab(id, btn) {
+  if (id === 'cortes' && document.body.classList.contains('city-nomis')) { id = 'inicio'; btn = null; }
   if (id !== 'navaja' && typeof navajaSalir === 'function') { try { navajaSalir(); } catch (e) {} }
   document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
   document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
   document.getElementById(id).classList.add('active');
   document.body.classList.toggle('pantalla-limpia', id === 'gracias');
   if (id === 'medios-dm' && typeof mediosDmPintar === 'function') { try { mediosDmPintar(); } catch (e) {} }
+  if (id !== 'playas-brasil' && id !== 'rutas-brasil' && id !== 'fronteras') window._desdePlayas = false;
+  document.querySelectorAll('.pl-volver').forEach(function (el) { el.style.display = (window._desdePlayas && (id === 'rutas-brasil' || id === 'fronteras')) ? 'flex' : 'none'; });
+  if (id === 'playas-brasil' && typeof playasInit === 'function') { try { playasInit(); } catch (e) {} }
   if (id === 'fronteras' && typeof initFronteras === 'function') { try { initFronteras(); } catch (e) {} }
   if (id === 'planificador' && typeof renderPlan === 'function') { try { renderPlan(); } catch (e) {} }
   if (id === 'cortes' && typeof cortesCargar === 'function') { try { cortesCargar(); } catch (e) {} }
@@ -6632,7 +6929,7 @@ function hdrMenuGo(id) {
 // clima o de Instagram con el botón "volver"), restauramos esa sección y esa
 // ciudad en vez de mostrar siempre "inicio" / San Vicente.
 document.addEventListener('DOMContentLoaded', function () {
-  var validTabs = ['inicio','farmacias','urbanos','colectivos','colectivos-caba','trenes-posadas','empresas','emergencias','calendario','juegos','noticias','rutas-misiones','rutas-argentina','rutas-brasil','fronteras','planificador','navaja','cortes','divisas','arqueo','gastos','listas','mantenimiento','mascotas','dividir','estudio','horario','promedio','tarjetas','pomodoro','planest','crucigrama','palabra','retoamigos','truco','asado','trivia-mundial','luna','fin','mkt','prod','rrhh','adm','trc','dados','naufragos','autos','medios-dm'];
+  var validTabs = ['inicio','farmacias','urbanos','colectivos','colectivos-caba','trenes-posadas','empresas','emergencias','calendario','juegos','noticias','rutas-misiones','rutas-argentina','rutas-brasil','playas-brasil','fronteras','planificador','navaja','cortes','divisas','arqueo','gastos','listas','mantenimiento','mascotas','dividir','estudio','horario','promedio','tarjetas','pomodoro','planest','crucigrama','palabra','retoamigos','truco','asado','trivia-mundial','luna','fin','mkt','prod','rrhh','adm','trc','dados','naufragos','autos','medios-dm'];
   var rawHash = (window.location.hash || '').replace('#', '');
   var partes = rawHash.split('|');
   var hashTab = partes[0];
@@ -6883,6 +7180,7 @@ var APPS_INDEX = [
   {n:'Rutas de Misiones SimpleApp', d:'Rutas, distancias y tramos de Misiones', tab:'rutas-misiones', etq:'📲 Aplicación', kw:'ruta rutas misiones camino caminos viaje viajar distancia kilometros peaje tramo carretera ruta 12 ruta 14 ruta 105'},
   {n:'Rutas de Argentina SimpleApp', d:'Rutas nacionales de Argentina', tab:'rutas-argentina', etq:'📲 Aplicación', kw:'ruta rutas argentina camino viaje viajar distancia kilometros peaje carretera nacional'},
   {n:'Rutas del Sur de Brasil SimpleApp', d:'Rutas del sur de Brasil', tab:'rutas-brasil', etq:'📲 Aplicación', kw:'ruta rutas brasil sul camino viaje viajar distancia kilometros peaje carretera florianopolis santa catarina parana'},
+  {n:'Playas de Brasil SimpleApp', d:'Mapa de playas de la costa de Brasil, sin conexión', tab:'playas-brasil', etq:'📲 Aplicación', kw:'playa playas brasil costa mar litoral balneario camboriu florianopolis bombinhas torres rio de janeiro buzios salvador natal maceio noronha vacaciones verano'},
   {n:'Fronteras SimpleApp', d:'Estado de los pasos a Brasil, Paraguay y Uruguay', tab:'fronteras', etq:'📲 Aplicación', kw:'frontera fronteras paso aduana migraciones brasil paraguay uruguay puente cruzar cruce documentos pasaporte'},
   {n:'Plan de Viaje SimpleApp', d:'Armá tu viaje: combustible, dónde dormir y comer', tab:'planificador', etq:'📲 Aplicación', kw:'viaje viajar planificar planificador vacaciones itinerario turismo paseo combustible hotel dormir alojamiento paseo escapada'},
   {n:'Navaja Suiza SimpleApp', d:'Conversor, brújula, nivel, calculadora, cronómetro, temporizador y notas', tab:'navaja', etq:'📲 Aplicación', kw:'navaja suiza brujula conversor cronometro temporizador timer notas nota anotador calculadora nivel herramientas reloj alarma medir'},
@@ -7047,7 +7345,9 @@ var MEDIOS_LOC = {
   ],
   'San Vicente': [
     { ic: '📻', n: 'FM Ciudad 100.9', t: 'Radio · San Vicente', links: [
-      { l: '🌐 Sitio web', u: 'https://radiociudadfm.com.ar/' } ] }
+      { l: '🌐 Sitio web', u: 'https://radiociudadfm.com.ar/' } ] },
+    { ic: '📻', n: 'Radio 10', t: 'Radio · San Vicente', links: [
+      { l: '🌐 Sitio web', u: 'https://radio10sanvicente.com.ar/' } ] }
   ]
 };
 function mediosDmPintar() {
@@ -8231,6 +8531,44 @@ function leerCiudadDeAppInventor() {
   return null;
 }
 
+// Meteored: pronóstico por ciudad (Argentina). Si la ciudad no tiene página propia cargada,
+// el link lleva al listado de localidades de su provincia en Meteored (o al inicio del sitio).
+var METEORED_CIUDAD = {
+  'San Vicente':'tiempo-en_San+Vicente-America+Sur-Argentina-Misiones--1-321289',
+  'Bernardo de Irigoyen':'tiempo-en_Bernardo+De+Irigoyen-America+Sur-Brasil-Parana--1-116421',
+  '25 de Mayo':'tiempo-en_25+De+Mayo-America+Sur-Argentina-Misiones--1-321156',
+  'Puerto Rico':'tiempo-en_Puerto+Rico-America+Sur-Argentina-Misiones--1-321261',
+  'San Javier':'tiempo-en_San+Javier-America+Sur-Argentina-Misiones--1-321193',
+  'Puerto Esperanza':'tiempo-en_Puerto+Esperanza-America+Sur-Argentina-Misiones--1-15836',
+  'Puerto Iguazú':'tiempo-en_Puerto+Iguazu-America+Sur-Argentina-Misiones--1-321279',
+  'San Ignacio':'tiempo-en_San+Ignacio-America+Sur-Argentina-Misiones--1-16076',
+  'El Soberbio':'tiempo-en_El+Soberbio-America+Sur-Argentina-Misiones--1-321290',
+  'Dos de Mayo':'tiempo-en_Dos+de+Mayo-America+Sur-Argentina-Misiones--1-14534',
+  'Posadas':'tiempo-en_Posadas-America+Sur-Argentina-Misiones-SARP-1-16911',
+  'Oberá':'tiempo-en_Obera-America+Sur-Argentina-Misiones--1-16774',
+  'Eldorado':'tiempo-en_Eldorado-America+Sur-Argentina-Misiones--1-16683',
+  'Aristóbulo del Valle':'tiempo-en_Aristobulo+del+Valle-America+Sur-Argentina-Misiones--1-13795',
+  'Jardín América':'tiempo-en_Jardin+America-America+Sur-Argentina-Misiones--1-14987',
+  'Leandro N. Alem':'tiempo-en_Leandro+N+Alem-America+Sur-Argentina-Misiones--1-15161',
+  'Cerro Azul':'tiempo-en_Cerro+Azul-America+Sur-Argentina-Misiones--1-14160',
+  'San Pedro':'tiempo-en_San+Pedro-America+Sur-Argentina-Misiones--1-16094',
+  'Apóstoles':'tiempo-en_Apostoles-America+Sur-Argentina-Misiones--1-13772',
+  'Montecarlo':'tiempo-en_Montecarlo-America+Sur-Argentina-Misiones--1-15422',
+  'Capioví':'tiempo-en_Capiovi-America+Sur-Argentina-Misiones--1-14092',
+  'Puerto Piray':'tiempo-en_Puerto+Piray-America+Sur-Argentina-Misiones--1-15858',
+  'Garupá':'tiempo-en_Garupa-America+Sur-Argentina-Misiones--1-14763',
+  'Candelaria':'tiempo-en_Candelaria-America+Sur-Argentina-Misiones--1-16639',
+  'Wanda':'tiempo-en_Colonia+Wanda-America+Sur-Argentina-Misiones--1-14372',
+  'Puerto Libertad':'tiempo-en_Puerto+Libertad-America+Sur-Argentina-Misiones--1-15846',
+  'Alba Posse':'tiempo-en_Alba+Posse-America+Sur-Argentina-Misiones--1-13647',
+  'Concepción de la Sierra':'tiempo-en_Concepcion+de+la+Sierra-America+Sur-Argentina-Misiones--1-14387'
+};
+function meteoredUrlCiudad(c) {
+  if (c && METEORED_CIUDAD[c.nombre]) return 'https://www.meteored.com.ar/' + METEORED_CIUDAD[c.nombre] + '.html';
+  if (c && c.provincia === 'Misiones') return 'https://www.meteored.com.ar/mas-ciudades-misiones-provincia-5478.html';
+  return 'https://www.meteored.com.ar/';
+}
+
 function getCiudadActual() {
   var nombreGuardado = _ciudadSeleccionadaMemoria;
   if (!nombreGuardado) {
@@ -9079,6 +9417,11 @@ function elegirRutasBrasilDesdeBienvenida() {
 function elegirPlanDesdeBienvenida() {
   cerrarPantallaConsultaInicial();
   showTab('planificador', null);
+}
+
+function elegirPlayasDesdeBienvenida() {
+  cerrarPantallaConsultaInicial();
+  showTab('playas-brasil', null);
 }
 
 function elegirFronterasDesdeBienvenida() {
@@ -10085,6 +10428,10 @@ function emergCardHTML(item) {
 // específicos que los números nacionales genéricos). Se agregan debajo de
 // "Servicios" cuando corresponde, con la ciudad exacta como clave.
 var SERVICIOS_LOCALES_POR_CIUDAD = {
+  'El Soberbio': [
+    { id: 'es-bomberos', tras: '100', icon: '🚒', bg: '#2a0a00', nombre: 'Bomberos de El Soberbio', desc: 'Bomberos Voluntarios · teléfono fijo', numero: '(03755) 49-5378', color: '#e67e22' },
+    { id: 'es-bomberos-wa', tras: '100', icon: '💬', bg: '#2a0a00', nombre: 'Bomberos de El Soberbio · WhatsApp', desc: 'Mensajes por WhatsApp', numero: '+54 9 3755 77-3355', wa: '5493755773355', color: '#25a65b' }
+  ],
   'San Vicente': [
     { id: 'sv-bomberos', tras: '100', icon: '🚒', bg: '#2a0a00', nombre: 'Bomberos de San Vicente', desc: 'Bomberos Voluntarios · incendios y rescates', numero: '(03755) 46-0500', color: '#e67e22' },
     { id: 'sv-bomberos2', tras: '100', icon: '🚒', bg: '#2a0a00', nombre: 'Bomberos de San Vicente (2.º teléfono)', desc: 'Bomberos Voluntarios · otro número', numero: '(03755) 46-1005', color: '#e67e22' },
@@ -10799,9 +11146,30 @@ var DIARIOS_CIUDAD = {
 function urlDiario(x) {
   return x[2] ? 'https://translate.google.com/translate?sl=auto&tl=es&u=' + encodeURIComponent(x[1]) : x[1];
 }
+// Diario principal de cada Estado de Brasil (se muestra primero en las ciudades de ese Estado).
+var DIARIOS_ESTADO_BR = {
+  'Paraná': ['Gazeta do Povo · Paraná', 'https://www.gazetadopovo.com.br'],
+  'Santa Catarina': ['NSC Total · Santa Catarina', 'https://www.nsctotal.com.br'],
+  'Rio Grande do Sul': ['GZH · Rio Grande do Sul', 'https://gauchazh.clicrbs.com.br'],
+  'São Paulo': ['O Estado de S. Paulo · São Paulo', 'https://www.estadao.com.br'],
+  'Río de Janeiro': ['O Dia · Río de Janeiro', 'https://odia.ig.com.br'],
+  'Bahía': ['A Tarde · Bahía', 'https://atarde.com.br'],
+  'Alagoas': ['Gazeta de Alagoas · Alagoas', 'https://gazetaweb.com'],
+  'Pernambuco': ['Diario de Pernambuco · Pernambuco', 'https://www.diariodepernambuco.com.br'],
+  'Río Grande do Norte': ['Tribuna do Norte · Río Grande do Norte', 'https://tribunadonorte.com.br'],
+  'Ceará': ['O Povo · Ceará', 'https://www.opovo.com.br'],
+  'Distrito Federal': ['Correio Braziliense · Distrito Federal', 'https://www.correiobraziliense.com.br'],
+  'Amazonas': ['A Crítica · Amazonas', 'https://www.acritica.com']
+};
 function htmlDiariosPais(pais, ciudad) {
   var d = DIARIOS_PAIS[pais];
   var lista = (ciudad && DIARIOS_CIUDAD[ciudad]) || (d ? d[2] : null);
+  if (pais === 'BR' && ciudad && lista && !DIARIOS_CIUDAD[ciudad]) {
+    var _c = null;
+    for (var _i = 0; _i < CIUDADES.length; _i++) { if (CIUDADES[_i].nombre === ciudad) { _c = CIUDADES[_i]; break; } }
+    var _e = _c && DIARIOS_ESTADO_BR[_c.provincia];
+    if (_e) lista = [_e].concat(lista);
+  }
   var h = '';
   if (d && lista) {
     var hayTrad = lista.some(function (x) { return x[2]; });
@@ -10925,6 +11293,10 @@ function aplicarCiudadActual() {
   // cargado no tiene parada ni sentido para esa localidad.
   var CIUDADES_LARGA_DISTANCIA = ['San Vicente', 'Posadas', 'Oberá', 'Jardín América', 'Dos de Mayo', 'Aristóbulo del Valle'];
   var mostrarLargaDistancia = CIUDADES_LARGA_DISTANCIA.indexOf(c.nombre) !== -1;
+  try {
+    var _esPlaya = (typeof PLAYAS_DATA !== 'undefined') && PLAYAS_DATA.some(function (x) { return x.n === c.nombre; });
+    document.querySelectorAll('.city-list-playas').forEach(function (el) { el.style.display = _esPlaya ? '' : 'none'; });
+  } catch (e) {}
   document.querySelectorAll('.city-list-restricted').forEach(function (el) {
     el.style.display = mostrarLargaDistancia ? '' : 'none';
   });
@@ -10974,6 +11346,7 @@ function aplicarCiudadActual() {
   })();
   if (typeof cargarAlturaCiudad === 'function') cargarAlturaCiudad(c);
   document.body.classList.toggle('city-nopc', !(c.provincia === 'Misiones' || c.pais === 'BR'));
+  document.body.classList.toggle('city-nomis', c.provincia !== 'Misiones');
 
   // Elementos exclusivos de UNA ciudad puntual (ej: el link de estacionamiento
   // medido de São Miguel do Oeste). Genérico: alcanza con poner class="city-only"
@@ -11062,6 +11435,13 @@ function aplicarCiudadActual() {
   // localidades que ese sitio no tiene indexadas en su base, el link va a
   // su página de inicio (sigue siendo el mismo sitio, aunque no la página
   // puntual de esa ciudad).
+  var urlMet = meteoredUrlCiudad(c);
+  var metEl = document.getElementById('clima-link-meteored'); if (metEl) metEl.href = urlMet;
+  var metCur = document.getElementById('clima-link-meteored-curio'); if (metCur) metCur.href = urlMet;
+  var metOcultar = (c.pais !== 'ARG') ? 'none' : '';
+  var metCard = document.getElementById('clima-meteored-card'); if (metCard) metCard.style.display = metOcultar || 'flex';
+  if (metCur) metCur.style.display = metOcultar || 'block';
+  var metCt = document.getElementById('clima-curio-meteored-ciudad'); if (metCt) metCt.textContent = c.nombre;
   var urlRadar = c.radar || 'https://www.tiempoyradar.com.ar/';
   if (linkEl) linkEl.href = urlRadar;
   if (linkCurioEl) linkCurioEl.href = urlRadar;
@@ -23714,6 +24094,12 @@ window.__leyendaMapsHtml = function (nombres) {
       items.push({ id: box.getAttribute('data-id'), nombre: fn ? fn.textContent.trim() : box.getAttribute('data-id'), nivel: n, txt: txt });
     });
     items.sort(function(a,b){ return (ORDEN[a.nivel]||0) - (ORDEN[b.nivel]||0); });
+    // Solo se avisan las balsas con posible corte (o cortadas según la ficha del paso).
+    items = items.filter(function(it){ return it.nivel === 'alto' || it.nivel === 'cortado'; });
+    if (!items.length) {
+      cont.innerHTML = '<div class="ct-b ok" onclick="showTab(\'fronteras\',null)"><b>' + (pendientes ? 'Consultando la altura de los ríos…' : '🟢 Sin balsas con posible corte') + '</b><small>' + (pendientes ? 'Un momento, estamos revisando los cruces por río.' : 'Según la altura de los ríos consultada, ninguna balsa figura con posible corte. Es una estimación: confirmá siempre en Fronteras SimpleApp y en el enlace oficial del paso.') + '</small></div>';
+      return pendientes === 0;
+    }
     cont.innerHTML = items.map(function(it){
       var e = ETQ[it.nivel] || ETQ[''];
       var corto = it.txt.length > 170 ? it.txt.slice(0,167) + '…' : it.txt;
@@ -32378,29 +32764,21 @@ function eduCerrar(){var o=document.getElementById('edu-ov');if(o)o.style.displa
 })();
 </script>
 <script>
-/* Medición (solo en GitHub Pages): Cloudflare + Google Tag Manager + pantalla por pantalla */
+/* Medición (solo en GitHub Pages): Cloudflare + Google + pantalla por pantalla + ciudad */
 (function(){
   if(location.hostname!=='simpleappgfr-lgtm.github.io') return;
   try{var a=document.createElement('script');a.defer=true;a.src='/analytics.js';document.head.appendChild(a);}catch(e){}
-  try{
-    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-K6QRS94X');
-  }catch(e){}
+  try{(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-K6QRS94X');}catch(e){}
   var ult=null, base='/app/', desdeBack=false;
-  function reg(id){
-    if(!id||id===ult) return; ult=id;
-    try{ history.pushState({sv:id},'',base+encodeURIComponent(id)+'/'); }catch(e){}
-  }
+  function reg(id){ if(!id||id===ult) return; ult=id; try{ history.pushState({sv:id},'',base+encodeURIComponent(id)+'/'); }catch(e){} }
   var prev=window.showTab;
-  if(typeof prev==='function'){
-    window.showTab=showTab=function(id,btn){
-      var r=prev.apply(this,arguments);
-      if(!desdeBack) setTimeout(function(){reg(id);},50);
-      return r;
-    };
-  }
-  window.addEventListener('popstate',function(e){
-    var m=location.pathname.match(/^\/app\/([^\/]+)\/?$/);
-    if(m){ desdeBack=true; ult=decodeURIComponent(m[1]); try{showTab(ult);}catch(x){} desdeBack=false; }
-  });
+  if(typeof prev==='function'){ window.showTab=showTab=function(id,btn){ var r=prev.apply(this,arguments); if(!desdeBack) setTimeout(function(){reg(id);},50); return r; }; }
+  var prevC=window.selectCiudad;
+  if(typeof prevC==='function'){ window.selectCiudad=selectCiudad=function(nombre){
+    var r=prevC.apply(this,arguments);
+    setTimeout(function(){ try{ window.dataLayer=window.dataLayer||[]; window.dataLayer.push({event:'ciudad_elegida',ciudad:String(nombre)}); }catch(e){}
+      ult=null; reg('ciudad-'+String(nombre).replace(/\s+/g,'-')); ult=null; },120);
+    return r; }; }
+  window.addEventListener('popstate',function(e){ var m=location.pathname.match(/^\/app\/([^\/]+)\/?$/); if(m){ var id=decodeURIComponent(m[1]); if(id.indexOf('ciudad-')===0) return; desdeBack=true; ult=id; try{showTab(ult);}catch(x){} desdeBack=false; } });
 })();
 </script>
