@@ -399,7 +399,7 @@ chips();mapa();pintar();
   if(location.hostname!=='simpleappgfr-lgtm.github.io') return;
   try{var a=document.createElement('script');a.defer=true;a.src='/analytics.js';document.head.appendChild(a);}catch(e){}
   try{(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-K6QRS94X');}catch(e){}
-  var base='/turismo/', ult=null, back=false;
+  var base=location.pathname.replace(/[^\/]*$/,''), ult=null, back=false;
   function reg(id){ if(!id||id===ult) return; ult=id; try{ history.pushState({sv:id},'',base+encodeURIComponent(id)+'/'); }catch(e){} }
   var pe=window.elegir;
   if(typeof pe==='function'){ window.elegir=elegir=function(id,c){ var r=pe.apply(this,arguments); if(!back) setTimeout(function(){reg(id);},50); return r; }; }
@@ -407,7 +407,7 @@ chips();mapa();pintar();
   if(typeof pc==='function'){ window.setC=setC=function(i){ var r=pc.apply(this,arguments); try{ reg('circuito-'+String(CIRC[i].n||i).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/^circuito\s+(de la\s+|del\s+|de\s+)?/,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')); }catch(e){} return r; }; }
   var pf=window.setF;
   if(typeof pf==='function'){ window.setF=setF=function(v){ var r=pf.apply(this,arguments); reg('filtro-'+v); return r; }; }
-  window.addEventListener('popstate',function(){ var m=location.pathname.match(/^\/turismo\/([^\/]+)\/?$/); if(m){ var id=decodeURIComponent(m[1]); if(/^(circuito|filtro)-/.test(id)) return; back=true; ult=id; try{elegir(id,true);}catch(x){} back=false; } });
+  window.addEventListener('popstate',function(){ var m=location.pathname.slice(base.length).match(/^([^\/]+)\/?$/); if(location.pathname.indexOf(base)===0&&m){ var id=decodeURIComponent(m[1]); if(/^(circuito|filtro)-/.test(id)) return; back=true; ult=id; try{elegir(id,true);}catch(x){} back=false; } });
 })();
 </script>
 </body>
