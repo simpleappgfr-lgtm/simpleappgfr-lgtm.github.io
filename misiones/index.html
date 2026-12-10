@@ -1,1 +1,414 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Mapa y fichas de los atractivos públicos de Misiones: parques nacionales y provinciales, saltos y misiones jesuíticas.">
+<title>Misiones Turismo SimpleApp</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{color-scheme:light;--bg:#f4f8f5;--card:#fff;--fg:#1b2420;--mut:#5a6a62;--line:#d5ded8;--ac:#1b6b3a;--ac2:#0f4d2a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+.hero{background:linear-gradient(135deg,#1b6b3a,#0f4d2a 60%,#1f6f8b);color:#fff;text-align:center;padding:18px 14px 16px}
+.hero b{display:block;font-size:20px;letter-spacing:.04em}
+.hero span{display:block;font-size:13px;opacity:.92;margin-top:4px}
+main{max-width:680px;margin:0 auto;padding:12px 12px 28px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1.5px solid var(--ac);background:#fff;color:var(--ac2);border-radius:999px;padding:7px 12px;font:700 13px system-ui;cursor:pointer}
+.chip.on{background:var(--ac);color:#fff}
+#mapa{height:340px;border:1px solid var(--line);border-radius:12px;background:#dfe9e2;overflow:hidden}
+.sinmapa{display:none;border:1px dashed var(--line);border-radius:10px;padding:12px;font-size:14px;color:var(--mut);background:#fff}
+.pin{width:34px;height:34px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.pin i{transform:rotate(45deg);font-style:normal;font-size:16px}
+.pin.sel{outline:3px solid #ffd54a;width:40px;height:40px}
+.nota{font-size:12px;color:var(--mut);margin:6px 2px 10px}
+h2{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:20px 0 8px}
+.ficha{display:none;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--ac);border-radius:12px;padding:14px;margin:12px 0}
+.ficha h3{margin:0 0 2px;font-size:20px;line-height:1.2}
+.ficha .sub{font-size:13px;color:var(--mut);margin-bottom:8px}
+.badge{display:inline-block;font:800 11px system-ui;color:#fff;border-radius:6px;padding:2px 7px;margin-right:6px;vertical-align:1px}
+.dato{display:inline-block;background:#fff3cd;border:1px solid #e3b93c;border-radius:8px;padding:3px 9px;font-size:13px;font-weight:700;margin:0 6px 6px 0}
+.ficha h4{margin:12px 0 4px;font-size:14px;color:var(--ac2)}
+.ficha ul{margin:0 0 0 18px;padding:0;font-size:15px}
+.ficha li{margin:3px 0}
+.ficha p{margin:6px 0;font-size:15px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{display:inline-block;border:1.5px solid var(--ac);background:#fff;color:var(--ac2);border-radius:10px;padding:9px 12px;font:700 14px system-ui;text-decoration:none;cursor:pointer}
+.btn.p{background:var(--ac);color:#fff}
+.lista{display:grid;gap:8px}
+.it{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;display:grid;grid-template-columns:34px 1fr auto;gap:2px 10px;align-items:center}
+.it .e{grid-row:1/3;font-size:24px;text-align:center}
+.it b{font-size:15px;line-height:1.2}
+.it small{color:var(--mut);font-size:12.5px}
+.it .st{grid-row:1/3;font-size:20px;background:none;border:0;cursor:pointer;padding:6px}
+.it.on{border-color:var(--ac);box-shadow:0 0 0 2px #1b6b3a33}
+.circ{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;cursor:pointer}
+.circ b{display:block}
+.circ small{color:var(--mut)}
+.tips{background:#fff4d6;border:1px solid #d68a00;border-left-width:5px;border-radius:10px;padding:10px 14px}
+.tips ul{margin:0 0 0 18px;padding:0;font-size:14.5px}
+.tips li{margin:4px 0}
+.fuentes{font-size:12px;color:var(--mut);margin-top:16px}
+</style>
+</head>
+<body>
+<div class="hero"><b>ATRACTIVOS DE MISIONES</b><span>Misiones Turismo SimpleApp</span></div>
+<main>
+  <div class="chips" id="chips"></div>
+  <div id="mapa" aria-label="Mapa de Misiones con los atractivos"></div>
+  <div class="sinmapa" id="sinmapa">🗺️ El mapa necesita conexión a internet. Mientras tanto podés ver todas las fichas en la lista de abajo.</div>
+  <div class="nota">Tocá un punto del mapa para ver la ficha. Solo lugares públicos: parques nacionales y provinciales, reservas del Estado y sitios patrimoniales. Sin emprendimientos privados.</div>
+  <div class="ficha" id="ficha"></div>
 
+  <h2>🧭 Circuitos sugeridos</h2>
+  <div id="circuitos"></div>
+
+  <h2 id="tl">📍 Todos los lugares</h2>
+  <div class="lista" id="lista"></div>
+
+  <h2>🎒 Antes de ir</h2>
+  <div class="tips"><ul>
+    <li>Llevá <b>DNI</b> (o pasaporte): se pide para ingresar a los parques provinciales.</li>
+    <li>Horarios, tarifas y estado de los accesos cambian con la temporada y el clima. Confirmalos en <a href="https://misiones.tur.ar/" target="_blank" rel="noopener">misiones.tur.ar</a> antes de salir.</li>
+    <li>En Moconá el acceso se cierra cuando el arroyo Yabotí desborda el puente, y los saltos se ven según el nivel del río.</li>
+    <li>Calzado cómodo, agua, protector solar y repelente: son parques de selva.</li>
+    <li>No alimentes a los animales ni te lleves plantas o piedras. Llevate la basura.</li>
+    <li>Emergencias en Misiones: Policía <b>101</b>, Defensa Civil <b>103</b>, emergencias médicas <b>107</b>.</li>
+  </ul></div>
+  <p class="fuentes">Fuentes: Ministerio de Turismo y Ministerio de Ecología de Misiones, Administración de Parques Nacionales, UNESCO, Aves Argentinas, BirdLife y medios de la provincia. Algunos datos pueden haber cambiado: confirmá en el lugar. Las ubicaciones marcadas como aproximadas son una referencia, no la puerta de entrada.</p>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+var T={nac:{n:'Parque nacional',c:'#1565c0',e:'🌊'},pro:{n:'Parque provincial',c:'#1b6b3a',e:'🌳'},tem:{n:'Parque público',c:'#7b4fb0',e:'⛪'},jes:{n:'Misión jesuítica · UNESCO',c:'#8a4b00',e:'🏛️'},mun:{n:'Atractivo municipal',c:'#c2185b',e:'🏙️'},fe:{n:'Iglesia · turismo religioso',c:'#5e35b1',e:'⛪'}};
+var L_=[
+{id:'iguazu',t:'nac',tag:['saltos','selva'],n:'Parque Nacional Iguazú · Cataratas',loc:'Puerto Iguazú',lat:-25.6953,lng:-54.4367,e:'💦',
+ dato:['Garganta del Diablo: unos 80 m','Patrimonio Mundial UNESCO (1984)'],
+ s:'Creado en 1934, protege la selva paranaense y las Cataratas del Iguazú, que forman la frontera entre Argentina y Brasil. Es el atractivo más visitado de Misiones.',
+ h:['Recorrer la pasarela sobre la Garganta del Diablo, a la que se llega en tren ecológico.','Caminar los circuitos Superior e Inferior para ver los distintos saltos.','Paseos en lancha y senderos de selva para ver fauna como coatíes y tucanes.'],
+ l:'Desde Puerto Iguazú. La intendencia del parque funciona en Victoria Aguirre 66, Puerto Iguazú.',
+ k:['Las tarifas son distintas para extranjeros, argentinos y residentes de Misiones; los menores de 6 años y las personas con discapacidad ingresan gratis (según nota de prensa: confirmalo en el sitio oficial).','Reservá el día completo: los circuitos llevan varias horas.'],
+ u:[['Sitio oficial del parque','https://iguazuargentina.com/'],['Parques Nacionales (Argentina.gob.ar)','https://www.argentina.gob.ar/node/138463']]},
+{id:'mocona',t:'pro',tag:['saltos','selva'],n:'Parque Provincial Moconá · Saltos del Moconá',loc:'El Soberbio · San Pedro',lat:-27.1431,lng:-53.8867,e:'🌊',
+ dato:['Saltos de unos 3 km','Reserva de Biosfera Yabotí'],
+ s:'Saltos paralelos al cauce del río Uruguay, en el límite con Brasil. El río parece caer de costado: su nombre guaraní significa "el que todo lo traga". El parque se creó en 1991.',
+ h:['Paseos náuticos hasta los saltos (cuando las condiciones del río lo permiten).','Senderos, centro de visitantes y restaurante dentro del parque.','Ver los saltos desde el lado argentino, con la selva de fondo.'],
+ l:'Desde El Soberbio por la Ruta Provincial 2, asfaltada, hasta el parque. Desde Posadas: RN 14 hasta San Vicente y RP 13 hasta El Soberbio.',
+ k:['Si desborda el arroyo Yabotí se cierra el acceso y los paseos. Preguntá el estado del parque antes de ir.','El nivel del río cambia mucho lo que se ve.'],
+ u:[['Turismo de Misiones','https://misiones.tur.ar/']]},
+{id:'encantado',t:'pro',tag:['saltos','selva'],n:'Parque Provincial Salto Encantado',loc:'Aristóbulo del Valle',lat:-27.0585,lng:-54.8278,e:'💧',
+ dato:['Salto de 64 m','Valle del Cuñá Pirú'],
+ s:'Un salto de 64 metros de altura en el valle del arroyo Cuñá Pirú, rodeado de selva. El parque se creó en 1991 y es uno de los más visitados del centro de la provincia.',
+ h:['Sendero con deck, miradores, balcones y terrazas para ver el salto.','Sendero al mirador del arroyo y otros saltos dentro del parque.','Feria de artesanías y restó en el predio.'],
+ l:'Por la RN 14, a 12 km de Aristóbulo del Valle: desvío por la Ruta Provincial 220 y 4 km hasta el ingreso.',
+ k:['Folleto oficial: permanencia hasta las 18 en verano y hasta las 17 en invierno.','Llevá DNI.'],
+ u:[['Información oficial','https://misiones.tur.ar/encantado/']]},
+{id:'teyu',t:'pro',tag:['selva','historia'],n:'Parque Provincial Teyú Cuaré',loc:'San Ignacio',lat:-27.2847,lng:-55.5887,e:'⛰️',
+ dato:['78 hectáreas','Peñón de 150 m'],
+ s:'Parque sobre el río Paraná con un peñón rocoso de 150 metros. "Teyú Cuaré" significa "cueva de lagarto" en guaraní. En el parque está la casa donde vivió el escritor Horacio Quiroga.',
+ h:['Recorrer unos cinco senderos de dificultad media (cerca de 4,8 km en total).','Miradores sobre el Paraná y centro de atención al visitante con sanitarios y mirador de fauna.','Visitar la casa de Horacio Quiroga. Hay un área limitada de camping.'],
+ l:'A unos 8 km de San Ignacio por camino interno (unos 70 km de Posadas): 6,4 km de tierra desde la Av. Santo Cabral, a 300 m de la RN 12.',
+ k:['Abierto todos los días de 8 a 18. El ingreso fue gratuito con colaboración voluntaria: confirmalo.','Con lluvia el camino de tierra se complica.'],
+ u:[['Turismo de Misiones','https://misiones.tur.ar/']]},
+{id:'uruguai',t:'pro',tag:['selva'],n:'Parque Provincial Urugua-í',loc:'Comandante Andresito · San Antonio · Bernardo de Irigoyen',lat:-25.8427,lng:-54.1022,e:'🌿',
+ dato:['84.000 hectáreas','Creado en 1990'],
+ s:'La mayor área protegida provincial de Misiones: protege la selva paranaense de la cuenca alta del arroyo Urugua-í. Está pegada al sudeste del Parque Nacional Iguazú.',
+ h:['Conocer una de las mayores reservas continuas de selva paranaense.','Observación de aves y naturaleza con guardaparques.'],
+ l:'Está entre Comandante Andresito, San Antonio y Bernardo de Irigoyen. El marcador indica el centro del área.',
+ k:['Es un área de conservación: preguntá a los guardaparques qué sectores se pueden visitar y cómo ingresar.'],
+ u:[['Turismo de Misiones','https://misiones.tur.ar/']]},
+{id:'esmeralda',t:'pro',tag:['selva'],n:'Parque Provincial Esmeralda',loc:'San Pedro',lat:-26.8333,lng:-54.0333,e:'🦜',
+ dato:['31.619 hectáreas','Núcleo de la Reserva Yabotí'],
+ s:'Protege la cuenca del arroyo Yabotí, con selva y bosques de araucaria. Es parte de la Reserva de Biosfera Yabotí y tiene una estación biológica para investigación (Marcio Ayres).',
+ h:['Naturaleza y observación de aves con guía.','Complemento de una visita a Moconá.'],
+ l:'En el departamento San Pedro. El marcador indica el centro aproximado del área.',
+ k:['Es un área de conservación con uso científico: consultá al Ministerio de Ecología antes de ir.'],
+ u:[['Turismo de Misiones','https://misiones.tur.ar/']]},
+{id:'cruce',t:'pro',tag:['selva'],n:'Parque Provincial Cruce Caballero',loc:'San Pedro',lat:-26.5182,lng:-53.9937,e:'🌲',
+ dato:['600 hectáreas','Bosque de araucaria'],
+ s:'Uno de los mejores remanentes del bosque de araucaria (pino Paraná) de altura que quedan en la Argentina, con helechos arborescentes y aves propias de ese ambiente.',
+ h:['Sendero circular de unos 5 km (mínimo unas 2 horas).','Observación de aves durante todo el año.'],
+ l:'Desde la RN 14, la guardería está a 5 km por camino de tierra empinado (se recomienda 4x4). Conviene salir con guía desde San Pedro.',
+ k:['Con lluvia el camino se complica.','Se recomienda ir con guía.'],
+ u:[['Turismo de Misiones','https://misiones.tur.ar/']]},
+{id:'araucaria',t:'pro',aprox:1,tag:['selva'],n:'Parque Provincial de la Araucaria',loc:'San Pedro (ciudad)',lat:-26.6292,lng:-54.1133,e:'🌲',
+ dato:['92 hectáreas','Dentro de la ciudad'],
+ s:'Pequeño parque dentro de la ciudad de San Pedro. Se visita por sus araucarias y por las aves típicas del bosque de pino Paraná.',
+ h:['Caminata corta entre araucarias.','Observación de aves.'],
+ l:'Ingreso en F. Esquiu y Grondona, San Pedro. El marcador está en el centro de la ciudad (aproximado).',
+ k:['Ubicación aproximada en el mapa.'],
+ u:[['Turismo de Misiones','https://misiones.tur.ar/']]},
+{id:'fachinal',t:'pro',tag:['selva'],n:'Parque Provincial Fachinal',loc:'Sur de Misiones',lat:-27.6364,lng:-55.7288,e:'🥾',
+ dato:['Abierto de 8 a 18 (según Aves Argentinas)'],
+ s:'Parque provincial del sur de Misiones, con un sendero de dificultad media-baja, centro de visitantes y buena observación de aves.',
+ h:['Caminar un sendero con una pequeña subida.','Observar aves y visitar el centro de visitantes.'],
+ l:'Se llega desde la RN 105: 9 km por la Ruta Provincial 205, de tierra, y 200 m por una calle angosta.',
+ k:['Datos de una guía de Aves Argentinas: confirmá horarios y servicios.','Con lluvia el camino de tierra se complica.'],
+ u:[['Turismo de Misiones','https://misiones.tur.ar/']]},
+{id:'canadon',t:'pro',aprox:1,tag:['saltos','selva'],n:'Parque Provincial Cañadón de Profundidad',loc:'Profundidad',lat:-27.567,lng:-55.717,e:'🌴',
+ dato:['19 hectáreas','A 38 km de Posadas'],
+ s:'Parque chico cerca de Posadas, con una cascada en un cañadón, lecho de basalto, orquídeas, bromelias y aves como el tucán grande.',
+ h:['Dos senderos señalizados de dificultad media-baja.','Camping para 100 a 150 personas, con sanitarios, agua, parrillas y mesas.','Ver la cascada y observar aves.'],
+ l:'Salida Candelaria de la RN 12 y 14 km por la Ruta Provincial 204 hasta Profundidad; el último tramo es de tierra.',
+ k:['Aves Argentinas lo describe abierto de lunes a viernes de 8 a 18: confirmalo.','El marcador está en la localidad (aproximado).'],
+ u:[['Turismo de Misiones','https://misiones.tur.ar/']]},
+{id:'crovetto',t:'pro',tag:['saltos','selva'],n:'Parque Provincial Sierra Ing. Raúl Martínez Crovetto',loc:'San José',lat:null,lng:null,e:'🌄',
+ dato:['1.088 hectáreas','5 saltos'],
+ s:'Parque de sierra en el sur de Misiones con cinco saltos, senderos con escaleras y arroyos, y casi 190 especies de aves registradas.',
+ h:['Recorrer unos 3,5 km de senderos de dificultad media.','Ver los saltos Colmena Milenaria, El Ceibo, Golondrina, La Gruta y Yateí.','Observación de aves.'],
+ l:'Unos 74 km de Posadas. Hay cinco accesos de tierra; el más corto sale de la RN 14, km 801, con 17 km de tierra. También desde Apóstoles, Cerro Azul, Concepción y San José.',
+ k:['Los caminos solo se pueden transitar sin lluvia.','Entrada libre con aporte voluntario (según Aves Argentinas): confirmalo.','Sin marcador exacto: usá el botón para buscarlo en Google Maps.'],
+ u:[['Turismo de Misiones','https://misiones.tur.ar/']]},
+{id:'cruz',t:'tem',aprox:1,tag:['historia'],n:'Parque Temático de la Cruz · Santa Ana',loc:'Santa Ana',lat:-27.404,lng:-55.58,e:'✝️',
+ dato:['Cerro a 360 m','Cruz metálica de 52 m'],
+ s:'Parque provincial sobre el cerro Santa Ana. Una cruz metálica de 52 metros sobre un edificio con ascensores funciona como mirador, con vista a la selva, al río Paraná y a Posadas. Se inauguró en 2011.',
+ h:['Subir al mirador de la cruz (según el clima).','Capilla, mariposario, orquidario y senderos temáticos.','Propuestas de astroturismo y noches especiales.'],
+ l:'Unos 50 km de Posadas, cerca de Santa Ana. La cruz se ve desde la RN 12.',
+ k:['Aves Argentinas lo describe abierto de 8 a 18; el mirador se paga aparte. Confirmá horarios y tarifas.','Ubicación aproximada en el mapa.'],
+ u:[['Turismo de Misiones','https://misiones.tur.ar/']]},
+{id:'puma',t:'tem',tag:['selva'],n:'Parque Ecológico El Puma',loc:'Candelaria',lat:null,lng:null,e:'🐆',
+ dato:['23 km de Posadas','Centro de fauna silvestre'],
+ s:'Centro de rehabilitación de fauna silvestre del Ministerio de Ecología de Misiones. Se pueden ver animales en recuperación y aves en vuelo libre.',
+ h:['Recorrer el parque y ver los animales en rehabilitación.','Merendero con quincho, sanitarios y agua potable.','Los martes a viernes por la mañana se puede visitar el vivero de plantas nativas.'],
+ l:'A 23 km de Posadas por la RN 12 y un camino corto asfaltado desde una rotonda.',
+ k:['Aves Argentinas lo describe abierto de martes a domingo y feriados, de 8 a 18: confirmalo.','No hay camping ni bar. Se pide una colaboración.','Sin marcador exacto: usá el botón para buscarlo en Google Maps.'],
+ u:[['Turismo de Misiones','https://misiones.tur.ar/']]},
+{id:'sanignacio',t:'jes',tag:['historia'],n:'San Ignacio Miní',loc:'San Ignacio',lat:-27.2555,lng:-55.5317,e:'🏛️',
+ dato:['Patrimonio Mundial (1984)','A unos 60 km de Posadas'],
+ s:'La misión jesuítico-guaraní mejor conservada de Misiones. "Miní" (menor, en guaraní) la distingue de San Ignacio Guazú, en Paraguay. Tiene museo y centro de interpretación.',
+ h:['Recorrer las ruinas de la iglesia, la plaza y las viviendas.','Visitar el museo y el centro de interpretación.','Combinarla con Teyú Cuaré, a pocos kilómetros.'],
+ l:'En pleno centro de San Ignacio, por la RN 12, unos 60 km al norte de Posadas.',
+ k:['Un mismo ticket cubre los cuatro sitios jesuíticos de Misiones (según nota de prensa): confirmalo.'],
+ u:[['UNESCO','https://whc.unesco.org/es/list/275/']]},
+{id:'loreto',t:'jes',tag:['historia'],n:'Nuestra Señora de Loreto',loc:'Cerca de San Ignacio',lat:-27.3331,lng:-55.518,e:'🏛️',
+ dato:['Patrimonio Mundial (1984)'],
+ s:'Ruinas de una misión jesuítico-guaraní que mantiene su entorno rural original, parcialmente cubiertas por la vegetación.',
+ h:['Caminar entre las ruinas en un ambiente tranquilo.'],
+ l:'Zona rural cerca de San Ignacio, en el circuito jesuítico.',
+ k:['Está menos conservada que San Ignacio Miní.'],
+ u:[['UNESCO','https://whc.unesco.org/es/list/275/']]},
+{id:'santaana',t:'jes',tag:['historia'],n:'Nuestra Señora de Santa Ana',loc:'Santa Ana',lat:-27.3906,lng:-55.5806,e:'🏛️',
+ dato:['Fundada en 1633','Patrimonio Mundial (1984)'],
+ s:'Misión jesuítico-guaraní fundada en 1633, a unos 2 km de la localidad de Santa Ana y no muy lejos de San Ignacio.',
+ h:['Recorrer las ruinas y su entorno.','Combinarla con la Cruz de Santa Ana.'],
+ l:'A 2 km de la localidad de Santa Ana, cerca de la RN 12.',
+ k:['Está menos conservada que San Ignacio Miní.'],
+ u:[['UNESCO','https://whc.unesco.org/es/list/275/']]},
+{id:'santamaria',t:'jes',tag:['historia'],n:'Santa María la Mayor',loc:'Departamento Concepción',lat:-27.8882,lng:-55.3446,e:'🏛️',
+ dato:['Fundada en 1626','Patrimonio Mundial (1984)'],
+ s:'Misión fundada en 1626 que en 1744 llegó a tener 993 habitantes. Hoy se ven sus ruinas parcialmente cubiertas por la selva.',
+ h:['Recorrer las ruinas y su entorno rural.'],
+ l:'En el sur de Misiones, en el departamento Concepción.',
+ k:['Está menos conservada que San Ignacio Miní.'],
+ u:[['UNESCO','https://whc.unesco.org/es/list/275/']]}
+,{id:"costanera",t:'mun',tag:["ciudad"],n:"Costanera de Posadas",loc:"Posadas",lat:-27.355054,lng:-55.892033,e:"🌅",dato:["Unos 8 km sobre el Paraná"],
+ s:"Paseo a orillas del río Paraná con vistas panorámicas, áreas de recreación y propuestas gastronómicas. Desde ahí se ve el puente San Roque González de Santa Cruz que une Posadas con Encarnación (Paraguay).",
+ h:["Caminar, andar en bici o tomar mate mirando el río.", "Ver el atardecer y la costanera de noche.", "Juegos y espacios verdes para chicos."],
+ l:"En la ciudad de Posadas, a lo largo del río Paraná.",
+ k:["El marcador está en el primer tramo de la costanera; el paseo se extiende por varios tramos."],
+ u:[["Turismo de Misiones", "https://misiones.tur.ar/"]]},
+{id:"roth",t:'mun',tag:["ciudad", "selva"],n:"Jardín Botánico Alberto Roth",loc:"Posadas",lat:-27.408502,lng:-55.896606,e:"🌺",dato:["Dentro de la ciudad"],
+ s:"Espacio verde de Posadas con especies nativas y exóticas, mencionado por la oferta turística oficial de la ciudad junto al Parque de la Ciudad.",
+ h:["Paseo tranquilo entre plantas y árboles.", "Observación de aves en pleno centro urbano."],
+ l:"En la ciudad de Posadas.",
+ k:["Horarios y acceso: confirmalos con la Municipalidad."],
+ u:[["Turismo de Misiones", "https://misiones.tur.ar/"]]},
+{id:"paraguayo",t:'mun',tag:["ciudad"],n:"Parque Paraguayo",loc:"Posadas",lat:-27.354789,lng:-55.893535,e:"🌳",dato:["Espacio público"],
+ s:"Parque público de Posadas, conocido por su escultura \"El Guitarrista\" y por ser parte de los paseos de la ciudad.",
+ h:["Paseo corto y descanso al aire libre."],
+ l:"En la ciudad de Posadas.",
+ k:["Queda frente a la costanera, sobre la calle Roque González."],
+ u:[["Turismo de Misiones", "https://misiones.tur.ar/"]]},
+{id:"naciones",aprox:1,t:'mun',tag:["ciudad", "historia"],n:"Parque de las Naciones",loc:"Oberá",lat:-27.497375,lng:-55.11159,e:"🎪",dato:["10 hectáreas", "Sede de la Fiesta Nacional del Inmigrante"],
+ s:"Predio de 10 hectáreas donde conviven las casas típicas de las catorce colectividades que forman Oberá. Allí se hace cada año la Fiesta Nacional del Inmigrante. Tiene un museo histórico.",
+ h:["Recorrer las casas típicas de cada colectividad.", "Visitar el museo histórico y de ciencias naturales.", "Ir en septiembre, durante la Fiesta del Inmigrante."],
+ l:"En la ciudad de Oberá.",
+ k:["El marcador está junto al parque (ubicación aproximada).", "Horarios y entradas varían con la temporada: confirmalos antes de ir."],
+ u:[["Turismo de Misiones", "https://misiones.tur.ar/"]]},
+{id:"berrondo",t:'mun',tag:["ciudad", "saltos"],n:"Complejo Turístico Salto Berrondo",loc:"Oberá",lat:-27.4818712,lng:-55.1962623,e:"💦",dato:["Salto de una sola caída", "Complejo municipal"],
+ s:"Complejo con un salto de una sola caída, parque, lago, canchas y camping. Es uno de los atractivos más visitados de Oberá, a unos 9 km de la ciudad.",
+ h:["Bañarse y pasar el día en el parque.", "Camping y quinchos.", "Eventos y fiestas de verano."],
+ l:"A unos 9 km de la ciudad de Oberá.",
+ k:["Las alturas que dan las notas de prensa varían (entre 12 y 15 m): no tomes el dato como exacto.", "Confirmá tarifas y horarios en la Municipalidad de Oberá."],
+ u:[["Turismo de Misiones", "https://misiones.tur.ar/"]]},
+{id:"schwelm",t:'mun',tag:["ciudad", "historia"],n:"Parque Schwelm",loc:"Eldorado",lat:-26.41269,lng:-54.68894,e:"🌴",dato:["Acceso gratuito (según fuentes locales)"],
+ s:"Gran espacio verde frente al Paraná, con zona de camping, deportes y vivero municipal. La Casa del Fundador es hoy el Museo Municipal, con piezas arqueológicas.",
+ h:["Pasar el día al aire libre, hacer asados y deporte.", "Visitar el Museo Municipal (Casa del Fundador).", "Caminar por la costanera y el puerto."],
+ l:"En Eldorado, sobre el río Paraná. Eldorado queda a unos 206 km de Posadas por la RN 12.",
+ k:["El marcador sale del código plus H8P6+WCV: es aproximado (unos 15 m)."],
+ u:[["Turismo de Misiones", "https://misiones.tur.ar/"]]},
+{id:"kuppers",t:'mun',tag:["ciudad", "saltos"],n:"Parque Natural Municipal Salto Küppers",loc:"Eldorado",lat:-26.385752,lng:-54.6822049,e:"💧",dato:["Parque municipal con guardaparque"],
+ s:"Parque natural municipal con un salto, muy cerca de la avenida San Martín, en el acceso a la ciudad. Se puede recorrer con guardaparque.",
+ h:["Caminar los senderos hasta el salto.", "Observación de naturaleza cerca de la ciudad."],
+ l:"En el acceso a Eldorado, cerca de la av. San Martín.",
+ k:["Queda en el acceso a la ciudad: preguntá en el parque por los horarios y el estado del sendero."],
+ u:[["Turismo de Misiones", "https://misiones.tur.ar/"]]},
+{id:"parquesur",t:'mun',tag:["ciudad"],n:"Parque Sur",loc:"Dos de Mayo",lat:-27.04069,lng:-54.68394,e:"🏞️",dato:["17 hectáreas", "Acceso libre"],
+ s:"Parque municipal de 17 hectáreas, principal punto de encuentro turístico de Dos de Mayo. Tiene quinchos, parrillas, laguna con paseos y canchas de fútbol y básquet.",
+ h:["Pasar el día con quinchos y parrillas.", "Paseo por la laguna.", "Hacer deporte."],
+ l:"En Dos de Mayo, en el centro de Misiones. La oficina de turismo está en el Paseo Cultural, sobre la av. del Colono.",
+ k:["Se visitan también los saltos de la zona (por ejemplo Salto Orquídeas y Salto Caracol): consultá en la oficina de turismo cómo llegar."],
+ u:[["Turismo de Misiones", "https://misiones.tur.ar/"]]},
+{id:"botanicosv",t:'mun',tag:["ciudad", "selva"],n:"Jardín Botánico Municipal",loc:"San Vicente",lat:-26.99069,lng:-54.49081,e:"🌿",dato:["Especies nativas y exóticas"],
+ s:"Espacio donde se preservan especies nativas y exóticas. Forma parte del city tour mínimo de San Vicente, junto con la iglesia San Vicente de Paul.",
+ h:["Caminata corta y observación de plantas.", "Se complementa en invierno con actividades organizadas en la ciudad."],
+ l:"En la ciudad de San Vicente, sierras centrales de Misiones.",
+ k:["Ubicación tomada de un código plus: es aproximada (unos 15 m).", "La zona de San Vicente tiene saltos y cascadas, algunos en predios privados: consultá en la oficina de turismo."],
+ u:[["Turismo de Misiones", "https://misiones.tur.ar/"]]},
+{id:"tabay",t:'mun',tag:["ciudad", "saltos"],n:"Parque Municipal Saltos del Tabay",loc:"Jardín América",lat:-26.99806,lng:-55.17944,e:"💧",dato:["Parque municipal"],
+ s:"Parque municipal con saltos, incluido por el Ministerio de Turismo en su lista de rincones turísticos de Misiones.",
+ h:["Visitar los saltos y caminar por el parque."],
+ l:"En Jardín América.",
+ k:["Ubicación tomada de un código plus (Puerto Leoni): es aproximada."],
+ u:[["Turismo de Misiones", "https://misiones.tur.ar/"]]},
+{id:"gruta",t:'mun',tag:["ciudad", "selva"],n:"Gruta India · Parque Natural Municipal",loc:"Garuhapé",lat:-26.7561023,lng:-54.918179,e:"🪨",dato:["Parque natural municipal"],
+ s:"Parque natural municipal de Garuhapé, listado por el Ministerio de Turismo entre los rincones turísticos de la provincia.",
+ h:["Caminar por el parque y ver su naturaleza."],
+ l:"En Garuhapé.",
+ k:["Ubicación tomada de un código plus: es aproximada (unos 15 m)."],
+ u:[["Turismo de Misiones", "https://misiones.tur.ar/"]]},
+{id:"cunapiru",t:'mun',tag:["ciudad", "saltos"],n:"Camping Municipal Salto del Cuña Pirú",loc:"Ruiz de Montoya",lat:-27.03719,lng:-55.03606,e:"⛺",dato:["Camping municipal"],
+ s:"Camping municipal junto a un salto del arroyo Cuña Pirú, rodeado de parque. Según el Ministerio de Turismo se llega por la RN 12 o por la RP 7, ambas asfaltadas.",
+ h:["Acampar y bañarse en verano.", "Ver el salto en el arroyo."],
+ l:"En Ruiz de Montoya, a unos 8 km del centro.",
+ k:["Ubicación tomada de un código plus: es aproximada (unos 15 m)."],
+ u:[["Turismo de Misiones", "https://misiones.tur.ar/"]]},
+{id:"chavez",t:'mun',tag:["ciudad", "saltos"],n:"Balneario Municipal Salto Chávez",loc:"Campo Grande",lat:-27.2712582,lng:-54.9223307,e:"🏊",dato:["Balneario municipal"],
+ s:"Balneario municipal con un salto, en la localidad de Campo Grande.",
+ h:["Pasar el día en el balneario."],
+ l:"En Campo Grande.",
+ k:["Confirmá horarios y accesos con la Municipalidad de Campo Grande."],
+ u:[["Turismo de Misiones", "https://misiones.tur.ar/"]]}
+,{id:"catedralpos",t:'fe',tag:['fe','ciudad'],n:"Catedral San José",loc:"Posadas",lat:null,lng:null,e:'⛪',dato:["Catedral de Posadas"],
+ s:"Catedral de la capital de Misiones, frente a la plaza principal. Forma parte de los circuitos de la fe de la zona sur y de la tradicional visita de las Siete Iglesias en Semana Santa.",
+ h:["Visitar el templo y la plaza.", "Sumarte al Circuito de las 7 Iglesias en Semana Santa."],
+ l:"En Posadas.",
+ k:["Sin marcador exacto: usá el botón para buscarlo en Google Maps.", "Respetá los horarios de culto y vestí de forma adecuada para entrar."],
+ u:[["Turismo religioso de Misiones", "https://misiones.tur.ar/wp-content/uploads/2024/10/TURISMO_RELIGIOSO_2024.pdf"]]},
+{id:"stellamaris",t:'fe',tag:['fe','ciudad'],n:"Capilla Stella Maris",loc:"Posadas",lat:null,lng:null,e:'⛪',dato:["Circuito de la fe"],
+ s:"Capilla de Posadas incluida por el Ministerio de Turismo en los circuitos de turismo religioso de la zona sur.",
+ h:["Visitarla dentro del circuito de la fe de Posadas."],
+ l:"En Posadas.",
+ k:["Sin marcador exacto: usá el botón para buscarlo en Google Maps.", "Respetá los horarios de culto y vestí de forma adecuada para entrar."],
+ u:[["Turismo religioso de Misiones", "https://misiones.tur.ar/wp-content/uploads/2024/10/TURISMO_RELIGIOSO_2024.pdf"]]},
+{id:"inmaculada",t:'fe',tag:['fe','ciudad'],n:"Parroquia Inmaculada Concepción de la Virgen María",loc:"Oberá",lat:null,lng:null,e:'⛪',dato:["Greco-católica ucraniana"],
+ s:"Parroquia greco-católica ucraniana de Oberá, uno de los templos que muestran la herencia de las colectividades inmigrantes. Oberá tiene más de 65 iglesias de distintos credos.",
+ h:["Ver su arquitectura y sus detalles ucranianos.", "Recorrerla junto con la Iglesia Ortodoxa Rusa."],
+ l:"En Oberá.",
+ k:["Sin marcador exacto: usá el botón para buscarlo en Google Maps.", "Respetá los horarios de culto y vestí de forma adecuada para entrar."],
+ u:[["Turismo religioso de Misiones", "https://misiones.tur.ar/wp-content/uploads/2024/10/TURISMO_RELIGIOSO_2024.pdf"]]},
+{id:"ortodoxa",t:'fe',tag:['fe','ciudad'],n:"Iglesia Ortodoxa Rusa Santísima Trinidad",loc:"Oberá",lat:null,lng:null,e:'⛪',dato:["Patriarcado de Moscú"],
+ s:"Templo ortodoxo ruso de Oberá, parte del Circuito de Fe de la ciudad, que refleja la diversidad de culturas inmigrantes.",
+ h:["Conocer su arquitectura característica."],
+ l:"En Oberá.",
+ k:["Sin marcador exacto: usá el botón para buscarlo en Google Maps.", "Respetá los horarios de culto y vestí de forma adecuada para entrar."],
+ u:[["Turismo religioso de Misiones", "https://misiones.tur.ar/wp-content/uploads/2024/10/TURISMO_RELIGIOSO_2024.pdf"]]},
+{id:"sanvicentep",t:'fe',tag:['fe','ciudad'],n:"Parroquia San Vicente de Paul",loc:"San Vicente",lat:null,lng:null,e:'⛪',dato:["Parte del city tour de San Vicente"],
+ s:"Parroquia de San Vicente, incluida en el recorrido básico de la ciudad junto con el jardín botánico municipal.",
+ h:["Visitar el templo en un city tour corto.", "Sumar el Jardín Botánico Municipal."],
+ l:"En San Vicente.",
+ k:["Sin marcador exacto: usá el botón para buscarlo en Google Maps.", "Respetá los horarios de culto y vestí de forma adecuada para entrar."],
+ u:[["Turismo religioso de Misiones", "https://misiones.tur.ar/wp-content/uploads/2024/10/TURISMO_RELIGIOSO_2024.pdf"]]},
+{id:"virgendelcarmen",t:'fe',tag:['fe','ciudad'],n:"Catedral Virgen del Carmen",loc:"Puerto Iguazú",lat:null,lng:null,e:'⛪',dato:["Circuito de la fe de la zona norte"],
+ s:"Catedral de Puerto Iguazú, incluida en el circuito de la fe de la zona norte de Misiones.",
+ h:["Visitarla en el centro de la ciudad."],
+ l:"En Puerto Iguazú.",
+ k:["Sin marcador exacto: usá el botón para buscarlo en Google Maps.", "Respetá los horarios de culto y vestí de forma adecuada para entrar."],
+ u:[["Turismo religioso de Misiones", "https://misiones.tur.ar/wp-content/uploads/2024/10/TURISMO_RELIGIOSO_2024.pdf"]]},
+{id:"espiritusanto",t:'fe',tag:['fe','ciudad'],n:"Iglesia Espíritu Santo",loc:"Eldorado",lat:null,lng:null,e:'⛪',dato:["Circuito de la fe de la zona norte"],
+ s:"Iglesia de Eldorado incluida en el circuito de la fe de la zona norte.",
+ h:["Conocer el templo y el centro de la ciudad."],
+ l:"En Eldorado.",
+ k:["Sin marcador exacto: usá el botón para buscarlo en Google Maps.", "Respetá los horarios de culto y vestí de forma adecuada para entrar."],
+ u:[["Turismo religioso de Misiones", "https://misiones.tur.ar/wp-content/uploads/2024/10/TURISMO_RELIGIOSO_2024.pdf"]]},
+{id:"czestochowa",t:'fe',tag:['fe','ciudad'],n:"Capilla Czestochowa",loc:"Wanda",lat:null,lng:null,e:'⛪',dato:["Circuito de la fe"],
+ s:"Capilla de Wanda ligada a la colectividad polaca. Aparece en las propuestas de turismo religioso de la provincia.",
+ h:["Visitarla junto con otras propuestas de la zona."],
+ l:"En Wanda.",
+ k:["Sin marcador exacto: usá el botón para buscarlo en Google Maps.", "Respetá los horarios de culto y vestí de forma adecuada para entrar."],
+ u:[["Turismo religioso de Misiones", "https://misiones.tur.ar/wp-content/uploads/2024/10/TURISMO_RELIGIOSO_2024.pdf"]]},
+{id:"sanluis",t:'fe',tag:['fe','ciudad'],n:"Parroquia San Luis Gonzaga",loc:"Capioví",lat:null,lng:null,e:'⛪',dato:["Circuito de la fe de la zona centro"],
+ s:"Iglesia de Capioví incluida en el circuito de la fe de la zona centro de Misiones.",
+ h:["Visitar el templo de la localidad."],
+ l:"En Capioví.",
+ k:["Sin marcador exacto: usá el botón para buscarlo en Google Maps.", "Respetá los horarios de culto y vestí de forma adecuada para entrar."],
+ u:[["Turismo religioso de Misiones", "https://misiones.tur.ar/wp-content/uploads/2024/10/TURISMO_RELIGIOSO_2024.pdf"]]},
+{id:"cruzmilagros",t:'fe',tag:['fe','ciudad'],n:"Capilla Cruz de los Milagros",loc:"Apóstoles",lat:null,lng:null,e:'⛪',dato:["Circuito de la fe de la zona sur"],
+ s:"Capilla de Apóstoles listada entre los sitios del circuito de la fe de la zona sur.",
+ h:["Visitarla dentro del circuito de la fe."],
+ l:"En Apóstoles.",
+ k:["Sin marcador exacto: usá el botón para buscarlo en Google Maps.", "Respetá los horarios de culto y vestí de forma adecuada para entrar."],
+ u:[["Turismo religioso de Misiones", "https://misiones.tur.ar/wp-content/uploads/2024/10/TURISMO_RELIGIOSO_2024.pdf"]]}
+];
+var CIRC=[
+{n:'Circuito de la fe',d:'Catedral de Posadas, Cruz de Santa Ana, San Ignacio y las iglesias de Oberá',ids:['catedralpos','stellamaris','cruz','sanignacio','inmaculada','ortodoxa']},
+{n:'Circuito jesuítico',d:'San Ignacio Miní, Loreto, Santa Ana y Santa María la Mayor',ids:['sanignacio','loreto','santaana','santamaria']},
+{n:'Cataratas y norte',d:'Parque Nacional Iguazú y el Parque Provincial Urugua-í, pegado a él',ids:['iguazu','uruguai']},
+{n:'Selva del este',d:'Moconá, Esmeralda y Cruce Caballero (Reserva Yabotí y alrededores)',ids:['mocona','esmeralda','cruce','araucaria']},
+{n:'Saltos del centro',d:'Salto Encantado, en el valle del Cuñá Pirú',ids:['encantado']},
+{n:'Escapadas desde Posadas',d:'Teyú Cuaré, San Ignacio, Santa Ana y Cañadón de Profundidad',ids:['teyu','sanignacio','cruz','santaana','canadon']}
+];
+var FILT=[['todos','Todos'],['saltos','💦 Saltos'],['selva','🌳 Selva y aves'],['historia','🏛️ Historia'],['ciudad','🏙️ En las ciudades'],['fe','⛪ Iglesias']];
+var f='todos',sel=null,circ=null,map=null,mk={},fav=[];
+try{fav=JSON.parse(localStorage.getItem('misFav')||'[]')}catch(e){}
+function guardar(){try{localStorage.setItem('misFav',JSON.stringify(fav))}catch(e){}}
+function vis(p){if(circ)return circ.indexOf(p.id)>=0;return f==='todos'||p.tag.indexOf(f)>=0}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function chips(){document.getElementById('chips').innerHTML=FILT.map(function(x){return'<button class="chip'+(!circ&&f===x[0]?' on':'')+'" onclick="setF(\''+x[0]+'\')">'+x[1]+'</button>'}).join('')}
+function setF(v){f=v;circ=null;chips();pintar()}
+function setC(i){circ=CIRC[i].ids;chips();pintar();document.getElementById('mapa').scrollIntoView({behavior:'smooth',block:'start'})}
+function pin(p,on){var t=T[p.t];return L.divIcon({className:'',html:'<div class="pin'+(on?' sel':'')+'" style="background:'+t.c+'"><i>'+p.e+'</i></div>',iconSize:[34,34],iconAnchor:[17,34]})}
+function mapa(){
+  if(!window.L){document.getElementById('mapa').style.display='none';document.getElementById('sinmapa').style.display='block';return}
+  map=L.map('mapa',{scrollWheelZoom:false}).setView([-26.9,-54.6],7);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:17,attribution:'© OpenStreetMap'}).addTo(map);
+  L_.forEach(function(p){if(p.lat==null)return;var m=L.marker([p.lat,p.lng],{icon:pin(p,false),title:p.n});m.on('click',function(){elegir(p.id,false)});mk[p.id]=m})
+}
+function pintar(){
+  var vs=L_.filter(vis);
+  if(map){var pts=[];Object.keys(mk).forEach(function(id){var p=L_.filter(function(q){return q.id===id})[0];if(vis(p)){mk[id].addTo(map);pts.push([p.lat,p.lng])}else map.removeLayer(mk[id])});
+    if(pts.length>1)map.fitBounds(pts,{padding:[30,30],maxZoom:10});else if(pts.length===1)map.setView(pts[0],10)}
+  document.getElementById('tl').textContent='📍 '+(circ?'Lugares del circuito':'Todos los lugares')+' ('+vs.length+')';
+  document.getElementById('lista').innerHTML=vs.map(function(p){var t=T[p.t];return'<div class="it'+(sel===p.id?' on':'')+'" onclick="elegir(\''+p.id+'\',true)"><span class="e">'+p.e+'</span><b>'+esc(p.n)+'</b><button class="st" aria-label="Guardar" onclick="event.stopPropagation();fv(\''+p.id+'\')">'+(fav.indexOf(p.id)>=0?'⭐':'☆')+'</button><small>'+t.n+' · '+esc(p.loc)+'</small></div>'}).join('');
+}
+function fv(id){var i=fav.indexOf(id);if(i>=0)fav.splice(i,1);else fav.push(id);guardar();pintar();if(sel===id)ficha(id)}
+function elegir(id,centrar){sel=id;var p=L_.filter(function(q){return q.id===id})[0];
+  Object.keys(mk).forEach(function(k){mk[k].setIcon(pin(L_.filter(function(q){return q.id===k})[0],k===id))});
+  if(map&&p.lat!=null&&centrar)map.setView([p.lat,p.lng],Math.max(map.getZoom(),10));
+  ficha(id);pintar();var el=document.getElementById('ficha');try{el.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}}
+function ficha(id){
+  var p=L_.filter(function(q){return q.id===id})[0],t=T[p.t],el=document.getElementById('ficha');
+  var ver=p.lat!=null?'https://www.google.com/maps/search/?api=1&query='+p.lat+','+p.lng:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.n+' '+p.loc+' Misiones Argentina');
+  var ruta=p.lat!=null?'https://www.google.com/maps/dir/?api=1&destination='+p.lat+','+p.lng:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.n+' '+p.loc+' Misiones Argentina');
+  el.style.borderLeftColor=t.c;el.style.display='block';
+  el.innerHTML='<h3>'+p.e+' '+esc(p.n)+'</h3><div class="sub"><span class="badge" style="background:'+t.c+'">'+t.n+'</span>'+esc(p.loc)+'</div>'+
+   p.dato.map(function(d){return'<span class="dato">'+esc(d)+'</span>'}).join('')+
+   '<p>'+esc(p.s)+'</p><h4>Qué hacer</h4><ul>'+p.h.map(function(x){return'<li>'+esc(x)+'</li>'}).join('')+'</ul>'+
+   '<h4>Cómo llegar</h4><p>'+esc(p.l)+'</p><h4>Tené en cuenta</h4><ul>'+p.k.map(function(x){return'<li>'+esc(x)+'</li>'}).join('')+'</ul>'+
+   '<div class="btns"><a class="btn p" target="_blank" rel="noopener" href="'+ver+'">📍 Abrir en Google Maps</a>'+(p.lat!=null?'<a class="btn" target="_blank" rel="noopener" href="'+ruta+'">🚗 Cómo llegar</a>':'')+
+   p.u.map(function(u){return'<a class="btn" target="_blank" rel="noopener" href="'+u[1]+'">🌐 '+esc(u[0])+'</a>'}).join('')+
+   '<button class="btn" onclick="fv(\''+p.id+'\')">'+(fav.indexOf(p.id)>=0?'⭐ Guardado':'☆ Guardar')+'</button></div>';
+}
+document.getElementById('circuitos').innerHTML=CIRC.map(function(c,i){return'<div class="circ" onclick="setC('+i+')"><b>'+c.n+'</b><small>'+c.d+'</small></div>'}).join('');
+chips();mapa();pintar();
+</script>
+<script>
+/* Medición (solo en GitHub Pages): Cloudflare + Google + ficha por ficha */
+(function(){
+  if(location.hostname!=='simpleappgfr-lgtm.github.io') return;
+  try{var a=document.createElement('script');a.defer=true;a.src='/analytics.js';document.head.appendChild(a);}catch(e){}
+  try{(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-K6QRS94X');}catch(e){}
+  var base='/turismo/', ult=null, back=false;
+  function reg(id){ if(!id||id===ult) return; ult=id; try{ history.pushState({sv:id},'',base+encodeURIComponent(id)+'/'); }catch(e){} }
+  var pe=window.elegir;
+  if(typeof pe==='function'){ window.elegir=elegir=function(id,c){ var r=pe.apply(this,arguments); if(!back) setTimeout(function(){reg(id);},50); return r; }; }
+  var pc=window.setC;
+  if(typeof pc==='function'){ window.setC=setC=function(i){ var r=pc.apply(this,arguments); try{ reg('circuito-'+String(CIRC[i].n||i).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/^circuito\s+(de la\s+|del\s+|de\s+)?/,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')); }catch(e){} return r; }; }
+  var pf=window.setF;
+  if(typeof pf==='function'){ window.setF=setF=function(v){ var r=pf.apply(this,arguments); reg('filtro-'+v); return r; }; }
+  window.addEventListener('popstate',function(){ var m=location.pathname.match(/^\/turismo\/([^\/]+)\/?$/); if(m){ var id=decodeURIComponent(m[1]); if(/^(circuito|filtro)-/.test(id)) return; back=true; ult=id; try{elegir(id,true);}catch(x){} back=false; } });
+})();
+</script>
+</body>
+</html>
