@@ -1664,6 +1664,7 @@ footer { background:var(--card); border-top:1px solid var(--border); padding:12p
   <button onclick="hdrMenuGo('empresas')"><span class="hdr-dd-ic">🏪</span>Negocios</button>
   <button onclick="hdrMenuGo('gracias');graciasCargar();" class="solo-sanvicente"><span class="hdr-dd-ic">💚</span>Gracias a quienes nos ayudan</button>
   <button onclick="hdrMenuGo('calendario')"><span class="hdr-dd-ic">📆</span>Calendario</button>
+  <button class="solo-ar solo-mis modo-normal-only" onclick="hdrMenuGo('misiones-turismo')"><span class="hdr-dd-ic">🌳</span>Atractivos de Misiones</button>
   <button onclick="hdrMenuGo('playas-brasil')"><span class="hdr-dd-ic">🏖️</span>Playas de Brasil</button>
   <button onclick="closeHdrMenu();irAJuegos()"><span class="hdr-dd-ic">🧩</span>Juegos</button>
   <button onclick="closeHdrMenu();activarModoSoloApps()"><span class="hdr-dd-ic">📲</span>Aplicaciones SimpleApp</button>
@@ -1728,6 +1729,9 @@ footer { background:var(--card); border-top:1px solid var(--border); padding:12p
 
       <button onclick="toggleMenuRutasBienvenida()" style="width:100%;background:linear-gradient(135deg,#6b4a10,#4a3308);color:#fff;border:none;border-radius:14px;padding:16px;margin-bottom:12px;font-family:'Barlow',sans-serif;font-weight:800;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;">
         🛣️ Rutas SimpleApp
+      </button>
+      <button onclick="elegirMisionesDesdeBienvenida()" style="width:100%;background:linear-gradient(135deg,#1b6b3a,#0f4d2a);color:#fff;border:none;border-radius:14px;padding:16px;margin-bottom:12px;font-family:'Barlow',sans-serif;font-weight:800;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;">
+        🌳 Misiones Turismo SimpleApp
       </button>
       <button onclick="elegirPlayasDesdeBienvenida()" style="width:100%;background:linear-gradient(135deg,#1f6f8b,#14506a);color:#fff;border:none;border-radius:14px;padding:16px;margin-bottom:12px;font-family:'Barlow',sans-serif;font-weight:800;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;">
         🏖️ Playas de Brasil SimpleApp
@@ -1856,6 +1860,7 @@ footer { background:var(--card); border-top:1px solid var(--border); padding:12p
   <button onclick="showTab('rutas-misiones',this)">🛣️ <span class="nav-label">Rutas SimpleApp</span></button>
   <button onclick="showTab('rutas-argentina',this)">🇦🇷 <span class="nav-label">Rutas Argentina</span></button>
   <button onclick="showTab('rutas-brasil',this)">🇧🇷 <span class="nav-label">Rutas Brasil</span></button>
+  <button class="solo-ar solo-mis modo-normal-only" onclick="showTab('misiones-turismo',this)">🌳 <span class="nav-label">Atractivos de Misiones</span></button>
   <button onclick="showTab('playas-brasil',this)">🏖️ <span class="nav-label">Playas de Brasil</span></button>
   <button onclick="showTab('fronteras',this)">🛂 <span class="nav-label">Fronteras SimpleApp</span></button>
   <button onclick="showTab('planificador',this)">🗓️ <span class="nav-label">Plan de Viaje SimpleApp</span></button>
@@ -1896,6 +1901,11 @@ footer { background:var(--card); border-top:1px solid var(--border); padding:12p
     <span class="ini-cortes-fl">›</span>
   </a>
 
+  <a id="ini-misiones" class="ini-cortes solo-ar solo-mis modo-normal-only" style="background:linear-gradient(135deg,#1b6b3a,#0f4d2a);animation:none;" onclick="showTab('misiones-turismo',null)" role="button">
+    <span class="ini-cortes-ic">🌳</span>
+    <span class="ini-cortes-tx"><b>Atractivos de Misiones</b><small>Parques, saltos y misiones jesuíticas · mapa y fichas</small></span>
+    <span class="ini-cortes-fl">›</span>
+  </a>
   <a id="ini-cortes" class="ini-cortes solo-ar solo-mis modo-normal-only" onclick="showTab('cortes',null)" role="button">
     <span class="ini-cortes-ic">🚧</span>
     <span class="ini-cortes-tx"><b>Novedades de cortes de rutas</b><small>Rutas y puentes de Misiones · tocá para ver</small></span>
@@ -4726,6 +4736,17 @@ footer { background:var(--card); border-top:1px solid var(--border); padding:12p
   <div id="playas-card"></div>
 </div>
 
+<div id="misiones-turismo" class="section">
+  <div class="hero-banner">
+    <div class="hb-city">ATRACTIVOS DE MISIONES</div>
+    <div class="hb-sub">Parques nacionales y provinciales, saltos y misiones jesuíticas</div>
+  </div>
+  <div id="mt-web-off" class="ct-aviso" style="display:none">📡 Sin conexión: esta sección se carga desde internet. Cuando tengas señal, volvé a entrar.</div>
+  <iframe id="mt-web" class="ct-web" title="Atractivos de Misiones" data-src="https://simpleappgfr-lgtm.github.io/misiones/" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  <a class="ct-link" href="https://simpleappgfr-lgtm.github.io/misiones/" target="_blank" rel="noopener"><span>🌐</span><b>Abrir en el navegador</b><small>Misma información, en pantalla completa</small></a>
+  <a class="ct-link" href="https://misiones.tur.ar/" target="_blank" rel="noopener"><span>🏛️</span><b>Turismo de Misiones (sitio oficial)</b><small>Horarios, tarifas y novedades de cada parque</small></a>
+</div>
+
 <div id="cortes" class="section">
   <div class="hero-banner">
     <div class="hb-city">NOVEDADES DE CORTES DE RUTAS</div>
@@ -6838,6 +6859,7 @@ function playasRuta(i) {
 }
 
 function showTab(id, btn) {
+  if (id === 'misiones-turismo' && document.body.classList.contains('city-nomis')) { id = 'inicio'; btn = null; }
   if (id === 'cortes' && document.body.classList.contains('city-nomis')) { id = 'inicio'; btn = null; }
   if (id !== 'navaja' && typeof navajaSalir === 'function') { try { navajaSalir(); } catch (e) {} }
   document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
@@ -6851,6 +6873,13 @@ function showTab(id, btn) {
   if (id === 'fronteras' && typeof initFronteras === 'function') { try { initFronteras(); } catch (e) {} }
   if (id === 'planificador' && typeof renderPlan === 'function') { try { renderPlan(); } catch (e) {} }
   if (id === 'cortes' && typeof cortesCargar === 'function') { try { cortesCargar(); } catch (e) {} }
+  if (id === 'misiones-turismo') { try {
+    var _g = document.getElementById('mt-web'), _p = document.getElementById('mt-web-off');
+    if (_g) {
+      if (navigator.onLine === false) { if (_p) _p.style.display = 'block'; }
+      else { if (_p) _p.style.display = 'none'; _g.src = _g.getAttribute('data-src') + '?t=' + Date.now(); }
+    }
+  } catch (e) {} }
   if (id === 'cortes') { try {
     var _f = document.getElementById('ct-web'), _o = document.getElementById('ct-web-off');
     if (_f) {
@@ -6999,7 +7028,7 @@ function hdrMenuGo(id) {
 // clima o de Instagram con el botón "volver"), restauramos esa sección y esa
 // ciudad en vez de mostrar siempre "inicio" / San Vicente.
 document.addEventListener('DOMContentLoaded', function () {
-  var validTabs = ['inicio','farmacias','urbanos','colectivos','colectivos-caba','trenes-posadas','empresas','emergencias','calendario','juegos','noticias','rutas-misiones','rutas-argentina','rutas-brasil','playas-brasil','fronteras','planificador','navaja','cortes','divisas','arqueo','gastos','listas','mantenimiento','mascotas','dividir','estudio','horario','promedio','tarjetas','pomodoro','planest','crucigrama','palabra','retoamigos','truco','asado','trivia-mundial','luna','fin','mkt','prod','rrhh','adm','trc','dados','naufragos','autos','medios-dm'];
+  var validTabs = ['inicio','farmacias','urbanos','colectivos','colectivos-caba','trenes-posadas','empresas','emergencias','calendario','juegos','noticias','rutas-misiones','rutas-argentina','rutas-brasil','playas-brasil','fronteras','planificador','navaja','cortes','misiones-turismo','divisas','arqueo','gastos','listas','mantenimiento','mascotas','dividir','estudio','horario','promedio','tarjetas','pomodoro','planest','crucigrama','palabra','retoamigos','truco','asado','trivia-mundial','luna','fin','mkt','prod','rrhh','adm','trc','dados','naufragos','autos','medios-dm'];
   var rawHash = (window.location.hash || '').replace('#', '');
   var partes = rawHash.split('|');
   var hashTab = partes[0];
@@ -7254,6 +7283,7 @@ var APPS_INDEX = [
   {n:'Fronteras SimpleApp', d:'Estado de los pasos a Brasil, Paraguay y Uruguay', tab:'fronteras', etq:'📲 Aplicación', kw:'frontera fronteras paso aduana migraciones brasil paraguay uruguay puente cruzar cruce documentos pasaporte'},
   {n:'Plan de Viaje SimpleApp', d:'Armá tu viaje: combustible, dónde dormir y comer', tab:'planificador', etq:'📲 Aplicación', kw:'viaje viajar planificar planificador vacaciones itinerario turismo paseo combustible hotel dormir alojamiento paseo escapada'},
   {n:'Navaja Suiza SimpleApp', d:'Conversor, brújula, nivel, calculadora, cronómetro, temporizador y notas', tab:'navaja', etq:'📲 Aplicación', kw:'navaja suiza brujula conversor cronometro temporizador timer notas nota anotador calculadora nivel herramientas reloj alarma medir'},
+  {n:'Atractivos de Misiones', d:'Parques, saltos y misiones jesuíticas', tab:'misiones-turismo', etq:'🌳 Turismo', kw:'misiones turismo atractivos parque nacional provincial iguazu cataratas mocona salto encantado teyu cuare san ignacio jesuitas reducciones turista'},
   {n:'Novedades de cortes de rutas', d:'Rutas y puentes de Misiones', tab:'cortes', etq:'🚧 Novedades', kw:'corte cortes ruta rutas transito piquete obra desvio puente cerrado'},
   {n:'Gracias a quienes nos ayudan', d:'Negocios que difunden Info SimpleApp', tab:'gracias', etq:'💚 Gracias', kw:'gracias agradecimiento negocios aliados apoyo colaboran'}
 ];
@@ -9513,6 +9543,11 @@ function elegirRutasBrasilDesdeBienvenida() {
 function elegirPlanDesdeBienvenida() {
   cerrarPantallaConsultaInicial();
   showTab('planificador', null);
+}
+
+function elegirMisionesDesdeBienvenida() {
+  cerrarPantallaConsultaInicial();
+  showTab('misiones-turismo', null);
 }
 
 function elegirPlayasDesdeBienvenida() {
@@ -24141,12 +24176,12 @@ window.__leyendaMapsHtml = function (nombres) {
 
 <style>
 /* ===== Novedades de cortes de rutas ===== */
-#cortes .ct-aviso{margin:10px 12px;padding:9px 12px;border-radius:10px;background:#fff3d6;color:#5d4300;border:1px solid #e6c26a;font-size:13px;line-height:1.4}
+#cortes .ct-aviso,#misiones-turismo .ct-aviso{margin:10px 12px;padding:9px 12px;border-radius:10px;background:#fff3d6;color:#5d4300;border:1px solid #e6c26a;font-size:13px;line-height:1.4}
 #cortes .ct-grupo{margin:16px 12px 6px;font-size:13px;font-weight:900;letter-spacing:.4px;color:#455a64;text-transform:uppercase}
-#cortes .ct-link{display:grid;grid-template-columns:30px 1fr;column-gap:8px;align-items:center;margin:0 12px 7px;padding:10px 12px;border:1px solid #cfd8dc;border-radius:10px;background:#fff;color:#263238;text-decoration:none}
-#cortes .ct-link>span{grid-row:1 / span 2;font-size:22px;text-align:center}
-#cortes .ct-link b{font-size:14px;line-height:1.25}
-#cortes .ct-link small{font-size:11.5px;color:#607d8b;line-height:1.3;overflow-wrap:anywhere}
+#cortes .ct-link,#misiones-turismo .ct-link{display:grid;grid-template-columns:30px 1fr;column-gap:8px;align-items:center;margin:0 12px 7px;padding:10px 12px;border:1px solid #cfd8dc;border-radius:10px;background:#fff;color:#263238;text-decoration:none}
+#cortes .ct-link>span,#misiones-turismo .ct-link>span{grid-row:1 / span 2;font-size:22px;text-align:center}
+#cortes .ct-link b,#misiones-turismo .ct-link b{font-size:14px;line-height:1.25}
+#cortes .ct-link small,#misiones-turismo .ct-link small{font-size:11.5px;color:#607d8b;line-height:1.3;overflow-wrap:anywhere}
 #cortes .ct-nota{margin:0 12px 8px;font-size:12.5px;color:#455a64;line-height:1.4}
 #cortes .ct-balsas{margin:0 12px 8px;display:flex;flex-direction:column;gap:7px;font-size:12.5px;color:#455a64}
 #cortes .ct-b{border:1px solid #cfd8dc;border-left-width:5px;border-radius:10px;background:#fff;padding:8px 10px;color:#263238;cursor:pointer}
@@ -24255,8 +24290,17 @@ window.__leyendaMapsHtml = function (nombres) {
 @media (prefers-reduced-motion:reduce){.ini-mapa{animation:none}}
 </style>
 
+<style>/* pantalla de bienvenida más compacta: entra completa en celulares chicos */
+#bienvenida-overlay{padding:8px!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch;align-items:flex-start!important}
+#bienvenida-overlay>div{margin:auto!important;padding:12px 14px!important;border-radius:16px!important;max-width:340px!important}
+#bienvenida-overlay>div>img{width:44px!important;height:44px!important;margin:0 auto 2px!important}
+#bienvenida-overlay>div>div:nth-of-type(1){font-size:19px!important;margin-bottom:0!important}
+#bienvenida-overlay>div>div:nth-of-type(2){margin-bottom:8px!important;font-size:12px!important}
+#bienvenida-overlay button{padding:9px 10px!important;margin-bottom:6px!important;font-size:13.5px!important;border-radius:11px!important;line-height:1.15!important}
+#bienvenida-overlay label{font-size:11px!important}
+</style>
 <style>/* cortes: página web incrustada */
-#cortes .ct-web{width:100%;height:78vh;min-height:480px;border:1px solid var(--border,#ddd);border-radius:12px;background:#fff;display:block;margin:0 0 6px}</style>
+#cortes .ct-web,#misiones-turismo .ct-web{width:100%;height:78vh;min-height:480px;border:1px solid var(--border,#ddd);border-radius:12px;background:#fff;display:block;margin:0 0 6px}</style>
 
 <script>
 /* La página de cortes (en un iframe) pide abrir las secciones de rutas de la app */
