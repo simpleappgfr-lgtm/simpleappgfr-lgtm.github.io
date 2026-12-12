@@ -4,16 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Mapa y fichas de los atractivos públicos de Misiones: parques nacionales y provinciales, saltos y misiones jesuíticas.">
-<title>Misiones Turismo SimpleApp</title>
+<title>Misiones para Turistas SimpleApp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
-:root{color-scheme:light;--bg:#f4f8f5;--card:#fff;--fg:#1b2420;--mut:#5a6a62;--line:#d5ded8;--ac:#1b6b3a;--ac2:#0f4d2a}
+:root{color-scheme:light;--bg:#fdf6ec;--card:#fff;--fg:#2c1a0e;--mut:#7a5c3e;--line:#e8d5b5;--ac:#1b6b3a;--ac2:#0f4d2a}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
-.hero{background:linear-gradient(135deg,#1b6b3a,#0f4d2a 60%,#1f6f8b);color:#fff;text-align:center;padding:18px 14px 16px}
-.hero b{display:block;font-size:20px;letter-spacing:.04em}
-.hero span{display:block;font-size:13px;opacity:.92;margin-top:4px}
-main{max-width:680px;margin:0 auto;padding:12px 12px 28px}
+.hero{background:linear-gradient(135deg,#3d1f0a 0%,#6b3f1f 60%,#a0603a 100%);border:1px solid #b8761d;border-radius:14px;color:#fff;text-align:center;padding:16px 14px;margin:12px 12px 4px;position:relative;overflow:hidden}
+.hero::before{content:'🌿';position:absolute;right:-10px;top:-10px;font-size:90px;opacity:.07}
+.hero b{display:block;font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;font-size:24px;line-height:1.1;letter-spacing:3px;text-shadow:0 0 20px rgba(217,140,74,.4)}
+.hero span{display:block;font-size:12px;color:rgba(255,255,255,.7);margin-top:6px;font-style:italic}
+body.emb .hero{display:none}
+main{max-width:680px;margin:0 auto;padding:10px 12px 28px}
 .chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:0 0 auto;border:1.5px solid var(--ac);background:#fff;color:var(--ac2);border-radius:999px;padding:7px 12px;font:700 13px system-ui;cursor:pointer}
@@ -24,7 +27,7 @@ main{max-width:680px;margin:0 auto;padding:12px 12px 28px}
 .pin i{transform:rotate(45deg);font-style:normal;font-size:16px}
 .pin.sel{outline:3px solid #ffd54a;width:40px;height:40px}
 .nota{font-size:12px;color:var(--mut);margin:6px 2px 10px}
-h2{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:20px 0 8px}
+h2{font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--mut);margin:14px 2px 6px}
 .ficha{display:none;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--ac);border-radius:12px;padding:14px;margin:12px 0}
 .ficha h3{margin:0 0 2px;font-size:20px;line-height:1.2}
 .ficha .sub{font-size:13px;color:var(--mut);margin-bottom:8px}
@@ -50,24 +53,142 @@ h2{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)
 .tips{background:#fff4d6;border:1px solid #d68a00;border-left-width:5px;border-radius:10px;padding:10px 14px}
 .tips ul{margin:0 0 0 18px;padding:0;font-size:14.5px}
 .tips li{margin:4px 0}
+.intro{background:#fff;border:1px solid var(--line);border-left:5px solid #1b6b3a;border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.intro>b{font-size:16px;display:block;margin-bottom:6px}.intro p{margin:6px 0;font-size:14px;line-height:1.45}.intro ul{margin:4px 0 6px;padding-left:4px;list-style:none}.intro li{padding:3px 0;font-size:14px;font-weight:700}.intro .srv{margin:4px 0 6px;padding:0;list-style:none}.intro .srv li{display:flex;gap:8px;align-items:flex-start;font-weight:400;padding:5px 0;border-top:1px solid var(--line)}.intro .srv li span{flex:1}.intro .mini{font-size:12px;color:var(--mut)}
+.esc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-bottom:9px}
+.esc b{font-size:15px;display:block}.esc .km{display:inline-block;background:#fff3cd;border:1px solid #e3b93c;border-radius:8px;padding:2px 8px;font-size:12.5px;font-weight:800;margin:4px 0}
+.esc p{margin:4px 0 6px;font-size:13.5px;color:var(--mut)}
+.esc .btns{margin-top:6px}.esc .btn{font-size:13px;padding:8px 10px}
 .fuentes{font-size:12px;color:var(--mut);margin-top:16px}
+
+.det{background:#fff;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;overflow:hidden}
+.det summary{padding:11px 12px;font-weight:800;font-size:15px;cursor:pointer;list-style:none}
+.det summary::-webkit-details-marker{display:none}
+.det summary:after{content:'▾';float:right;color:var(--mut)}
+.det[open] summary:after{content:'▴'}
+.det div{padding:0 12px 11px;font-size:14.5px}
+.det ul{margin:0 0 0 18px;padding:0}.det li{margin:4px 0}
+#mc-card{background:linear-gradient(180deg,#fffaf0,#f5e6cc);border:1px solid #b8761d;border-radius:20px;padding:18px 14px 16px;color:#2c1a0e;text-align:center;margin-bottom:10px}
+body.emb .mc-tit{display:none}
+.mc-t1{font-size:30px;font-weight:900;letter-spacing:1px;line-height:1.1;color:#3d1f0a}.mc-t1 span{color:#1b6b3a}
+.mc-t2{font-size:19px;font-weight:800;margin-top:4px}.mc-t3{font-size:10.5px;letter-spacing:.5px;color:#7a5c3e;margin:4px 0 14px}
+#mc-card #q{width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:1px solid #e8d5b5;background:#fff;color:#2c1a0e;font-size:15px;margin-bottom:12px}
+#mc-card .res{text-align:left}
+.mc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mcb{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:12px;min-height:84px;background:#fff;border:1px solid #e8d5b5;border-radius:14px;padding:12px;color:#2c1a0e;font-size:15px;font-weight:800;line-height:1.2;font-family:inherit;text-align:left;cursor:pointer;box-shadow:0 1px 2px rgba(107,63,31,.08)}
+.mcb:active{background:#f5e6cc}
+.mc-sub{margin-top:12px;text-align:left}.mc-sh{font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#7a5c3e;margin-bottom:8px}
+.emer{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.emer a{display:block;text-align:center;text-decoration:none;background:#b3261e;color:#fff;border-radius:12px;padding:11px 6px;font-weight:800;font-size:13px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid2 a{display:flex;align-items:center;gap:8px;background:#fffaf0;border:1px solid var(--line);border-radius:12px;padding:11px 9px;text-decoration:none;color:var(--fg);font-weight:700;font-size:13px}
+.grid2 a span:first-child{font-size:20px}
+.buscar{display:flex;gap:6px;margin-top:8px}
+.buscar input{flex:1;min-width:0;padding:11px 10px;border-radius:10px;border:1px solid var(--line);font-size:14px}
+.buscar button{background:#1f6b5a;color:#fff;border:0;border-radius:10px;padding:0 14px;font-size:16px;cursor:pointer}
+.card{display:grid;grid-template-columns:30px 1fr;column-gap:8px;align-items:center;background:#fff;border:1px solid #cfd8dc;border-radius:10px;padding:10px 12px;margin-bottom:7px;text-decoration:none;color:#263238;cursor:pointer}
+.card span{grid-row:1/3;font-size:22px;text-align:center}.card b{font-size:14px;line-height:1.25}.card small{color:#607d8b;font-size:11.5px;line-height:1.3}
+.volver{display:block;background:#fff3cd;color:#5a3d00;border:2px solid #e0a800;border-radius:10px;padding:10px 12px;font-weight:800;font-size:14px;margin-bottom:10px;cursor:pointer}
+.busq{display:flex;gap:6px;margin-bottom:10px}
+.busq input{flex:1;min-width:0;padding:12px;border-radius:12px;border:2px solid #1b6b3a;font-size:15px;background:#fffaf0;color:var(--fg)}
+.res{margin-bottom:10px}
+.res a{display:grid;grid-template-columns:32px 1fr;gap:0 8px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 10px;margin-bottom:6px;cursor:pointer;text-decoration:none;color:var(--fg)}
+.res a span{grid-row:1/3;font-size:22px;text-align:center}.res a b{font-size:14.5px}.res a small{color:var(--mut);font-size:12px}
+.res .vacio{color:var(--mut);font-size:14px;padding:6px 2px}
 </style>
 </head>
 <body>
-<div class="hero"><b>ATRACTIVOS DE MISIONES</b><span>Misiones Turismo SimpleApp</span></div>
 <main>
+<div class="vista" id="v-home">
+<div id="mc-card">
+  <div class="mc-tit"><div class="mc-t1">🌿 <span>MISIONES</span></div><div class="mc-t2">para Turistas SimpleApp</div><div class="mc-t3">ATRACTIVOS · RECOMENDACIONES · SERVICIOS</div></div>
+  <input id="q" type="search" placeholder="🔍 Buscar lugar, ciudad, fiesta..." oninput="buscarTodo(this.value)" autocomplete="off">
+  <div class="res" id="res"></div>
+  <div id="mc-contenido">
+    <div class="mc-grid"><button type="button" class="mcb" onclick="ver('atr')"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#a0603a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Atractivos</span></button><button type="button" class="mcb" onclick="ver('circ')"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#a0603a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg><span>Circuitos</span></button><button type="button" class="mcb" onclick="ver('esc')"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#a0603a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg><span>Escapadas desde San Vicente</span></button><button type="button" class="mcb" onclick="ver('rec')"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#a0603a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><span>Recomendaciones</span></button><button type="button" class="mcb" onclick="ver('salud')"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#a0603a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg><span>Hospitales públicos</span></button><button type="button" class="mcb" onclick="window.open(gmaps('farmacias'),'_blank')"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#a0603a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span>Farmacias</span></button><button type="button" class="mcb" onclick="mcToggle('mc-emer')"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#a0603a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span>Emergencias</span></button><button type="button" class="mcb" onclick="mcToggle('mc-cerca')"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#a0603a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span>Buscar cerca de vos</span></button></div>
+    <div id="mc-emer" class="mc-sub" style="display:none">
+      <div class="mc-sh">Emergencias · tocá para llamar</div>
+      <div class="emer">
+        <a href="tel:101" target="_top">🚔 Policía · 101</a>
+        <a href="tel:107" target="_top">🚑 Emergencias médicas · 107</a>
+        <a href="tel:103" target="_top">🛟 Defensa Civil · 103</a>
+        <a href="tel:100" target="_top">🚒 Bomberos · 100</a>
+      </div>
+    </div>
+    <div id="mc-cerca" class="mc-sub" style="display:none">
+      <div class="mc-sh">Buscar cerca en Google Maps</div>
+      <div class="grid2" id="grid2h"></div>
+      <div class="buscar"><input id="bqh" type="text" placeholder="Buscar otra cosa (ej: panadería)" onkeydown="if(event.key==='Enter')buscarLibre('bqh')"><button type="button" onclick="buscarLibre('bqh')">🔍</button></div>
+      <div class="nota">Se abre Google Maps con los resultados cerca de donde estás. Los resultados y reseñas son de Google, no de Info SimpleApp.</div>
+    </div>
+  </div>
+</div>
+</div>
+<div class="vista" id="v-atr" style="display:none"><a class="volver" onclick="ver('home')">‹ Volver a Misiones para Turistas SimpleApp</a>
   <div class="chips" id="chips"></div>
   <div id="mapa" aria-label="Mapa de Misiones con los atractivos"></div>
   <div class="sinmapa" id="sinmapa">🗺️ El mapa necesita conexión a internet. Mientras tanto podés ver todas las fichas en la lista de abajo.</div>
   <div class="nota">Tocá un punto del mapa para ver la ficha. Solo lugares públicos: parques nacionales y provinciales, reservas del Estado y sitios patrimoniales. Sin emprendimientos privados.</div>
   <div class="ficha" id="ficha"></div>
-
-  <h2>🧭 Circuitos sugeridos</h2>
-  <div id="circuitos"></div>
-
   <h2 id="tl">📍 Todos los lugares</h2>
   <div class="lista" id="lista"></div>
-
+</div>
+<div class="vista" id="v-circ" style="display:none"><a class="volver" onclick="ver('home')">‹ Volver a Misiones para Turistas SimpleApp</a>
+  <h2>🧭 Circuitos sugeridos</h2>
+  <div class="nota">Organizados según los destinos turísticos y las rutas del mapa turístico del Ministerio de Ecología y Turismo de Misiones. Tocá uno para verlo en el mapa.</div>
+  <div id="circuitos"></div>
+</div>
+<div class="vista" id="v-rec" style="display:none"><a class="volver" onclick="ver('home')">‹ Volver a Misiones para Turistas SimpleApp</a>
+  <h2>💡 Recomendaciones para turistas</h2>
+  <details class="det" open><summary>🗓️ Cuándo ir y cómo es el clima</summary><div><ul>
+    <li>Misiones tiene clima subtropical: en verano hace calor y humedad, y puede llover en cualquier época del año.</li>
+    <li>Primavera y otoño suelen ser más cómodos para caminar por parques y senderos.</li>
+    <li>Con lluvia fuerte los caminos de tierra colorada se ponen resbaladizos y algunos saltos o accesos pueden cerrar.</li>
+  </ul></div></details>
+  <details class="det"><summary>🎒 Qué llevar</summary><div><ul>
+    <li>Repelente (hay mosquitos y se recomienda cuidarse del dengue), protector solar y gorra.</li>
+    <li>Calzado cerrado y cómodo para senderos, y ropa liviana.</li>
+    <li>Piloto o campera impermeable, y una muda extra si vas a saltos.</li>
+    <li>Agua y algo para comer: dentro de varios parques hay pocos servicios.</li>
+    <li>DNI y algo de efectivo: en zonas rurales no siempre hay cajeros ni conexión.</li>
+  </ul></div></details>
+  <details class="det"><summary>🚗 Rutas y viaje en auto</summary><div><ul>
+    <li>La RN 12 conecta Posadas con Puerto Iguazú, pasando por San Ignacio y Eldorado.</li>
+    <li>La RN 14 cruza la provincia por el centro y el este (Oberá, San Vicente, San Pedro). San Vicente queda sobre esa ruta y es un buen punto de paso hacia Moconá y las sierras centrales.</li>
+    <li>Para Moconá se llega por El Soberbio y la Ruta Provincial 2.</li>
+    <li>Cargá combustible antes de ir a zonas rurales y evitá manejar de noche por rutas de selva: hay animales y poca luz.</li>
+    <li>Revisá el estado de los caminos antes de salir. La app tiene una sección de cortes de rutas.</li>
+  </ul></div></details>
+  <details class="det"><summary>🛂 Fronteras con Brasil y Paraguay</summary><div><ul>
+    <li>Misiones limita con Brasil y con Paraguay. Para cruzar llevá DNI o pasaporte vigente.</li>
+    <li>Si viajás con menores o con un auto, confirmá la documentación necesaria en Migraciones o Aduana antes del cruce.</li>
+    <li>En Info SimpleApp tenés la sección Fronteras y Brasil para Turistas SimpleApp.</li>
+  </ul></div></details>
+  <details class="det"><summary>🌿 Cuidado en la selva y los parques</summary><div><ul>
+    <li>Caminá solo por senderos señalizados y seguí las indicaciones de los guardaparques.</li>
+    <li>No alimentes a los animales (monos, coatíes) ni te lleves plantas, piedras o restos.</li>
+    <li>Llevate tu basura y no hagas fuego fuera de los lugares permitidos.</li>
+    <li>Respetá los horarios de cierre: en la selva anochece rápido.</li>
+  </ul></div></details>
+  <details class="det"><summary>🍴 Qué probar</summary><div><ul>
+    <li>La yerba mate es parte de la identidad misionera: probá el mate, el tereré y la yerba de la zona.</li>
+    <li>Platos tradicionales: chipa, mbejú, sopa paraguaya y reviro, entre otros.</li>
+    <li>En Oberá se mezclan las cocinas de muchas colectividades de inmigrantes.</li>
+  </ul></div></details>
+  <details class="det"><summary>🎉 Fiestas y eventos</summary><div><ul>
+    <li><b>Fiesta Nacional de la Madera · San Vicente.</b> San Vicente es la sede permanente por ley nacional y se reconoce como Capital Nacional de la Madera. Se hace en noviembre: la 40° edición fue del 5 al 9 de noviembre de 2025, con espectáculos, gastronomía y una gran expo industrial.</li>
+    <li><b>Fiesta Nacional del Inmigrante · Oberá.</b> Se realiza en septiembre, en el Parque de las Naciones, con las colectividades.</li>
+    <li><b>Fiesta Nacional e Internacional de la Yerba Mate · Apóstoles.</b> En 2025 fue del 13 al 16 de noviembre.</li>
+    <li><b>Fiesta Nacional del Té · Campo Viera.</b> En 2023 se hizo en febrero.</li>
+    <li>Otras fiestas misioneras: Fiesta Nacional de la Orquídea (Montecarlo), Fiesta Provincial del Durazno (Cerro Azul), Fiesta Provincial de la Cerveza (Leandro N. Alem), Fiesta Provincial del Turista (Jardín América), Festival Provincial del Reviro (Montecarlo) y el Festival Nacional de la Música del Litoral (Posadas).</li>
+    <li>Las fechas cambian cada año: confirmalas en <a href="https://misiones.tur.ar/" target="_blank" rel="noopener">misiones.tur.ar</a> o en la oficina de turismo de cada ciudad. En esas fechas conviene reservar alojamiento con anticipación.</li>
+  </ul></div></details>
+  <details class="det"><summary>🍃 Ruta de la Yerba Mate y Ruta del Té</summary><div><ul>
+    <li>Misiones es la principal productora de yerba mate y de té del país.</li>
+    <li>La Ruta de la Yerba Mate une Misiones y Corrientes: permite conocer plantaciones, el proceso de elaboración y la cultura del mate. Hay propuestas en zonas como Andresito, Dos de Mayo, Oberá y Apóstoles.</li>
+    <li>La Ruta del Té se concentra en la zona centro (por ejemplo, Campo Viera), con visitas a plantaciones y degustaciones.</li>
+    <li>Muchas de estas visitas son de emprendimientos privados: consultá horarios y reservas antes de ir.</li>
+  </ul></div></details>
   <h2>🎒 Antes de ir</h2>
   <div class="tips"><ul>
     <li>Llevá <b>DNI</b> (o pasaporte): se pide para ingresar a los parques provinciales.</li>
@@ -77,10 +198,61 @@ h2{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)
     <li>No alimentes a los animales ni te lleves plantas o piedras. Llevate la basura.</li>
     <li>Emergencias en Misiones: Policía <b>101</b>, Defensa Civil <b>103</b>, emergencias médicas <b>107</b>.</li>
   </ul></div>
+</div>
+<div class="vista" id="v-salud" style="display:none"><a class="volver" onclick="ver('home')">‹ Volver a Misiones para Turistas SimpleApp</a>
+  <h2>🏥 Hospitales públicos por ciudad</h2>
+  <div id="hosp"></div>
+  <div class="nota">Cada botón abre Google Maps con el hospital por su nombre. Para sanatorios y clínicas privadas, usá el cuadro de búsqueda de abajo (por ejemplo "sanatorio Posadas"). Ante una emergencia, llamá al 107.</div>
+<h2>🆘 Emergencias (tocá para llamar)</h2>
+  <div class="emer">
+    <a href="tel:101" target="_top">🚔 Policía · 101</a>
+    <a href="tel:107" target="_top">🚑 Emergencias médicas · 107</a>
+    <a href="tel:103" target="_top">🛟 Defensa Civil · 103</a>
+    <a href="tel:100" target="_top">🚒 Bomberos · 100</a>
+  </div>
+</div>
+<div class="vista" id="v-esc" style="display:none"><a class="volver" onclick="ver('home')">‹ Volver a Misiones para Turistas SimpleApp</a>
+  <h2>🚗 Escapadas desde San Vicente</h2>
+  <div class="intro">
+    <b>San Vicente, una buena base para recorrer toda Misiones</b>
+    <p>San Vicente está en el centro de la provincia, sobre la RN 14 y en las sierras centrales. Eso lo convierte en un punto ideal para hospedarte una sola vez y salir cada día a un destino distinto, sin cambiar de alojamiento, y volver a dormir tranquilo, rodeado de saltos, arroyos y selva.</p>
+    <p><b>Distancias aproximadas desde San Vicente:</b></p>
+    <ul>
+      <li>🌊 Cataratas del Iguazú: ≈ 220 km</li>
+      <li>🏛️ Posadas: ≈ 200 km</li>
+      <li>🌊 Saltos del Moconá: ≈ 130 km</li>
+      <li>🌿 El Soberbio: ≈ 118 km</li>
+      <li>🏙️ Oberá: ≈ 100 km</li>
+      <li>🌳 Aristóbulo del Valle: ≈ 45 km</li>
+    </ul>
+    <p class="mini">Las distancias son aproximadas y por ruta. Las más largas conviene hacerlas saliendo temprano o con una noche en el lugar.</p>
+    <p><b>Servicios para turistas en San Vicente:</b></p>
+    <ul class="srv">
+      <li>🛏️ <span><b>Alojamiento:</b> hoteles, hospedajes y cabañas en la ciudad y sus alrededores.</span></li>
+      <li>🚌 <span><b>Terminal de ómnibus:</b> sobre la RN 14 (Balbín y Alberdi), con boleterías, sanitarios, parada de taxis y cajero. Salen micros hacia Posadas e Iguazú.</span></li>
+      <li>🏥 <span><b>Salud:</b> Hospital SAMIC de San Vicente, clínicas y farmacias.</span></li>
+      <li>🏧 <span><b>Bancos y cajeros:</b> bancos y cajeros automáticos en el centro.</span></li>
+      <li>⛽ <span><b>Estaciones de servicio y comercios:</b> en el centro y sobre la RN 14.</span></li>
+      <li>🚒 <span><b>Seguridad:</b> comisaría y Bomberos Voluntarios.</span></li>
+      <li>ℹ️ <span><b>Casilla de informes:</b> información turística, mapas y recomendaciones para recorrer la zona.</span></li>
+    </ul>
+    <p class="mini">Confirmá horarios y atención antes de ir: pueden cambiar. En «Buscar cerca de vos» de la portada encontrás cada servicio en Google Maps.</p>
+  </div>
+  <div class="nota">Tocá «Cómo llegar» para ver en Google Maps el recorrido y el tiempo exacto desde San Vicente.</div>
+  <div id="esc"></div>
+</div>
+<div class="vista" id="v-cerca" style="display:none"><a class="volver" onclick="ver('home')">‹ Volver a Misiones para Turistas SimpleApp</a>
+  <h2>🗺️ Buscar cerca de vos en Google Maps</h2>
+  <div class="grid2" id="grid2"></div>
+  <div class="buscar"><input id="bq" type="text" placeholder="Buscar otra cosa (ej: panadería)" onkeydown="if(event.key==='Enter')buscarLibre()"><button type="button" onclick="buscarLibre()">🔍</button></div>
+  <div class="nota">Se abre Google Maps con los resultados cerca de donde estás. Los resultados y reseñas son de Google, no de SimpleApp.</div>
+</div>
   <p class="fuentes">Fuentes: Ministerio de Turismo y Ministerio de Ecología de Misiones, Administración de Parques Nacionales, UNESCO, Aves Argentinas, BirdLife y medios de la provincia. Algunos datos pueden haber cambiado: confirmá en el lugar. Las ubicaciones marcadas como aproximadas son una referencia, no la puerta de entrada.</p>
+</main>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
+try{if(window.self!==window.top)document.body.classList.add('emb')}catch(e){document.body.classList.add('emb')}
 var T={nac:{n:'Parque nacional',c:'#1565c0',e:'🌊'},pro:{n:'Parque provincial',c:'#1b6b3a',e:'🌳'},tem:{n:'Parque público',c:'#7b4fb0',e:'⛪'},jes:{n:'Misión jesuítica · UNESCO',c:'#8a4b00',e:'🏛️'},mun:{n:'Atractivo municipal',c:'#c2185b',e:'🏙️'},fe:{n:'Iglesia · turismo religioso',c:'#5e35b1',e:'⛪'}};
 var L_=[
 {id:'iguazu',t:'nac',tag:['saltos','selva'],n:'Parque Nacional Iguazú · Cataratas',loc:'Puerto Iguazú',lat:-25.6953,lng:-54.4367,e:'💦',
@@ -340,24 +512,72 @@ var L_=[
  l:"En Apóstoles.",
  k:["Sin marcador exacto: usá el botón para buscarlo en Google Maps.", "Respetá los horarios de culto y vestí de forma adecuada para entrar."],
  u:[["Turismo religioso de Misiones", "https://misiones.tur.ar/wp-content/uploads/2024/10/TURISMO_RELIGIOSO_2024.pdf"]]}
+,{"id": "rosamistica", "t": "mun", "tag": ["saltos", "selva"], "n": "Salto Rosa Mística", "loc": "San Vicente", "lat": null, "lng": null, "e": "💧", "dato": ["A unos 3 km de la RP 13", "Zona rural de San Vicente"], "s": "Salto agreste en la zona rural de San Vicente: el agua baja por las rocas y se despega de un paredón. Es un lugar natural, sin servicios turísticos.", "h": ["Contemplar el salto y sacar fotos.", "Compartir un mate en un entorno natural."], "l": "Se llega por la Ruta Provincial 13 y un desvío de unos 3 km por camino de tierra. Queda a unos 200 km de Posadas, a unos 15 km de la ciudad de San Vicente.", "k": ["Sin marcador exacto: usá el botón para buscarlo en Google Maps.", "No hay puestos de comida, baños ni carteles: llevá agua y comida.", "Con lluvia el camino de tierra se complica. Confirmá el acceso en la oficina de turismo de San Vicente."], "u": [["Turismo de Misiones", "https://misiones.tur.ar/"]]},
+{"id": "golondrina", "t": "mun", "tag": ["saltos", "selva"], "n": "Salto Golondrina", "loc": "San Vicente · Pueblo Illia", "lat": -27.13119, "lng": -54.48894, "e": "💧", "dato": ["A unos 18 km de San Vicente", "Arroyo con salto"], "s": "Salto sobre un arroyo en el entorno rural de San Vicente, uno de los espacios naturales para disfrutar cerca de la ciudad.", "h": ["Contemplar el salto y sacar fotos.", "Disfrutar del arroyo y la naturaleza, con mucho cuidado."], "l": "Queda a unos 18 km de la ciudad de San Vicente. Antes de ir, consultá el acceso en la oficina de turismo de San Vicente.", "k": [ "No te tires desde el salto ni nades solo: el arroyo es profundo y hubo accidentes graves.", "Con lluvia los caminos de tierra se complican; llevá agua y avisá adónde vas."], "u": [["Turismo de Misiones", "https://misiones.tur.ar/"]]},
+{"id": "fiestamadera", "t": "mun", "tag": ["ciudad", "historia"], "n": "Predio de la Fiesta Nacional de la Madera", "loc": "San Vicente", "lat": null, "lng": null, "e": "🪵", "dato": ["Sede permanente por ley nacional", "Primera edición en 1982"], "s": "Predio de San Vicente donde se hace cada año la Fiesta Nacional de la Madera. San Vicente se reconoce como Capital Nacional de la Madera. La fiesta combina shows, gastronomía y una gran exposición industrial, comercial y artesanal; en 2025 fue la 40° edición, del 5 al 9 de noviembre.", "h": ["Ir en noviembre, durante la fiesta.", "Recorrer la expo de la industria maderera y la gastronomía."], "l": "En San Vicente, a la vera de la Ruta Nacional 14.", "k": ["Sin marcador exacto: usá el botón para buscarlo en Google Maps.", "Las fechas y la grilla cambian cada año: confirmalas en la oficina de turismo."], "u": [["Turismo de Misiones", "https://misiones.tur.ar/"]]}
 ];
-var CIRC=[
-{n:'Circuito de la fe',d:'Catedral de Posadas, Cruz de Santa Ana, San Ignacio y las iglesias de Oberá',ids:['catedralpos','stellamaris','cruz','sanignacio','inmaculada','ortodoxa']},
-{n:'Circuito jesuítico',d:'San Ignacio Miní, Loreto, Santa Ana y Santa María la Mayor',ids:['sanignacio','loreto','santaana','santamaria']},
-{n:'Cataratas y norte',d:'Parque Nacional Iguazú y el Parque Provincial Urugua-í, pegado a él',ids:['iguazu','uruguai']},
-{n:'Selva del este',d:'Moconá, Esmeralda y Cruce Caballero (Reserva Yabotí y alrededores)',ids:['mocona','esmeralda','cruce','araucaria']},
-{n:'Saltos del centro',d:'Salto Encantado, en el valle del Cuñá Pirú',ids:['encantado']},
-{n:'Escapadas desde Posadas',d:'Teyú Cuaré, San Ignacio, Santa Ana y Cañadón de Profundidad',ids:['teyu','sanignacio','cruz','santaana','canadon']}
-];
-var FILT=[['todos','Todos'],['saltos','💦 Saltos'],['selva','🌳 Selva y aves'],['historia','🏛️ Historia'],['ciudad','🏙️ En las ciudades'],['fe','⛪ Iglesias']];
+var CIRC=[{"g": "Zonas del mapa turístico oficial", "n": "Posadas", "d": "Costanera, Parque Paraguayo, Jardín Botánico, Catedral, Capilla Stella Maris y El Puma", "ids": ["costanera", "paraguayo", "roth", "catedralpos", "stellamaris", "puma"]}, {"g": "Zonas del mapa turístico oficial", "n": "Misiones Jesuíticas", "d": "San Ignacio Miní, Loreto, Santa Ana, Santa María la Mayor, Parque de la Cruz y Teyú Cuaré", "ids": ["sanignacio", "loreto", "santaana", "santamaria", "cruz", "teyu"]}, {"g": "Zonas del mapa turístico oficial", "n": "Yerba Mate y Tierra Colorada", "d": "San José y Apóstoles: Sierra Crovetto, Cruz de los Milagros y Parque Fachinal", "ids": ["crovetto", "cruzmilagros", "fachinal"]}, {"g": "Zonas del mapa turístico oficial", "n": "Corredor Verde: Oberá y Aristóbulo", "d": "Parque de las Naciones, Salto Berrondo, iglesias de Oberá y Salto Encantado", "ids": ["naciones", "berrondo", "inmaculada", "ortodoxa", "encantado"]}, {"g": "Zonas del mapa turístico oficial", "n": "Corredor Verde: San Vicente y San Pedro", "d": "Jardín Botánico, parroquia, Salto Rosa Mística, Fiesta de la Madera y parques de San Pedro", "ids": ["botanicosv", "sanvicentep", "rosamistica", "golondrina", "fiestamadera", "araucaria", "cruce", "esmeralda"]}, {"g": "Zonas del mapa turístico oficial", "n": "Ríos y Saltos del Paraná", "d": "Capioví, Eldorado y Montecarlo: Parque Schwelm, Salto Küppers e iglesias", "ids": ["sanluis", "schwelm", "kuppers", "espiritusanto"]}, {"g": "Zonas del mapa turístico oficial", "n": "Iguazú", "d": "Cataratas, Puerto Iguazú, Wanda y Urugua-í", "ids": ["iguazu", "virgendelcarmen", "czestochowa", "uruguai"]}, {"g": "Zonas del mapa turístico oficial", "n": "Yabotí y Costera del Río Uruguay", "d": "Saltos del Moconá y parques provinciales de la selva del este", "ids": ["mocona", "esmeralda", "cruce", "araucaria"]}, {"g": "Rutas", "n": "Ruta 12: de Posadas a Iguazú", "d": "Costera del Paraná: San Ignacio, Loreto, Santa Ana, Teyú Cuaré, Eldorado e Iguazú", "ids": ["sanignacio", "loreto", "santaana", "teyu", "schwelm", "kuppers", "iguazu"]}, {"g": "Rutas", "n": "Ruta 14: de San José a Bernardo de Irigoyen", "d": "Corredor central: Oberá, Salto Encantado, San Vicente y San Pedro", "ids": ["crovetto", "naciones", "berrondo", "encantado", "botanicosv", "rosamistica", "fiestamadera", "araucaria"]}, {"g": "Por tema", "n": "Circuito de la fe", "d": "Catedral de Posadas, Cruz de Santa Ana, San Ignacio y las iglesias de Oberá", "ids": ["catedralpos", "stellamaris", "cruz", "sanignacio", "inmaculada", "ortodoxa"]}, {"g": "Por tema", "n": "Ruta de los saltos", "d": "Moconá, Salto Encantado, Berrondo, Rosa Mística, Küppers, Tabay, Cuña Pirú y Chávez", "ids": ["mocona", "encantado", "berrondo", "rosamistica", "golondrina", "kuppers", "tabay", "cunapiru", "chavez"]}, {"g": "Por tema", "n": "Selva y aves", "d": "Parques provinciales para caminar y observar aves", "ids": ["uruguai", "esmeralda", "cruce", "araucaria", "fachinal", "canadon", "crovetto", "mocona"]}];
+var FILT=[['todos','Todos'],['saltos','💦 Saltos'],['selva','🌳 Selva y aves'],['historia','🏛️ Historia'],['ciudad','🏙️ En las ciudades'],['reservas','🌿 Reservas naturales'],['fe','⛪ Iglesias']];
 var f='todos',sel=null,circ=null,map=null,mk={},fav=[];
 try{fav=JSON.parse(localStorage.getItem('misFav')||'[]')}catch(e){}
 function guardar(){try{localStorage.setItem('misFav',JSON.stringify(fav))}catch(e){}}
-function vis(p){if(circ)return circ.indexOf(p.id)>=0;return f==='todos'||p.tag.indexOf(f)>=0}
+var RESERVA_EXTRA=['kuppers','gruta'];
+function esReserva(p){return p.t==='nac'||p.t==='pro'||RESERVA_EXTRA.indexOf(p.id)>=0}
+function vis(p){if(circ)return circ.indexOf(p.id)>=0;if(f==='reservas')return esReserva(p);return f==='todos'||p.tag.indexOf(f)>=0}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function chips(){document.getElementById('chips').innerHTML=FILT.map(function(x){return'<button class="chip'+(!circ&&f===x[0]?' on':'')+'" onclick="setF(\''+x[0]+'\')">'+x[1]+'</button>'}).join('')}
-function setF(v){f=v;circ=null;chips();pintar()}
-function setC(i){circ=CIRC[i].ids;chips();pintar();document.getElementById('mapa').scrollIntoView({behavior:'smooth',block:'start'})}
+function limpiarFicha(){var q=L_.filter(function(x){return x.id===sel})[0];if(sel&&(!q||!vis(q))){sel=null;document.getElementById('ficha').innerHTML='';Object.keys(mk).forEach(function(k){mk[k].setIcon(pin(L_.filter(function(x){return x.id===k})[0],false))})}}
+function setF(v){f=v;circ=null;limpiarFicha();chips();pintar()}
+
+function mcToggle(id){var a=document.getElementById(id),ab=a.style.display==='none';['mc-emer','mc-cerca'].forEach(function(x){document.getElementById(x).style.display='none'});if(ab){a.style.display='block';try{a.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}}}
+function norm(t){return String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+function abrirRec(i){ver('rec');var d=document.querySelectorAll('#v-rec details');if(d[i]){d[i].open=true;try{d[i].scrollIntoView({block:'start'})}catch(e){}}}
+function has(k){return TK.every(function(t){return k.indexOf(t)>=0})}
+var TK=[];
+function buscarTodo(v){
+  var q=norm(v).trim(),box=document.getElementById('res'),cards=document.querySelectorAll('#mc-contenido');
+  TK=q.split(/\s+/).filter(Boolean);if(!q){box.innerHTML='';cards.forEach(function(c){c.style.display=''});return}
+  cards.forEach(function(c){c.style.display='none'});
+  var R=[];
+  L_.forEach(function(p){var k=norm(p.n+' '+p.loc+' '+T[p.t].n+' '+p.tag.join(' ')+' '+p.s);if(has(k))R.push([p.e,p.n,T[p.t].n+' · '+p.loc,"ver('atr');elegir('"+p.id+"',true)",has(norm(p.n))||has(norm(p.loc))?0:1])});
+  CIRC.forEach(function(c,i){if(has(norm(c.n+' '+c.d)))R.push(['🧭',c.n,'Circuito',"setC("+i+")",1])});
+  document.querySelectorAll('#v-rec details').forEach(function(d,i){var t=d.querySelector('summary').textContent;if(has(norm(d.textContent)))R.push(['💡',t,'Recomendaciones',"abrirRec("+i+")",2])});
+  HOSP.forEach(function(g){g[1].forEach(function(n){if(has(norm(n+' '+g[0])))R.push(['🏥',n,'Hospital · '+g[0],"window.open(gmaps('"+n.replace(/'/g,"\\'")+" Misiones'),'_blank')",1])})});
+  ESC.forEach(function(g){g[1].forEach(function(o){if(has(norm(o[1]+' '+o[2]+' '+o[3]+' escapadas san vicente')))R.push([o[0],o[1],'Escapadas desde San Vicente · '+o[2],"ver('esc')",1])})});
+  BUSQ.forEach(function(o){if(has(norm(o[1]+' '+o[2])))R.push([o[0],o[1],'Buscar cerca en Google Maps',"window.open(gmaps('"+o[2]+"'),'_blank')",2])});
+  R.sort(function(a,b){return a[4]-b[4]});R=R.slice(0,20);
+  box.innerHTML=R.length?R.map(function(r){return'<a onclick="'+r[3].replace(/"/g,'&quot;')+'"><span>'+r[0]+'</span><b>'+esc(r[1])+'</b><small>'+esc(r[2])+'</small></a>'}).join(''):'<div class="vacio">No encontré nada con eso. Probá con otra palabra o usá "Buscar cerca de vos".</div>';
+}
+var ESC=[
+['En San Vicente',[
+ ['🌳','Jardín Botánico Municipal','en la ciudad','Espacio donde se ponen en valor especies autóctonas y exóticas. Parte del recorrido mínimo por San Vicente.','botanicosv','Jardín Botánico Municipal San Vicente Misiones'],
+ ['⛪','Parroquia San Vicente de Paul','en la ciudad','La iglesia de San Vicente, junto con el Jardín Botánico, forma parte del recorrido básico por la ciudad.','sanvicentep','Parroquia San Vicente de Paul San Vicente Misiones'],
+ ['🪵','Predio de la Fiesta Nacional de la Madera','en San Vicente','Sede permanente de la fiesta nacional. Ideal para recorrer si coincidís con las fechas.','fiestamadera','Predio Fiesta Nacional de la Madera San Vicente Misiones'],
+ ['💧','Salto Los Cedros','sobre la RN 14 · km 975','Se llega por la RN 14, km 975, y unos 2.000 metros de camino de tierra.','','Salto Los Cedros San Vicente Misiones'],
+ ['💧','Salto Bella Vista','a unos 20 km de la ciudad · RN 14 km 990','Salto sobre la RN 14, en la zona de San Vicente.','','Salto Bella Vista San Vicente Misiones'],
+ ['💧','Salto Golondrina','a unos 18 km de San Vicente','Salto sobre un arroyo de la zona rural. Ir con cuidado: no te tires desde el salto, el arroyo es profundo.','golondrina','Salto Golondrina San Vicente Misiones'],
+ ['💧','Salto Rosa Mística','a unos 3 km de la RP 13','Salto en zona rural de San Vicente.','rosamistica','Salto Rosa Mística San Vicente Misiones']]],
+['Para ir y volver en el día',[
+ ['🌊','Parque Provincial Salto Encantado','Aristóbulo del Valle · ≈ 45 km','Saltos y selva. Aristóbulo está sobre la RN 14, hacia Oberá.','encantado','Parque Provincial Salto Encantado Aristóbulo del Valle Misiones'],
+ ['🏊','Balneario Salto Chávez','Campo Grande · ≈ 61 km','Balneario municipal junto a un salto. Campo Grande queda sobre la RN 14.','chavez','Balneario Municipal Salto Chávez Campo Grande Misiones'],
+ ['⛺','Camping Salto del Cuña Pirú','Ruiz de Montoya','Camping municipal junto a un salto del arroyo Cuña Pirú.','cunapiru','Camping Municipal Salto del Cuña Pirú Ruiz de Montoya Misiones'],
+ ['💧','Saltos del Tabay','Jardín América','Parque municipal con saltos.','tabay','Parque Municipal Saltos del Tabay Jardín América Misiones'],
+ ['🪨','Gruta India','Garuhapé','Parque natural municipal.','gruta','Gruta India Garuhapé Misiones']]],
+['Para un día largo o fin de semana',[
+ ['🌊','Cataratas del Iguazú','≈ 220 km','Una de las grandes maravillas naturales: pasarelas entre saltos en plena selva. Conviene salir temprano o pasar una noche en Puerto Iguazú.','iguazu','Parque Nacional Iguazú Misiones'],
+ ['🌿','El Soberbio','≈ 118 km','Puerta de entrada al Parque Provincial Moconá y al río Uruguay.','','El Soberbio Misiones'],
+ ['🌊','Saltos del Moconá','≈ 130 km','Saltos longitudinales sobre el río Uruguay. Se ven según el caudal del río: confirmá antes de salir.','mocona','Saltos del Moconá Misiones'],
+ ['🏙️','Oberá','≈ 102 km','Ciudad con miradores, iglesias, museos y ferias. Sobre la RN 14.','','Oberá Misiones'],
+ ['🏛️','Posadas','≈ 200 km','Capital de la provincia: costanera, Jardín Botánico y servicios. Se llega por las RN 14 y 12.','','Posadas Misiones']]]];
+function escDir(q){return 'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent('San Vicente, Misiones')+'&destination='+encodeURIComponent(q)}
+document.getElementById('esc').innerHTML=ESC.map(function(g){return '<h2>'+g[0]+'</h2>'+g[1].map(function(o){return '<div class="esc"><b>'+o[0]+' '+o[1]+'</b><span class="km">'+o[2]+'</span><p>'+o[3]+'</p><div class="btns">'+(o[4]?'<a class="btn" onclick="ver(\'atr\');elegir(\''+o[4]+'\',true)">Ver ficha</a>':'')+'<a class="btn p" target="_blank" rel="noopener" href="'+escDir(o[5])+'">Cómo llegar desde San Vicente</a></div></div>'}).join('')}).join('');
+function ver(v){
+  if(v==='home'){var qi=document.getElementById('q');if(qi&&qi.value){qi.value='';buscarTodo('')}}
+  ['home','atr','circ','rec','salud','cerca','esc'].forEach(function(k){document.getElementById('v-'+k).style.display=(k===v)?'block':'none'});
+  if(v==='atr'&&map){setTimeout(function(){map.invalidateSize();pintar()},60)}
+  try{window.scrollTo(0,0)}catch(e){}
+}
+function setC(i){circ=CIRC[i].ids;limpiarFicha();ver('atr');chips();pintar();document.getElementById('mapa').scrollIntoView({behavior:'smooth',block:'start'})}
 function pin(p,on){var t=T[p.t];return L.divIcon({className:'',html:'<div class="pin'+(on?' sel':'')+'" style="background:'+t.c+'"><i>'+p.e+'</i></div>',iconSize:[34,34],iconAnchor:[17,34]})}
 function mapa(){
   if(!window.L){document.getElementById('mapa').style.display='none';document.getElementById('sinmapa').style.display='block';return}
@@ -369,7 +589,7 @@ function pintar(){
   var vs=L_.filter(vis);
   if(map){var pts=[];Object.keys(mk).forEach(function(id){var p=L_.filter(function(q){return q.id===id})[0];if(vis(p)){mk[id].addTo(map);pts.push([p.lat,p.lng])}else map.removeLayer(mk[id])});
     if(pts.length>1)map.fitBounds(pts,{padding:[30,30],maxZoom:10});else if(pts.length===1)map.setView(pts[0],10)}
-  document.getElementById('tl').textContent='📍 '+(circ?'Lugares del circuito':'Todos los lugares')+' ('+vs.length+')';
+  document.getElementById('tl').textContent='📍 '+(circ?'Lugares del circuito':(f==='todos'?'Todos los lugares':'Lugares filtrados'))+' ('+vs.length+')';
   document.getElementById('lista').innerHTML=vs.map(function(p){var t=T[p.t];return'<div class="it'+(sel===p.id?' on':'')+'" onclick="elegir(\''+p.id+'\',true)"><span class="e">'+p.e+'</span><b>'+esc(p.n)+'</b><button class="st" aria-label="Guardar" onclick="event.stopPropagation();fv(\''+p.id+'\')">'+(fav.indexOf(p.id)>=0?'⭐':'☆')+'</button><small>'+t.n+' · '+esc(p.loc)+'</small></div>'}).join('');
 }
 function fv(id){var i=fav.indexOf(id);if(i>=0)fav.splice(i,1);else fav.push(id);guardar();pintar();if(sel===id)ficha(id)}
@@ -390,24 +610,43 @@ function ficha(id){
    p.u.map(function(u){return'<a class="btn" target="_blank" rel="noopener" href="'+u[1]+'">🌐 '+esc(u[0])+'</a>'}).join('')+
    '<button class="btn" onclick="fv(\''+p.id+'\')">'+(fav.indexOf(p.id)>=0?'⭐ Guardado':'☆ Guardar')+'</button></div>';
 }
-document.getElementById('circuitos').innerHTML=CIRC.map(function(c,i){return'<div class="circ" onclick="setC('+i+')"><b>'+c.n+'</b><small>'+c.d+'</small></div>'}).join('');
+var _gp='';document.getElementById('circuitos').innerHTML=CIRC.map(function(c,i){var h='';if(c.g!==_gp){_gp=c.g;h='<h2>'+c.g+'</h2>'}return h+'<div class="circ" onclick="setC('+i+')"><b>'+c.n+'</b><small>'+c.d+'</small></div>'}).join('');
+
+var BUSQ=[["⭐", "Atractivos turísticos", "atractivos turísticos"], ["🎯", "Qué hacer", "qué hacer"], ["🍽️", "Dónde comer", "restaurantes"], ["☕", "Cafés", "cafeterías"], ["🎶", "Bares y salidas", "bares"], ["🛏️", "Dónde dormir", "hoteles"], ["🏛️", "Museos y cultura", "museos"], ["🛍️", "Compras", "centros comerciales"], ["🛒", "Supermercados", "supermercados"], ["💊", "Farmacias", "farmacias"], ["⛽", "Estaciones de servicio", "estaciones de servicio"], ["🏧", "Cajeros y bancos", "cajeros automáticos"], ["🚌", "Terminal y transporte", "terminal de ómnibus"], ["🛠️", "Mecánico", "taller mecánico"], ["🛞", "Gomería", "gomería"], ["🚔", "Comisarías", "comisaría"], ["ℹ️", "Oficina de turismo", "oficina de turismo"], ["⛺", "Camping", "camping"], ["🅿️", "Estacionamiento", "estacionamiento"]];
+function gmaps(q){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q)}
+var _gh=BUSQ.map(function(o){return'<a target="_blank" rel="noopener" href="'+gmaps(o[2])+'"><span>'+o[0]+'</span><span>'+o[1]+'</span></a>'}).join('');var _hs='<a onclick="ver(\'salud\')" style="cursor:pointer"><span>🏥</span><span>Hospitales públicos</span></a>';var _pp=_gh.split('</a>');_pp.splice(10,0,_hs);document.getElementById('grid2h').innerHTML=_pp.filter(Boolean).map(function(x){return x.indexOf('</a>')>-1?x:x+'</a>'}).join('');
+document.getElementById('grid2').innerHTML=BUSQ.map(function(o){return'<a target="_blank" rel="noopener" href="'+gmaps(o[2])+'"><span>'+o[0]+'</span><span>'+o[1]+'</span></a>'}).join('');
+var HOSP=[["Posadas", ["Hospital Escuela de Agudos Dr. Ramón Madariaga", "Hospital de Pediatría Dr. Fernando Barreyro", "Hospital Materno Neonatal", "Hospital Dr. René Favaloro"]], ["Oberá", ["Hospital SAMIC Oberá"]], ["Eldorado", ["Hospital SAMIC Eldorado"]], ["Puerto Iguazú", ["Hospital SAMIC Puerto Iguazú"]], ["San Vicente", ["Hospital SAMIC San Vicente"]], ["Apóstoles", ["Hospital Dr. Bernardo Allassia Apóstoles"]], ["Leandro N. Alem", ["Hospital SAMIC Leandro N. Alem"]], ["Otras ciudades", ["Hospital El Soberbio", "Hospital San Pedro", "Hospital Dos de Mayo", "Hospital Wanda", "Hospital Jardín América", "Hospital San Ignacio", "Hospital Aristóbulo del Valle", "Hospital Bernardo de Irigoyen", "Hospital San Javier", "Hospital Capioví", "Hospital Candelaria", "Hospital Campo Grande"]]];
+document.getElementById('hosp').innerHTML=HOSP.map(function(g){return '<details class="det"><summary>'+g[0]+'</summary><div class="grid2" style="padding:0 10px 10px">'+g[1].map(function(n){var q=(/Hospital (Escuela|de Pediatría|Materno|Dr\. René|SAMIC|Dr\. Bernardo)/.test(n)||g[0]==='Otras ciudades'?n:n)+' Misiones';return '<a target="_blank" rel="noopener" href="'+gmaps(q)+'"><span>🏥</span><span>'+n.replace(/ Apóstoles$/,'')+'</span></a>'}).join('')+'</div></details>'}).join('');
+function buscarLibre(id){var v=document.getElementById(id||'bq').value.trim();if(v)window.open(gmaps(v),'_blank')}
 chips();mapa();pintar();
 </script>
 <script>
-/* Medición (solo en GitHub Pages): Cloudflare + Google + ficha por ficha */
+/* Medición (solo en GitHub Pages): Cloudflare + Google + vista y ficha */
 (function(){
   if(location.hostname!=='simpleappgfr-lgtm.github.io') return;
   try{var a=document.createElement('script');a.defer=true;a.src='/analytics.js';document.head.appendChild(a);}catch(e){}
   try{(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-K6QRS94X');}catch(e){}
   var base=location.pathname.replace(/[^\/]*$/,''), ult=null, back=false;
+  var VISTAS={home:1,atr:1,circ:1,rec:1,salud:1,cerca:1,esc:1};
   function reg(id){ if(!id||id===ult) return; ult=id; try{ history.pushState({sv:id},'',base+encodeURIComponent(id)+'/'); }catch(e){} }
+  function slug(t){ return String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''); }
+  var pv=window.ver;
+  if(typeof pv==='function'){ window.ver=ver=function(v){ var r=pv.apply(this,arguments); if(!back&&v&&v!=='home'||(!back&&v==='home'&&ult)) setTimeout(function(){reg(v);},50); return r; }; }
   var pe=window.elegir;
-  if(typeof pe==='function'){ window.elegir=elegir=function(id,c){ var r=pe.apply(this,arguments); if(!back) setTimeout(function(){reg(id);},50); return r; }; }
+  if(typeof pe==='function'){ window.elegir=elegir=function(id,c){ var r=pe.apply(this,arguments); if(!back) setTimeout(function(){reg(id);},80); return r; }; }
   var pc=window.setC;
-  if(typeof pc==='function'){ window.setC=setC=function(i){ var r=pc.apply(this,arguments); try{ reg('circuito-'+String(CIRC[i].n||i).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/^circuito\s+(de la\s+|del\s+|de\s+)?/,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')); }catch(e){} return r; }; }
+  if(typeof pc==='function'){ window.setC=setC=function(i){ var r=pc.apply(this,arguments); try{ setTimeout(function(){reg('circuito-'+slug(CIRC[i].n));},80); }catch(e){} return r; }; }
   var pf=window.setF;
-  if(typeof pf==='function'){ window.setF=setF=function(v){ var r=pf.apply(this,arguments); reg('filtro-'+v); return r; }; }
-  window.addEventListener('popstate',function(){ var m=location.pathname.slice(base.length).match(/^([^\/]+)\/?$/); if(location.pathname.indexOf(base)===0&&m){ var id=decodeURIComponent(m[1]); if(/^(circuito|filtro)-/.test(id)) return; back=true; ult=id; try{elegir(id,true);}catch(x){} back=false; } });
+  if(typeof pf==='function'){ window.setF=setF=function(v){ var r=pf.apply(this,arguments); setTimeout(function(){reg('filtro-'+v);},80); return r; }; }
+  window.addEventListener('popstate',function(){
+    if(location.pathname.indexOf(base)!==0) return;
+    var m=location.pathname.slice(base.length).match(/^([^\/]+)\/?$/);
+    back=true; ult=null;
+    try{ if(!m){ ver('home'); } else { var id=decodeURIComponent(m[1]); ult=id;
+      if(VISTAS[id]) ver(id); else if(!/^(circuito|filtro)-/.test(id)){ ver('atr'); elegir(id,true); } } }catch(x){}
+    back=false;
+  });
 })();
 </script>
 </body>
