@@ -1664,8 +1664,8 @@ footer { background:var(--card); border-top:1px solid var(--border); padding:12p
   <button onclick="hdrMenuGo('empresas')"><span class="hdr-dd-ic">🏪</span>Negocios</button>
   <button onclick="hdrMenuGo('gracias');graciasCargar();" class="solo-sanvicente"><span class="hdr-dd-ic">💚</span>Gracias a quienes nos ayudan</button>
   <button onclick="hdrMenuGo('calendario')"><span class="hdr-dd-ic">📆</span>Calendario</button>
-  <button class="solo-ar solo-mis modo-normal-only" onclick="hdrMenuGo('misiones-turismo')"><span class="hdr-dd-ic">🌳</span>Atractivos de Misiones</button>
-  <button onclick="hdrMenuGo('playas-brasil')"><span class="hdr-dd-ic">🏖️</span>Playas de Brasil</button>
+  <button class="solo-ar solo-mis modo-normal-only" onclick="hdrMenuGo('misiones-turismo')"><span class="hdr-dd-ic">🌳</span>Misiones para Turistas SimpleApp</button>
+  <button onclick="hdrMenuGo('brasil-turistas')"><span class="hdr-dd-ic">🇧🇷</span>Brasil para Turistas SimpleApp</button>
   <button onclick="closeHdrMenu();irAJuegos()"><span class="hdr-dd-ic">🧩</span>Juegos</button>
   <button onclick="closeHdrMenu();activarModoSoloApps()"><span class="hdr-dd-ic">📲</span>Aplicaciones SimpleApp</button>
   <div class="hdr-dd-section-title">⚙️ Ajustes</div>
@@ -1731,10 +1731,10 @@ footer { background:var(--card); border-top:1px solid var(--border); padding:12p
         🛣️ Rutas SimpleApp
       </button>
       <button onclick="elegirMisionesDesdeBienvenida()" style="width:100%;background:linear-gradient(135deg,#1b6b3a,#0f4d2a);color:#fff;border:none;border-radius:14px;padding:16px;margin-bottom:12px;font-family:'Barlow',sans-serif;font-weight:800;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;">
-        🌳 Misiones Turismo SimpleApp
+        🌳 Misiones para Turistas SimpleApp
       </button>
-      <button onclick="elegirPlayasDesdeBienvenida()" style="width:100%;background:linear-gradient(135deg,#1f6f8b,#14506a);color:#fff;border:none;border-radius:14px;padding:16px;margin-bottom:12px;font-family:'Barlow',sans-serif;font-weight:800;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;">
-        🏖️ Playas de Brasil SimpleApp
+      <button onclick="elegirBrasilDesdeBienvenida()" style="width:100%;background:linear-gradient(135deg,#1f6f8b,#14506a);color:#fff;border:none;border-radius:14px;padding:16px;margin-bottom:12px;font-family:'Barlow',sans-serif;font-weight:800;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;">
+        🇧🇷 Brasil para Turistas SimpleApp
       </button>
 
       <button onclick="mpAbrir()" style="width:100%;background:linear-gradient(135deg,#b8761d,#8a5510);color:#fff;border:none;border-radius:14px;padding:16px;margin-bottom:12px;font-family:'Barlow',sans-serif;font-weight:800;font-size:16px;cursor:pointer;">⭐ Armar mi pantalla</button>
@@ -1860,7 +1860,7 @@ footer { background:var(--card); border-top:1px solid var(--border); padding:12p
   <button onclick="showTab('rutas-misiones',this)">🛣️ <span class="nav-label">Rutas SimpleApp</span></button>
   <button onclick="showTab('rutas-argentina',this)">🇦🇷 <span class="nav-label">Rutas Argentina</span></button>
   <button onclick="showTab('rutas-brasil',this)">🇧🇷 <span class="nav-label">Rutas Brasil</span></button>
-  <button class="solo-ar solo-mis modo-normal-only" onclick="showTab('misiones-turismo',this)">🌳 <span class="nav-label">Atractivos de Misiones</span></button>
+  <button class="solo-ar solo-mis modo-normal-only" onclick="showTab('misiones-turismo',this)">🌳 <span class="nav-label">Misiones para Turistas SimpleApp</span></button>
   <button onclick="showTab('playas-brasil',this)">🏖️ <span class="nav-label">Playas de Brasil</span></button>
   <button onclick="showTab('fronteras',this)">🛂 <span class="nav-label">Fronteras SimpleApp</span></button>
   <button onclick="showTab('planificador',this)">🗓️ <span class="nav-label">Plan de Viaje SimpleApp</span></button>
@@ -1903,7 +1903,7 @@ footer { background:var(--card); border-top:1px solid var(--border); padding:12p
 
   <a id="ini-misiones" class="ini-cortes solo-ar solo-mis modo-normal-only" style="background:linear-gradient(135deg,#1b6b3a,#0f4d2a);animation:none;" onclick="showTab('misiones-turismo',null)" role="button">
     <span class="ini-cortes-ic">🌳</span>
-    <span class="ini-cortes-tx"><b>Atractivos de Misiones</b><small>Parques, saltos y misiones jesuíticas · mapa y fichas</small></span>
+    <span class="ini-cortes-tx"><b>Misiones para Turistas SimpleApp</b><small>Atractivos, recomendaciones y servicios · mapa y fichas</small></span>
     <span class="ini-cortes-fl">›</span>
   </a>
   <a id="ini-cortes" class="ini-cortes solo-ar solo-mis modo-normal-only" onclick="showTab('cortes',null)" role="button">
@@ -4570,6 +4570,11 @@ footer { background:var(--card); border-top:1px solid var(--border); padding:12p
     <span class="ini-cortes-tx"><b>Volver a Playas de Brasil</b><small>Mapa de la costa · elegí otra playa</small></span>
     <span class="ini-cortes-fl">›</span>
   </a>
+  <a class="ini-cortes bt-volver" style="display:none;background:linear-gradient(135deg,#1b6b3a,#0f4d2a);animation:none;" onclick="showTab('brasil-turistas',null)" role="button">
+    <span class="ini-cortes-ic">🇧🇷</span>
+    <span class="ini-cortes-tx"><b>Volver a Brasil para Turistas SimpleApp</b><small>Menú de viaje a Brasil</small></span>
+    <span class="ini-cortes-fl">›</span>
+  </a>
   <div class="alert-banner red" id="rb-banner-offline" style="display:none;">
     <span class="ab-ic">📴</span>
     <span>Estás sin conexión: no vamos a poder abrir Google Maps hasta que vuelva la señal.</span>
@@ -4707,7 +4712,44 @@ footer { background:var(--card); border-top:1px solid var(--border); padding:12p
   </div>
 </div>
 
+<div id="brasil-turistas" class="section">
+  <div id="bt-card">
+    <div class="bt-t1">🇧🇷 <span>BRASIL</span></div>
+    <div class="bt-t2">Tu compañero de viaje</div>
+    <div class="bt-t3">INFO SIMPLEAPP</div>
+    <input id="bt-q" type="search" placeholder="🔍 Buscar playa, regla, peaje..." oninput="brasilFiltrar(this.value)" autocomplete="off">
+    <div id="bt-res"></div>
+    <div id="bt-contenido">
+      <div class="bt-grid"><button type="button" class="btb" onclick="brasilIr('')"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#a0603a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 0 1 9 9H3a9 9 0 0 1 9-9z"/><line x1="12" y1="12" x2="12" y2="20"/><path d="M12 20a2 2 0 0 0 4 0"/></svg><span>Playas</span></button><button type="button" class="btb" onclick="abrirLink('https://www.climatempo.com.br/')"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#a0603a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg><span>Clima y alertas</span></button><button type="button" class="btb" onclick="playasIr('rutas-brasil')"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#a0603a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg><span>Rutas y peajes</span></button><button type="button" class="btb" onclick="btToggle('bt-emerg')"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#a0603a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span>Emergencias</span></button><button type="button" class="btb" onclick="brasilIr('tr')"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#a0603a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span>Multas y tránsito</span></button><button type="button" class="btb" onclick="brasilIr('ck')"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#a0603a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span>Antes de viajar</span></button><button type="button" class="btb" onclick="brasilIr('gu')"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#a0603a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>Portugués</span></button><button type="button" class="btb" onclick="brasilIr('gx')"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#a0603a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><span>Moneda y gastos</span></button><button type="button" class="btb" onclick="playasIr('fronteras')"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#a0603a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg><span>Fronteras</span></button><button type="button" class="btb" onclick="btToggle('bt-salud')"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#a0603a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg><span>Farmacias y salud</span></button></div>
+      <div id="bt-emerg" class="bt-sub" style="display:none">
+        <div class="bt-sh">Emergencias en Brasil · tocá para llamar</div>
+        <div class="bt-g2">
+          <a href="tel:190">🚔 Policía · 190</a><a href="tel:192">🚑 Ambulancia · 192</a>
+          <a href="tel:193">🚒 Bomberos · 193</a><a href="tel:191">🚓 Policía de rutas · 191</a>
+        </div>
+      </div>
+      <div id="bt-salud" class="bt-sub" style="display:none">
+        <div class="bt-sh">Buscar cerca en Google Maps</div>
+        <div class="bt-g2">
+          <button type="button" onclick="brasilBuscar(4)">💊 Farmacias</button><button type="button" onclick="brasilBuscar(3)">🏥 Hospitales</button>
+        </div>
+      </div>
+      <details class="bt-mas">
+        <summary>Más lugares cerca de vos</summary>
+        <div id="bt-grid" class="bt-g2"></div>
+        <div class="bt-libre"><input id="bt-buscar" type="text" placeholder="Buscar otra cosa (ej: padaria)" onkeydown="if(event.key==='Enter')brasilBuscarLibre()"><button type="button" onclick="brasilBuscarLibre()">🔍</button></div>
+        <div class="bt-nota">Se abre Google Maps con los resultados cerca de donde estás. Los peajes (pedágio) y los demás lugares aparecen según Google: la forma de pago y el valor cambian según la concesionaria, así que llevá efectivo en reales y tarjeta. Los resultados y reseñas son de Google, no de Info SimpleApp.</div>
+      </details>
+    </div>
+  </div>
+</div>
+
 <div id="playas-brasil" class="section">
+  <a class="ini-cortes bt-volver" style="display:none;background:linear-gradient(135deg,#1b6b3a,#0f4d2a);animation:none;" onclick="showTab('brasil-turistas',null)" role="button">
+    <span class="ini-cortes-ic">🇧🇷</span>
+    <span class="ini-cortes-tx"><b>Volver a Brasil para Turistas SimpleApp</b><small>Menú de viaje a Brasil</small></span>
+    <span class="ini-cortes-fl">›</span>
+  </a>
   <div class="hero-banner">
     <div class="hb-city">PLAYAS DE BRASIL</div>
     <div class="hb-sub">Elegí una playa en el mapa · el mapa funciona sin conexión</div>
@@ -4738,11 +4780,11 @@ footer { background:var(--card); border-top:1px solid var(--border); padding:12p
 
 <div id="misiones-turismo" class="section">
   <div class="hero-banner">
-    <div class="hb-city">ATRACTIVOS DE MISIONES</div>
-    <div class="hb-sub">Parques nacionales y provinciales, saltos y misiones jesuíticas</div>
+    <div class="hb-city" style="font-size:22px!important;line-height:1.1;">MISIONES PARA TURISTAS SIMPLEAPP</div>
+    <div class="hb-sub">Atractivos, recomendaciones y servicios de Misiones</div>
   </div>
   <div id="mt-web-off" class="ct-aviso" style="display:none">📡 Sin conexión: esta sección se carga desde internet. Cuando tengas señal, volvé a entrar.</div>
-  <iframe id="mt-web" class="ct-web" title="Atractivos de Misiones" data-src="https://simpleappgfr-lgtm.github.io/misiones/" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  <iframe id="mt-web" class="ct-web" title="Misiones para Turistas SimpleApp" data-src="https://simpleappgfr-lgtm.github.io/misiones/" referrerpolicy="no-referrer-when-downgrade"></iframe>
   <a class="ct-link" href="https://simpleappgfr-lgtm.github.io/misiones/" target="_blank" rel="noopener"><span>🌐</span><b>Abrir en el navegador</b><small>Misma información, en pantalla completa</small></a>
   <a class="ct-link" href="https://misiones.tur.ar/" target="_blank" rel="noopener"><span>🏛️</span><b>Turismo de Misiones (sitio oficial)</b><small>Horarios, tarifas y novedades de cada parque</small></a>
 </div>
@@ -4836,6 +4878,11 @@ footer { background:var(--card); border-top:1px solid var(--border); padding:12p
   <a class="ini-cortes pl-volver" style="display:none;background:linear-gradient(135deg,#1f6f8b,#14506a);animation:none;" onclick="showTab('playas-brasil',null)" role="button">
     <span class="ini-cortes-ic">🏖️</span>
     <span class="ini-cortes-tx"><b>Volver a Playas de Brasil</b><small>Mapa de la costa · elegí otra playa</small></span>
+    <span class="ini-cortes-fl">›</span>
+  </a>
+  <a class="ini-cortes bt-volver" style="display:none;background:linear-gradient(135deg,#1b6b3a,#0f4d2a);animation:none;" onclick="showTab('brasil-turistas',null)" role="button">
+    <span class="ini-cortes-ic">🇧🇷</span>
+    <span class="ini-cortes-tx"><b>Volver a Brasil para Turistas SimpleApp</b><small>Menú de viaje a Brasil</small></span>
     <span class="ini-cortes-fl">›</span>
   </a>
 
@@ -6858,6 +6905,65 @@ function playasRuta(i) {
   showTab('rutas-brasil', null);
 }
 
+var BT_BUSQ=[["🚓", "Policía Rodoviária Federal (PRF)", "policia rodoviaria federal posto"], ["⛽", "Estaciones de servicio", "posto de combustível"], ["🛣️", "Peajes (pedágio)", "pedágio"], ["🏥", "Hospitales", "hospital"], ["💊", "Farmacias", "farmácia"], ["🚔", "Comisarías", "delegacia de polícia"], ["🔧", "Mecánico", "oficina mecânica"], ["🛞", "Gomería", "borracharia"], ["🛏️", "Hoteles y posadas", "pousada"], ["🍽️", "Dónde comer", "restaurantes"], ["🛒", "Supermercados", "supermercado"], ["🏧", "Cajeros", "caixa eletrônico"], ["💱", "Casas de cambio", "casa de câmbio"], ["🅿️", "Estacionamientos", "estacionamento"], ["🏖️", "Playas cercanas", "praias"]];
+
+function btNorm(t){return String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+function brasilFiltrar(v){
+  var q = btNorm(v).trim(), box = document.getElementById('bt-res'), cont = document.getElementById('bt-contenido');
+  if(!box || !cont) return;
+  if(!q){ box.innerHTML=''; cont.style.display=''; return; }
+  cont.style.display='none';
+  var T = q.split(/\s+/).filter(Boolean);
+  function has(k){ k = btNorm(k); return T.every(function(t){ return k.indexOf(t) >= 0; }); }
+  var R = [];
+  var SEC = [
+    ['🏖️','Playas de Brasil','Mapa, fichas, distancias y favoritas','playas mapa fichas distancias favoritas gastos guia',"brasilIr('')"],
+    ['🧳','Antes de viajar','Documentos, equipo obligatorio y checklist','documentos equipo obligatorio checklist seguro carta verde dni pasaporte',"brasilIr('ck')"],
+    ['🚗','Reglas de tránsito','Velocidad, multas, chicos en el auto y alcohol cero','transito velocidad multas alcohol cero chicos sillita luces adelantar radar',"brasilIr('tr')"],
+    ['🧮','Gastos','Calculadora de gastos del viaje','gastos presupuesto calculadora costo',"brasilIr('gx')"],
+    ['💬','Guía rápida','Frases y datos útiles','frases portugues guia rapida',"brasilIr('gu')"],
+    ['🛣️','Rutas de Brasil','Rutas, cortes y estado del camino','rutas cortes camino',"playasIr('rutas-brasil')"],
+    ['🛂','Fronteras','Pasos, horarios y mapa','fronteras pasos aduana migraciones',"playasIr('fronteras')"]
+  ];
+  SEC.forEach(function(x){ if(has(x[1]+' '+x[2]+' '+x[3])) R.push([x[0],x[1],x[2],x[4],0]); });
+  try {
+    PLAYAS_DATA.forEach(function(pl,i){ if(has(pl.n+' '+pl.e+' '+pl.t)) R.push(['🏖️',pl.n,'Playa · '+pl.e,"brasilIr('');setTimeout(function(){playasMostrar("+i+",true)},350)",has(pl.n)?0:1]); });
+  } catch(e){}
+  [['🚓','Policía · 190','tel:190','policia emergencia 190'],['🚑','Ambulancia · 192','tel:192','ambulancia emergencia 192 samu'],['🚒','Bomberos · 193','tel:193','bomberos emergencia 193'],['🚓','Policía de rutas · 191','tel:191','policia rodoviaria federal prf rutas emergencia 191']].forEach(function(x){
+    if(has(x[1]+' '+x[3])) R.push([x[0],x[1],'Llamar',"window.location.href='"+x[2]+"'",1]);
+  });
+  BT_BUSQ.forEach(function(o,i){ if(has(o[1]+' '+o[2])) R.push([o[0],o[1],'Buscar cerca en Google Maps',"brasilBuscar("+i+")",2]); });
+  R.sort(function(a,b){ return a[4]-b[4]; });
+  R = R.slice(0,20);
+  function esc2(t){ return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  box.innerHTML = R.length ? R.map(function(r){
+    return '<a onclick="'+r[3].replace(/"/g,'&quot;')+'" style="display:grid;grid-template-columns:32px 1fr;gap:0 8px;align-items:center;background:var(--card,#fffaf0);border:1px solid var(--border,#d8c8b0);border-radius:10px;padding:9px 10px;margin-bottom:6px;cursor:pointer;color:var(--text,#3a2a1a);text-decoration:none;"><span style="grid-row:1/3;font-size:22px;text-align:center;">'+r[0]+'</span><b style="font-size:14.5px;">'+esc2(r[1])+'</b><small style="color:var(--muted,#7a5c3e);font-size:12px;">'+esc2(r[2])+'</small></a>';
+  }).join('') : '<div style="color:var(--muted,#7a5c3e);font-size:14px;padding:6px 2px;">No encontré nada con eso. Probá con otra palabra.</div>';
+}
+function brasilIr(panel){
+  window._desdePlayas = true;
+  showTab('playas-brasil', null);
+  if (panel) setTimeout(function(){ try{ playasPanelAbrir(panel); }catch(e){} }, 200);
+}
+function brasilBuscar(i){
+  var o = BT_BUSQ[i]; if(!o) return;
+  abrirLink('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(o[2]));
+}
+function brasilBuscarLibre(){
+  var inp = document.getElementById('bt-buscar'); var v = inp ? inp.value.trim() : '';
+  if(!v) return;
+  abrirLink('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(v));
+}
+function btToggle(id){var a=document.getElementById(id);if(!a)return;var abrir=a.style.display==="none";["bt-emerg","bt-salud"].forEach(function(x){var e=document.getElementById(x);if(e)e.style.display="none"});if(abrir){a.style.display="block";try{a.scrollIntoView({block:"nearest",behavior:"smooth"})}catch(e){}}}
+function brasilGridInit(){
+  var g = document.getElementById('bt-grid');
+  if(!g || g.getAttribute('data-listo')) return;
+  g.innerHTML = BT_BUSQ.map(function(o,i){
+    return '<button type="button" onclick="brasilBuscar('+i+')" style="display:flex;align-items:center;gap:8px;background:var(--card,#fffaf0);border:1px solid var(--border,#d8c8b0);border-radius:12px;padding:11px 9px;font-family:inherit;font-weight:700;font-size:13px;color:var(--text,#3a2a1a);cursor:pointer;text-align:left;"><span style="font-size:20px;">'+o[0]+'</span><span>'+o[1]+'</span></button>';
+  }).join('');
+  g.setAttribute('data-listo','1');
+}
+
 function showTab(id, btn) {
   if (id === 'misiones-turismo' && document.body.classList.contains('city-nomis')) { id = 'inicio'; btn = null; }
   if (id === 'cortes' && document.body.classList.contains('city-nomis')) { id = 'inicio'; btn = null; }
@@ -6867,8 +6973,10 @@ function showTab(id, btn) {
   document.getElementById(id).classList.add('active');
   document.body.classList.toggle('pantalla-limpia', id === 'gracias');
   if (id === 'medios-dm' && typeof mediosDmPintar === 'function') { try { mediosDmPintar(); } catch (e) {} }
-  if (id !== 'playas-brasil' && id !== 'rutas-brasil' && id !== 'fronteras') window._desdePlayas = false;
+  if (id !== 'playas-brasil' && id !== 'rutas-brasil' && id !== 'fronteras' && id !== 'brasil-turistas') window._desdePlayas = false;
+  document.querySelectorAll('.bt-volver').forEach(function (el) { el.style.display = (id === 'playas-brasil' || (window._desdePlayas && (id === 'rutas-brasil' || id === 'fronteras'))) ? 'flex' : 'none'; });
   document.querySelectorAll('.pl-volver').forEach(function (el) { el.style.display = (window._desdePlayas && (id === 'rutas-brasil' || id === 'fronteras')) ? 'flex' : 'none'; });
+  if (id === 'brasil-turistas') { try { brasilGridInit(); var _bq = document.getElementById('bt-q'); if (_bq && _bq.value) { _bq.value = ''; brasilFiltrar(''); } } catch (e) {} }
   if (id === 'playas-brasil' && typeof playasInit === 'function') { try { playasInit(); } catch (e) {} }
   if (id === 'fronteras' && typeof initFronteras === 'function') { try { initFronteras(); } catch (e) {} }
   if (id === 'planificador' && typeof renderPlan === 'function') { try { renderPlan(); } catch (e) {} }
@@ -7028,7 +7136,7 @@ function hdrMenuGo(id) {
 // clima o de Instagram con el botón "volver"), restauramos esa sección y esa
 // ciudad en vez de mostrar siempre "inicio" / San Vicente.
 document.addEventListener('DOMContentLoaded', function () {
-  var validTabs = ['inicio','farmacias','urbanos','colectivos','colectivos-caba','trenes-posadas','empresas','emergencias','calendario','juegos','noticias','rutas-misiones','rutas-argentina','rutas-brasil','playas-brasil','fronteras','planificador','navaja','cortes','misiones-turismo','divisas','arqueo','gastos','listas','mantenimiento','mascotas','dividir','estudio','horario','promedio','tarjetas','pomodoro','planest','crucigrama','palabra','retoamigos','truco','asado','trivia-mundial','luna','fin','mkt','prod','rrhh','adm','trc','dados','naufragos','autos','medios-dm'];
+  var validTabs = ['inicio','farmacias','urbanos','colectivos','colectivos-caba','trenes-posadas','empresas','emergencias','calendario','juegos','noticias','rutas-misiones','rutas-argentina','rutas-brasil','playas-brasil','fronteras','planificador','navaja','cortes','misiones-turismo','brasil-turistas','divisas','arqueo','gastos','listas','mantenimiento','mascotas','dividir','estudio','horario','promedio','tarjetas','pomodoro','planest','crucigrama','palabra','retoamigos','truco','asado','trivia-mundial','luna','fin','mkt','prod','rrhh','adm','trc','dados','naufragos','autos','medios-dm'];
   var rawHash = (window.location.hash || '').replace('#', '');
   var partes = rawHash.split('|');
   var hashTab = partes[0];
@@ -7279,11 +7387,12 @@ var APPS_INDEX = [
   {n:'Rutas de Misiones SimpleApp', d:'Rutas, distancias y tramos de Misiones', tab:'rutas-misiones', etq:'📲 Aplicación', kw:'ruta rutas misiones camino caminos viaje viajar distancia kilometros peaje tramo carretera ruta 12 ruta 14 ruta 105'},
   {n:'Rutas de Argentina SimpleApp', d:'Rutas nacionales de Argentina', tab:'rutas-argentina', etq:'📲 Aplicación', kw:'ruta rutas argentina camino viaje viajar distancia kilometros peaje carretera nacional'},
   {n:'Rutas del Sur de Brasil SimpleApp', d:'Rutas del sur de Brasil', tab:'rutas-brasil', etq:'📲 Aplicación', kw:'ruta rutas brasil sul camino viaje viajar distancia kilometros peaje carretera florianopolis santa catarina parana'},
+  {n:'Brasil para Turistas SimpleApp', d:'Playas, reglas de tránsito, peajes, emergencias y servicios cerca', tab:'brasil-turistas', etq:'🇧🇷 Turismo', kw:'brasil turistas viaje auto peajes pedagio gasolina hospital farmacia emergencias reglas transito playas documentos'},
   {n:'Playas de Brasil SimpleApp', d:'Mapa de playas de la costa de Brasil, sin conexión', tab:'playas-brasil', etq:'📲 Aplicación', kw:'playa playas brasil costa mar litoral balneario camboriu florianopolis bombinhas torres rio de janeiro buzios salvador natal maceio noronha vacaciones verano'},
   {n:'Fronteras SimpleApp', d:'Estado de los pasos a Brasil, Paraguay y Uruguay', tab:'fronteras', etq:'📲 Aplicación', kw:'frontera fronteras paso aduana migraciones brasil paraguay uruguay puente cruzar cruce documentos pasaporte'},
   {n:'Plan de Viaje SimpleApp', d:'Armá tu viaje: combustible, dónde dormir y comer', tab:'planificador', etq:'📲 Aplicación', kw:'viaje viajar planificar planificador vacaciones itinerario turismo paseo combustible hotel dormir alojamiento paseo escapada'},
   {n:'Navaja Suiza SimpleApp', d:'Conversor, brújula, nivel, calculadora, cronómetro, temporizador y notas', tab:'navaja', etq:'📲 Aplicación', kw:'navaja suiza brujula conversor cronometro temporizador timer notas nota anotador calculadora nivel herramientas reloj alarma medir'},
-  {n:'Atractivos de Misiones', d:'Parques, saltos y misiones jesuíticas', tab:'misiones-turismo', etq:'🌳 Turismo', kw:'misiones turismo atractivos parque nacional provincial iguazu cataratas mocona salto encantado teyu cuare san ignacio jesuitas reducciones turista'},
+  {n:'Misiones para Turistas SimpleApp', d:'Atractivos, recomendaciones y servicios de Misiones', tab:'misiones-turismo', etq:'🌳 Turismo', kw:'misiones turismo atractivos parque nacional provincial iguazu cataratas mocona salto encantado teyu cuare san ignacio jesuitas reducciones turista'},
   {n:'Novedades de cortes de rutas', d:'Rutas y puentes de Misiones', tab:'cortes', etq:'🚧 Novedades', kw:'corte cortes ruta rutas transito piquete obra desvio puente cerrado'},
   {n:'Gracias a quienes nos ayudan', d:'Negocios que difunden Info SimpleApp', tab:'gracias', etq:'💚 Gracias', kw:'gracias agradecimiento negocios aliados apoyo colaboran'}
 ];
@@ -9548,6 +9657,11 @@ function elegirPlanDesdeBienvenida() {
 function elegirMisionesDesdeBienvenida() {
   cerrarPantallaConsultaInicial();
   showTab('misiones-turismo', null);
+}
+
+function elegirBrasilDesdeBienvenida() {
+  cerrarPantallaConsultaInicial();
+  showTab('brasil-turistas', null);
 }
 
 function elegirPlayasDesdeBienvenida() {
@@ -24176,12 +24290,12 @@ window.__leyendaMapsHtml = function (nombres) {
 
 <style>
 /* ===== Novedades de cortes de rutas ===== */
-#cortes .ct-aviso,#misiones-turismo .ct-aviso{margin:10px 12px;padding:9px 12px;border-radius:10px;background:#fff3d6;color:#5d4300;border:1px solid #e6c26a;font-size:13px;line-height:1.4}
+#cortes .ct-aviso,#misiones-turismo .ct-aviso,#brasil-turistas .ct-aviso{margin:10px 12px;padding:9px 12px;border-radius:10px;background:#fff3d6;color:#5d4300;border:1px solid #e6c26a;font-size:13px;line-height:1.4}
 #cortes .ct-grupo{margin:16px 12px 6px;font-size:13px;font-weight:900;letter-spacing:.4px;color:#455a64;text-transform:uppercase}
-#cortes .ct-link,#misiones-turismo .ct-link{display:grid;grid-template-columns:30px 1fr;column-gap:8px;align-items:center;margin:0 12px 7px;padding:10px 12px;border:1px solid #cfd8dc;border-radius:10px;background:#fff;color:#263238;text-decoration:none}
-#cortes .ct-link>span,#misiones-turismo .ct-link>span{grid-row:1 / span 2;font-size:22px;text-align:center}
-#cortes .ct-link b,#misiones-turismo .ct-link b{font-size:14px;line-height:1.25}
-#cortes .ct-link small,#misiones-turismo .ct-link small{font-size:11.5px;color:#607d8b;line-height:1.3;overflow-wrap:anywhere}
+#cortes .ct-link,#misiones-turismo .ct-link,#brasil-turistas .ct-link{display:grid;grid-template-columns:30px 1fr;column-gap:8px;align-items:center;margin:0 12px 7px;padding:10px 12px;border:1px solid #cfd8dc;border-radius:10px;background:#fff;color:#263238;text-decoration:none}
+#cortes .ct-link>span,#misiones-turismo .ct-link>span,#brasil-turistas .ct-link>span{grid-row:1 / span 2;font-size:22px;text-align:center}
+#cortes .ct-link b,#misiones-turismo .ct-link b,#brasil-turistas .ct-link b{font-size:14px;line-height:1.25}
+#cortes .ct-link small,#misiones-turismo .ct-link small,#brasil-turistas .ct-link small{font-size:11.5px;color:#607d8b;line-height:1.3;overflow-wrap:anywhere}
 #cortes .ct-nota{margin:0 12px 8px;font-size:12.5px;color:#455a64;line-height:1.4}
 #cortes .ct-balsas{margin:0 12px 8px;display:flex;flex-direction:column;gap:7px;font-size:12.5px;color:#455a64}
 #cortes .ct-b{border:1px solid #cfd8dc;border-left-width:5px;border-radius:10px;background:#fff;padding:8px 10px;color:#263238;cursor:pointer}
@@ -24298,6 +24412,35 @@ window.__leyendaMapsHtml = function (nombres) {
 #bienvenida-overlay>div>div:nth-of-type(2){margin-bottom:8px!important;font-size:12px!important}
 #bienvenida-overlay button{padding:9px 10px!important;margin-bottom:6px!important;font-size:13.5px!important;border-radius:11px!important;line-height:1.15!important}
 #bienvenida-overlay label{font-size:11px!important}
+</style>
+<style>
+/* Brasil para Turistas: portada minimalista */
+#bt-card{margin:12px;background:linear-gradient(180deg,#fffaf0,#f5e6cc);border:1px solid #b8761d;border-radius:20px;padding:18px 14px 16px;color:#2c1a0e;text-align:center}
+#bt-card .bt-t1{font-size:30px;font-weight:900;letter-spacing:1px;line-height:1.1;color:#3d1f0a}#bt-card .bt-t1 span{color:#1b6b3a}
+#bt-card .bt-t2{font-size:19px;font-weight:800;margin-top:4px;color:#2c1a0e}
+#bt-card .bt-t3{font-size:11px;letter-spacing:.5px;color:#7a5c3e;margin:4px 0 14px}
+#bt-card #bt-q{width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:1px solid #e8d5b5;background:#fff;color:#2c1a0e;font-size:15px;margin-bottom:12px}
+#bt-card #bt-q::placeholder{color:#9a8068}
+#bt-card #bt-res{text-align:left}
+#bt-card .bt-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#bt-card .btb{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:12px;min-height:84px;background:#fff;border:1px solid #e8d5b5;border-radius:14px;padding:12px;color:#2c1a0e;font-size:15px;font-weight:800;line-height:1.2;font-family:inherit;text-align:left;cursor:pointer;box-shadow:0 1px 2px rgba(107,63,31,.08)}
+#bt-card .btb svg{stroke:#a0603a}
+#bt-card .btb:active{background:#f5e6cc}
+#bt-card .bt-sub{margin-top:12px;text-align:left}
+#bt-card .bt-sh{font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#7a5c3e;margin-bottom:8px}
+#bt-card .bt-g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#bt-card .bt-g2 a,#bt-card .bt-g2 button{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #e8d5b5;border-radius:12px;padding:11px 10px;color:#2c1a0e;text-decoration:none;font-size:13px;font-weight:700;line-height:1.2;font-family:inherit;text-align:left;cursor:pointer}
+#bt-card .bt-g2 a{background:#b3261e;border-color:#b3261e;color:#fff;justify-content:center;text-align:center}
+#bt-card .bt-g2 button span:first-child{font-size:20px}
+#bt-card .bt-mas{margin-top:12px;text-align:left}
+#bt-card .bt-mas summary{cursor:pointer;font-weight:800;font-size:13px;color:#6b3f1f;padding:6px 2px}
+#bt-card .bt-mas .bt-g2{margin-top:8px}
+#bt-card .bt-libre{display:flex;gap:6px;margin-top:8px}
+#bt-card .bt-libre input{flex:1;min-width:0;padding:11px 10px;border-radius:10px;border:1px solid #e8d5b5;background:#fff;color:#2c1a0e;font-size:14px}
+#bt-card .bt-libre button{background:#6b3f1f;color:#fff;border:0;border-radius:10px;padding:0 14px;font-weight:800;font-size:16px;cursor:pointer}
+#bt-card .bt-nota{font-size:11px;color:#7a5c3e;line-height:1.45;margin-top:8px}
+#bt-card #bt-grid button{background:#fff!important;border:1px solid #e8d5b5!important;color:#2c1a0e!important}
+#bt-card .bt-pie{margin-top:18px;font-size:12px;color:#7a5c3e}#bt-card .bt-pie b{display:block;color:#3d1f0a;font-size:15px;margin-top:2px}
 </style>
 <style>/* cortes: página web incrustada */
 #cortes .ct-web,#misiones-turismo .ct-web{width:100%;height:78vh;min-height:480px;border:1px solid var(--border,#ddd);border-radius:12px;background:#fff;display:block;margin:0 0 6px}</style>
