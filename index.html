@@ -442,6 +442,14 @@
   .ciu-toggle{background:var(--oro-2);color:var(--tierra-1);border:0;border-radius:14px;padding:13px 24px;font:inherit;font-weight:800;font-size:15.5px;cursor:pointer;}
   .ciu-toggle:hover{background:#fff;}
   .ciu-wrap:not(.ciu-cerrado) .ciu-toggle{margin-bottom:16px;}
+
+  .guias{padding:60px 0 30px;}
+  .guia-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:8px;}
+  .guia-card{display:block;text-decoration:none;background:var(--crema);border:1px solid var(--linea);border-radius:16px;padding:18px 20px;color:var(--tierra-3);box-shadow:0 6px 18px rgba(44,26,14,.05);}
+  .guia-card:hover{border-color:var(--oro);}
+  .guia-card b{display:block;font-size:18px;color:var(--tierra-2);margin-bottom:4px;}
+  .guia-card span{font-size:14.5px;}
+  @media (max-width:860px){.guia-grid{grid-template-columns:1fr;}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Info SimpleApp (versión web)", "url": "https://simpleappgfr-lgtm.github.io/app/", "applicationCategory": "UtilitiesApplication", "browserRequirements": "Requiere un navegador moderno", "operatingSystem": "Cualquiera (Android, iPhone, computadora)", "inLanguage": "es", "areaServed": [{"@type": "Country", "name": "Argentina"}, {"@type": "Country", "name": "Paraguay"}, {"@type": "Country", "name": "Brasil"}, {"@type": "Country", "name": "Uruguay"}, {"@type": "Country", "name": "Chile"}, {"@type": "Country", "name": "Bolivia"}], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "ARS"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Info SimpleApp es solo para Misiones?", "acceptedAnswer": {"@type": "Answer", "text": "No. Nació en Misiones y tiene más detalle en Misiones, Corrientes, Chaco y Formosa, pero incluye ciudades de las 23 provincias argentinas y de la Ciudad de Buenos Aires, y también de Paraguay, Brasil, Uruguay, Chile, Bolivia y más de 260 ciudades en total."}}, {"@type": "Question", "name": "¿Es gratis? ¿Necesito registrarme?", "acceptedAnswer": {"@type": "Answer", "text": "Es gratis y no pide registrarse ni crear una cuenta. Tus listas, gastos y datos se guardan en tu celular. Puede incluir publicidad no invasiva."}}, {"@type": "Question", "name": "¿Funciona sin internet?", "acceptedAnswer": {"@type": "Answer", "text": "Gran parte de sus herramientas y contenidos están disponibles sin conexión. Las funciones que necesitan información actualizada, mapas o consultas en línea requieren internet."}}, {"@type": "Question", "name": "¿Qué información tiene para viajar a Brasil, Paraguay o Uruguay?", "acceptedAnswer": {"@type": "Answer", "text": "Estado y horarios de los pasos de frontera, rutas del sur de Brasil, un plan de viaje con paradas, números de emergencia de cada país, feriados, cotización de monedas y, para Brasil, un mapa de playas con distancias, gastos del viaje en auto, documentos necesarios y reglas de tránsito."}}, {"@type": "Question", "name": "¿Sirve para toda Argentina?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Podés elegir tu ciudad y ver el clima, las alertas del Servicio Meteorológico Nacional, el calendario de feriados de Argentina, los números de emergencia, las noticias y las mini-apps. Algunos servicios locales, como farmacias de turno y colectivos, están solo en ciudades puntuales."}}, {"@type": "Question", "name": "¿Está disponible para iPhone?", "acceptedAnswer": {"@type": "Answer", "text": "La app de Google Play es solo para Android, pero la versión web funciona en iPhone: abrila en Safari y tocá Compartir y luego Añadir a pantalla de inicio."}}, {"@type": "Question", "name": "¿Se agregan nuevas funciones?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Es un proyecto en crecimiento permanente, con nuevas herramientas, localidades y contenidos. Si tu ciudad todavía no está, escribinos a simpleappgfr@gmail.com."}}]}</script>
@@ -1546,6 +1554,24 @@
 </section>
 
 
+
+<section class="guias" id="guias">
+  <div class="wrap">
+    <div class="kicker">Guías rápidas</div>
+    <h2>Datos útiles para consultar sin abrir la app</h2>
+    <p class="sec-sub">Páginas con la información lista para leer, compartir o abrir desde Google.</p>
+    <div class="guia-grid">
+      <a class="guia-card" href="playas-brasil/"><b>🏖️ Playas de Brasil</b><span>23 destinos de Paraná, Santa Catarina, Río Grande do Sul y el Nordeste.</span></a>
+      <a class="guia-card" href="brasil/"><b>🇧🇷 Brasil para turistas</b><span>Reglas de tránsito, documentos para el auto y frases en portugués.</span></a>
+      <a class="guia-card" href="emergencias/"><b>🆘 Emergencias</b><span>Policía, bomberos y ambulancia de Argentina, Paraguay, Brasil, Uruguay, Chile y Bolivia.</span></a>
+      <a class="guia-card" href="feriados/"><b>📆 Feriados</b><span>Calendario de feriados 2026 por país, con días no laborables.</span></a>
+      <a class="guia-card" href="colectivos/san-vicente-posadas/"><b>🚌 San Vicente ↔ Posadas</b><span>Horarios de colectivos de larga distancia por empresa y día.</span></a>
+      <a class="guia-card" href="colectivos/urbanos-san-vicente/"><b>🚍 Urbanos de San Vicente</b><span>Líneas y horarios por barrio.</span></a>
+      <a class="guia-card" href="farmacias/san-vicente/"><b>💊 Farmacias de San Vicente</b><span>Direcciones y mapa de todas las farmacias.</span></a>
+      <a class="guia-card" href="colectivos/posadas-buenos-aires/"><b>🚆 Posadas y Buenos Aires</b><span>Colectivos, subte y tren a Encarnación.</span></a>
+    </div>
+  </div>
+</section>
 
 <section class="origen" id="origen">
   <div class="wrap">
