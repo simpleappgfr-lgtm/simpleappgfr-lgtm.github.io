@@ -705,6 +705,10 @@ header::before {
 #city-dropdown button.city-tile{aspect-ratio:1/1;width:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:6px;border-radius:14px;background:var(--bg2,#fff);border:1px solid var(--border);text-align:center;}
 #city-dropdown button.city-tile.active{background:rgba(217,140,74,0.18);border-color:var(--oro);color:var(--oro);}
 #city-dropdown button.city-tile.tile-mapa{background:linear-gradient(135deg,#1f6b5a,#134a3e);color:#fff;border-color:transparent;}
+#city-dropdown .city-dd-title{font-size:15px;font-weight:800;color:var(--text,#2c1a0e);padding:4px 10px 8px}
+#city-dropdown button.city-tile{aspect-ratio:auto!important;min-height:88px;box-shadow:0 1px 2px rgba(107,63,31,.08)}
+#city-dropdown button.city-tile.tile-tur{background:rgba(27,107,58,.09);border-color:rgba(27,107,58,.35)}
+#city-dropdown button.city-tile:active{transform:scale(.97)}
 #city-dropdown button.city-tile .ct-ic{font-size:28px;line-height:1;}
 #city-dropdown button.city-tile .ct-tx{font-size:11.5px;font-weight:800;line-height:1.15;}
 #city-dropdown .city-dd-help{font-size:12.5px;font-weight:800;color:var(--oro);padding:8px 12px 4px;line-height:1.35;}
@@ -4715,8 +4719,8 @@ footer { background:var(--card); border-top:1px solid var(--border); padding:12p
 <div id="brasil-turistas" class="section">
   <div id="bt-card">
     <div class="bt-t1">🇧🇷 <span>BRASIL</span></div>
-    <div class="bt-t2">Tu compañero de viaje</div>
-    <div class="bt-t3">INFO SIMPLEAPP</div>
+    <div class="bt-t2">para Turistas SimpleApp</div>
+    <div class="bt-t3">PLAYAS · TRÁNSITO · EMERGENCIAS</div>
     <input id="bt-q" type="search" placeholder="🔍 Buscar playa, regla, peaje..." oninput="brasilFiltrar(this.value)" autocomplete="off">
     <div id="bt-res"></div>
     <div id="bt-contenido">
@@ -5051,15 +5055,23 @@ footer { background:var(--card); border-top:1px solid var(--border); padding:12p
 
   <div class="alert-banner green">
     <span class="ab-ic">📆</span>
-    <span>Calendario de feriados 2026 — <span id="cal-pais-label">Argentina</span></span>
+    <span>Calendario de feriados <span id="cal-anio-label">2026</span> — <span id="cal-pais-label">Argentina</span></span>
   </div>
 
-  <div class="stage-title">🗓️ Calendario de Feriados 2026</div>
+  <div class="stage-title">🗓️ Calendario de Feriados <span id="cal-anio-label2">2026</span></div>
 
   <div style="display:flex;gap:8px;margin-bottom:14px;">
     <button id="cal-view-mes-btn" onclick="calSetView('mes')" style="flex:1;padding:9px;border-radius:10px;border:1px solid var(--border);background:var(--verde2);color:#fff;font-weight:800;font-size:12px;cursor:pointer;">📅 Vista Mes</button>
     <button id="cal-view-ano-btn" onclick="calSetView('ano')" style="flex:1;padding:9px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text);font-weight:800;font-size:12px;cursor:pointer;">🗓️ Vista Año</button>
   </div>
+
+  <div class="cal-ir-anio">
+    <label for="cal-anio-input">Ir al año</label>
+    <input id="cal-anio-input" type="number" inputmode="numeric" min="1900" max="2100" placeholder="Ej: 2030" onkeydown="if(event.key==='Enter'){calIrAnio()}" onchange="calIrAnio()">
+    <button type="button" onclick="calIrAnio()">Ir</button>
+    <button type="button" class="cal-hoy" onclick="calHoy()">Hoy</button>
+  </div>
+  <div id="cal-nota-anio" style="display:none;background:#fff8e1;border:1px solid #e0b84c;border-radius:10px;padding:9px 11px;margin-bottom:12px;font-size:12px;color:#5a4410;line-height:1.4;"></div>
 
   <!-- VISTA MES -->
   <div id="cal-vista-mes">
@@ -7402,6 +7414,11 @@ APPS_INDEX.push({n:'Educación', d:'IEAE N°3 San Vicente · escuela y su sitio 
 APPS_INDEX.unshift({n:'Aplicaciones SimpleApp', d:'Todas las mini aplicaciones: Gastos, listas, rodados, mascotas, divisas y más', tab:'inicio', etq:'📲 Ver todas', accion:'activarModoSoloApps()', kw:'aplicacion aplicaciones app apps mini aplicativo programa todas las aplicaciones simpleapp'});
 APPS_INDEX.forEach(function (a) { if (a.etq === '📲 Aplicación') a.kw += ' aplicacion aplicaciones app apps mini'; });
 APPS_INDEX.forEach(function (a) { if (a.tab === 'cortes') a.kw += ' corte de ruta cortes de rutas novedades ruta cortada'; });
+APPS_INDEX.forEach(function (a) {
+  if (a.tab === 'brasil-turistas') a.kw += ' brasil para turistas viajar a brasil viaje vacaciones turista turismo brasileño portugues frases idioma moneda real reales cambio aduana frontera fronteras cruce documentacion seguro auto carta verde multas radar velocidad faroles pedagio pedagios peaje ruta br policia rodoviaria prf antes de viajar checklist guia rapida gastos uruguaiana foz de iguacu santa catarina camboriu bombinhas florianopolis google maps cerca de mi';
+  if (a.tab === 'playas-brasil') a.kw += ' playas de brasil turismo vacaciones sol arena mar costa litoral mapa sin conexion offline ficha playa agua temperatura familia ninos balnearios santa catarina rio grande do sul parana sao paulo nordeste';
+  if (a.tab === 'misiones-turismo') a.kw += ' misiones para turistas turismo misiones atractivos turisticos que hacer donde ir paseos excursion excursiones saltos cascadas selva reservas naturales reserva parque parques circuitos circuito escapadas escapada fin de semana san vicente posadas obera eldorado montecarlo puerto iguazu el soberbio aristobulo del valle dos de mayo capioví apostoles san jose iglesias fiestas fiesta nacional de la madera yerba mate ruta del te hospitales hospital emergencias recomendaciones clima que llevar jardin botanico golondrina rosa mistica los cedros bella vista costanera kuppers schwelm berrondo tabay cuña piru chavez gruta india mocona encantado teyu cuare jesuiticas jesuitas reducciones mapa buscar cerca';
+});
 var KW_NOMBRE = {
   'farmacias':'farmacia farmacias turno de turno remedio remedios medicamento guardia salud',
   'emergencias':'emergencia emergencias urgencia policia bomberos ambulancia hospital 911 ayuda socorro',
@@ -8868,11 +8885,17 @@ function renderCityMenu() {
   // Opción especial, siempre arriba de todo: modo "solo aplicaciones", para
   // quienes solo quieren usar Gastos/Listas/Rodados/Mascotas sin ninguna
   // información de una localidad en particular.
+  html += '<div class="city-dd-title">¿Qué querés ver?</div>';
   html += '<div class="city-tiles">' +
     '<button class="city-tile tile-mapa" onclick="closeCityMenu();abrirMapaCiudades()"><span class="ct-ic">🗺️</span><span class="ct-tx">Elegir en el mapa</span></button>' +
     '<button class="city-tile' + (_modoSoloApps && _vistaApps !== 'juegos' ? ' active' : '') + '" onclick="activarModoSoloApps()"><span class="ct-ic">📲</span><span class="ct-tx">Aplicaciones SimpleApp</span></button>' +
     '<button class="city-tile' + (_modoSoloApps && _vistaApps === 'juegos' ? ' active' : '') + '" onclick="activarModoSoloApps(\'juegos\')"><span class="ct-ic">🎮</span><span class="ct-tx">Juegos SimpleApp</span></button>' +
     '<button class="city-tile' + (_modoSoloNoticias ? ' active' : '') + '" onclick="activarModoSoloNoticias()"><span class="ct-ic">📰</span><span class="ct-tx">Noticias</span></button>' +
+    '<button class="city-tile tile-tur solo-ar solo-mis modo-normal-only" onclick="closeCityMenu();showTab(\'misiones-turismo\',null)"><span class="ct-ic">🌳</span><span class="ct-tx">Misiones para Turistas</span></button>' +
+    '<button class="city-tile tile-tur" onclick="closeCityMenu();showTab(\'brasil-turistas\',null)"><span class="ct-ic">🇧🇷</span><span class="ct-tx">Brasil para Turistas</span></button>' +
+    '<button class="city-tile modo-normal-only" onclick="closeCityMenu();showTab(\'emergencias\',null)"><span class="ct-ic">🆘</span><span class="ct-tx">Emergencias</span></button>' +
+    '<button class="city-tile" onclick="closeCityMenu();showTab(\'empresas\',null)"><span class="ct-ic">🏪</span><span class="ct-tx">Negocios</span></button>' +
+    '<button class="city-tile" onclick="closeCityMenu();showTab(\'calendario\',null)"><span class="ct-ic">📆</span><span class="ct-tx">Calendario</span></button>' +
   '</div>';
   html += '<div class="city-dd-note">💊🚍 Farmacias y Urbanos solo están disponibles para San Vicente. 🚌 Larga Distancia solo se ve en las localidades del recorrido.</div>';
   html += '<div class="city-dd-help">👇 Elegí de la lista tu ciudad, o la que vas a conocer o a la que vas a viajar.</div>';
@@ -15082,6 +15105,190 @@ document.addEventListener('DOMContentLoaded', function () {
       '2026-12-25': [{t:'Navidad (Día de la Familia)', tipo:'inamovible'}]
     }
   };
+  var FERIADOS_2027 = {
+      ARG: {
+        '2027-01-01': [{t:'Año Nuevo', tipo:'inamovible'}],
+        '2027-02-08': [{t:'Carnaval', tipo:'inamovible'}],
+        '2027-02-09': [{t:'Carnaval', tipo:'inamovible'}],
+        '2027-03-24': [{t:'Día Nacional de la Memoria por la Verdad y la Justicia', tipo:'inamovible'}],
+        '2027-03-25': [{t:'Jueves Santo (día no laborable)', tipo:'nolaborable'}],
+        '2027-03-26': [{t:'Viernes Santo', tipo:'inamovible'}],
+        '2027-04-02': [{t:'Día Nacional del Veterano y de los Caídos en la Guerra de Malvinas', tipo:'inamovible'}],
+        '2027-05-01': [{t:'Día del Trabajador', tipo:'inamovible'}],
+        '2027-05-25': [{t:'Día de la Revolución de Mayo', tipo:'inamovible'}],
+        '2027-06-20': [{t:'Paso a la Inmortalidad del Gral. Manuel Belgrano', tipo:'inamovible'}],
+        '2027-06-21': [{t:'Paso a la Inmortalidad del Gral. Martín Miguel de Güemes (traslado del 17/06)', tipo:'trasladable'}],
+        '2027-07-09': [{t:'Día de la Independencia', tipo:'inamovible'}],
+        '2027-08-16': [{t:'Paso a la Inmortalidad del Gral. José de San Martín (traslado del 17/08)', tipo:'trasladable'}],
+        '2027-10-11': [{t:'Día del Respeto a la Diversidad Cultural (traslado del 12/10)', tipo:'trasladable'}],
+        '2027-11-20': [{t:'Día de la Soberanía Nacional (cae sábado; su traslado aún no está definido)', tipo:'trasladable'}],
+        '2027-12-08': [{t:'Inmaculada Concepción de María', tipo:'inamovible'}],
+        '2027-12-25': [{t:'Navidad', tipo:'inamovible'}]
+      },
+      BR: {
+        '2027-01-01': [{t:'Confraternização Universal (Ano Novo)', tipo:'inamovible'}],
+        '2027-02-08': [{t:'Carnaval (ponto facultativo)', tipo:'turistico'}],
+        '2027-02-09': [{t:'Carnaval (ponto facultativo)', tipo:'turistico'}],
+        '2027-03-26': [{t:'Paixão de Cristo (Sexta-feira Santa)', tipo:'inamovible'}],
+        '2027-04-21': [{t:'Tiradentes', tipo:'inamovible'}],
+        '2027-05-01': [{t:'Dia do Trabalho', tipo:'inamovible'}],
+        '2027-05-27': [{t:'Corpus Christi (ponto facultativo)', tipo:'turistico'}],
+        '2027-09-07': [{t:'Independência do Brasil', tipo:'inamovible'}],
+        '2027-10-12': [{t:'Nossa Senhora Aparecida', tipo:'inamovible'}],
+        '2027-11-02': [{t:'Finados', tipo:'inamovible'}],
+        '2027-11-15': [{t:'Proclamação da República', tipo:'inamovible'}],
+        '2027-11-20': [{t:'Dia Nacional de Zumbi e da Consciência Negra', tipo:'inamovible'}],
+        '2027-12-25': [{t:'Natal', tipo:'inamovible'}]
+      },
+      PE: {
+        '2027-01-01': [{t:'Año Nuevo', tipo:'inamovible'}],
+        '2027-03-25': [{t:'Jueves Santo', tipo:'inamovible'}],
+        '2027-03-26': [{t:'Viernes Santo', tipo:'inamovible'}],
+        '2027-05-01': [{t:'Día del Trabajo', tipo:'inamovible'}],
+        '2027-06-07': [{t:'Batalla de Arica y Día de la Bandera', tipo:'inamovible'}],
+        '2027-06-29': [{t:'San Pedro y San Pablo', tipo:'inamovible'}],
+        '2027-07-23': [{t:'Día de la Fuerza Aérea del Perú', tipo:'inamovible'}],
+        '2027-07-28': [{t:'Fiestas Patrias (Independencia del Perú)', tipo:'inamovible'}],
+        '2027-07-29': [{t:'Fiestas Patrias (Día de la Gran Parada Militar)', tipo:'inamovible'}],
+        '2027-08-06': [{t:'Batalla de Junín', tipo:'inamovible'}],
+        '2027-08-30': [{t:'Santa Rosa de Lima', tipo:'inamovible'}],
+        '2027-10-08': [{t:'Combate de Angamos', tipo:'inamovible'}],
+        '2027-11-01': [{t:'Día de Todos los Santos', tipo:'inamovible'}],
+        '2027-12-08': [{t:'Inmaculada Concepción', tipo:'inamovible'}],
+        '2027-12-09': [{t:'Batalla de Ayacucho', tipo:'inamovible'}],
+        '2027-12-25': [{t:'Navidad', tipo:'inamovible'}]
+      },
+      CO: {
+        '2027-01-01': [{t:'Año Nuevo', tipo:'inamovible'}],
+        '2027-01-11': [{t:'Día de los Reyes Magos (trasladado del 6/1)', tipo:'trasladable'}],
+        '2027-03-22': [{t:'Día de San José (trasladado del 19/3)', tipo:'trasladable'}],
+        '2027-03-25': [{t:'Jueves Santo', tipo:'inamovible'}],
+        '2027-03-26': [{t:'Viernes Santo', tipo:'inamovible'}],
+        '2027-05-01': [{t:'Día del Trabajo', tipo:'inamovible'}],
+        '2027-05-10': [{t:'Ascensión del Señor (trasladado)', tipo:'trasladable'}],
+        '2027-05-31': [{t:'Corpus Christi (trasladado)', tipo:'trasladable'}],
+        '2027-06-07': [{t:'Sagrado Corazón (trasladado)', tipo:'trasladable'}],
+        '2027-07-05': [{t:'San Pedro y San Pablo', tipo:'trasladable'}],
+        '2027-07-20': [{t:'Día de la Independencia', tipo:'inamovible'}],
+        '2027-08-07': [{t:'Batalla de Boyacá', tipo:'inamovible'}],
+        '2027-08-16': [{t:'Asunción de la Virgen (trasladado del 15/8)', tipo:'trasladable'}],
+        '2027-10-18': [{t:'Día de la Raza', tipo:'trasladable'}],
+        '2027-11-01': [{t:'Todos los Santos', tipo:'trasladable'}],
+        '2027-11-15': [{t:'Independencia de Cartagena (trasladado del 11/11)', tipo:'trasladable'}],
+        '2027-12-08': [{t:'Inmaculada Concepción', tipo:'inamovible'}],
+        '2027-12-25': [{t:'Navidad', tipo:'inamovible'}]
+      },
+      MX: {
+        '2027-01-01': [{t:'Año Nuevo', tipo:'inamovible'}],
+        '2027-02-01': [{t:'Día de la Constitución', tipo:'inamovible'}],
+        '2027-03-15': [{t:'Natalicio de Benito Juárez', tipo:'inamovible'}],
+        '2027-03-25': [{t:'Jueves Santo', tipo:'inamovible'}],
+        '2027-03-26': [{t:'Viernes Santo', tipo:'inamovible'}],
+        '2027-05-01': [{t:'Día del Trabajo', tipo:'inamovible'}],
+        '2027-09-16': [{t:'Día de la Independencia', tipo:'inamovible'}],
+        '2027-11-15': [{t:'Día de la Revolución', tipo:'inamovible'}],
+        '2027-12-25': [{t:'Navidad', tipo:'inamovible'}]
+      },
+      US: {
+        '2027-01-01': [{t:'Año Nuevo', tipo:'inamovible'}],
+        '2027-01-18': [{t:'Día de Martin Luther King Jr.', tipo:'inamovible'}],
+        '2027-02-15': [{t:'Día de los Presidentes', tipo:'inamovible'}],
+        '2027-05-31': [{t:'Día de los Caídos (Memorial Day)', tipo:'inamovible'}],
+        '2027-06-18': [{t:'Juneteenth (se observa el viernes 18)', tipo:'trasladable'}],
+        '2027-06-19': [{t:'Juneteenth', tipo:'inamovible'}],
+        '2027-07-04': [{t:'Día de la Independencia', tipo:'inamovible'}],
+        '2027-07-05': [{t:'Día de la Independencia (se observa el lunes 5)', tipo:'trasladable'}],
+        '2027-09-06': [{t:'Día del Trabajo', tipo:'inamovible'}],
+        '2027-10-11': [{t:'Día de la Raza / Columbus Day', tipo:'inamovible'}],
+        '2027-11-11': [{t:'Día de los Veteranos', tipo:'inamovible'}],
+        '2027-11-25': [{t:'Día de Acción de Gracias', tipo:'inamovible'}],
+        '2027-12-24': [{t:'Navidad (se observa el viernes 24)', tipo:'trasladable'}],
+        '2027-12-25': [{t:'Navidad', tipo:'inamovible'}]
+      },
+      ES: {
+        '2027-01-01': [{t:'Año Nuevo', tipo:'inamovible'}],
+        '2027-01-06': [{t:'Epifanía del Señor (Reyes)', tipo:'inamovible'}],
+        '2027-03-25': [{t:'Jueves Santo (no en Cataluña ni Valencia)', tipo:'trasladable'}],
+        '2027-03-26': [{t:'Viernes Santo', tipo:'inamovible'}],
+        '2027-03-29': [{t:'Lunes de Pascua (solo Cataluña, Valencia y otras)', tipo:'trasladable'}],
+        '2027-05-01': [{t:'Fiesta del Trabajo', tipo:'inamovible'}],
+        '2027-08-15': [{t:'Asunción de la Virgen', tipo:'inamovible'}],
+        '2027-10-12': [{t:'Fiesta Nacional de España', tipo:'inamovible'}],
+        '2027-11-01': [{t:'Todos los Santos', tipo:'inamovible'}],
+        '2027-12-06': [{t:'Día de la Constitución', tipo:'inamovible'}],
+        '2027-12-08': [{t:'Inmaculada Concepción', tipo:'inamovible'}],
+        '2027-12-25': [{t:'Navidad', tipo:'inamovible'}]
+      },
+      DE: {
+        '2027-01-01': [{t:'Año Nuevo', tipo:'inamovible'}],
+        '2027-03-26': [{t:'Viernes Santo', tipo:'inamovible'}],
+        '2027-03-29': [{t:'Lunes de Pascua', tipo:'inamovible'}],
+        '2027-05-01': [{t:'Día del Trabajo', tipo:'inamovible'}],
+        '2027-05-06': [{t:'Ascensión', tipo:'inamovible'}],
+        '2027-05-17': [{t:'Lunes de Pentecostés', tipo:'inamovible'}],
+        '2027-10-03': [{t:'Día de la Unidad Alemana', tipo:'inamovible'}],
+        '2027-12-25': [{t:'Navidad', tipo:'inamovible'}],
+        '2027-12-26': [{t:'Segundo día de Navidad', tipo:'inamovible'}]
+      },
+      IT: {
+        '2027-01-01': [{t:'Año Nuevo', tipo:'inamovible'}],
+        '2027-01-06': [{t:'Epifanía', tipo:'inamovible'}],
+        '2027-03-28': [{t:'Pascua', tipo:'inamovible'}],
+        '2027-03-29': [{t:'Lunes de Pascua (Pasquetta)', tipo:'inamovible'}],
+        '2027-04-25': [{t:'Día de la Liberación', tipo:'inamovible'}],
+        '2027-05-01': [{t:'Día del Trabajo', tipo:'inamovible'}],
+        '2027-06-02': [{t:'Fiesta de la República', tipo:'inamovible'}],
+        '2027-08-15': [{t:'Ferragosto (Asunción)', tipo:'inamovible'}],
+        '2027-11-01': [{t:'Todos los Santos', tipo:'inamovible'}],
+        '2027-12-08': [{t:'Inmaculada Concepción', tipo:'inamovible'}],
+        '2027-12-25': [{t:'Navidad', tipo:'inamovible'}],
+        '2027-12-26': [{t:'San Esteban', tipo:'inamovible'}]
+      },
+      PT: {
+        '2027-01-01': [{t:'Año Nuevo', tipo:'inamovible'}],
+        '2027-03-26': [{t:'Viernes Santo', tipo:'inamovible'}],
+        '2027-03-28': [{t:'Domingo de Pascua', tipo:'inamovible'}],
+        '2027-04-25': [{t:'Día de la Libertad', tipo:'inamovible'}],
+        '2027-05-01': [{t:'Día del Trabajo', tipo:'inamovible'}],
+        '2027-05-27': [{t:'Corpus Christi', tipo:'inamovible'}],
+        '2027-06-10': [{t:'Día de Portugal', tipo:'inamovible'}],
+        '2027-08-15': [{t:'Asunción de la Virgen', tipo:'inamovible'}],
+        '2027-10-05': [{t:'Implantación de la República', tipo:'inamovible'}],
+        '2027-11-01': [{t:'Todos los Santos', tipo:'inamovible'}],
+        '2027-12-01': [{t:'Restauración de la Independencia', tipo:'inamovible'}],
+        '2027-12-08': [{t:'Inmaculada Concepción', tipo:'inamovible'}],
+        '2027-12-25': [{t:'Navidad', tipo:'inamovible'}]
+      },
+      FR: {
+        '2027-01-01': [{t:'Año Nuevo', tipo:'inamovible'}],
+        '2027-03-29': [{t:'Lunes de Pascua', tipo:'inamovible'}],
+        '2027-05-01': [{t:'Día del Trabajo', tipo:'inamovible'}],
+        '2027-05-06': [{t:'Ascensión', tipo:'inamovible'}],
+        '2027-05-08': [{t:'Victoria de 1945', tipo:'inamovible'}],
+        '2027-05-17': [{t:'Lunes de Pentecostés', tipo:'inamovible'}],
+        '2027-07-14': [{t:'Fiesta Nacional (Toma de la Bastilla)', tipo:'inamovible'}],
+        '2027-08-15': [{t:'Asunción', tipo:'inamovible'}],
+        '2027-11-01': [{t:'Todos los Santos', tipo:'inamovible'}],
+        '2027-11-11': [{t:'Armisticio de 1918', tipo:'inamovible'}],
+        '2027-12-25': [{t:'Navidad', tipo:'inamovible'}]
+      },
+      GB: {
+        '2027-01-01': [{t:'Año Nuevo', tipo:'inamovible'}],
+        '2027-03-26': [{t:'Viernes Santo', tipo:'inamovible'}],
+        '2027-03-29': [{t:'Lunes de Pascua', tipo:'inamovible'}],
+        '2027-05-03': [{t:'Feriado bancario de principios de mayo', tipo:'inamovible'}],
+        '2027-05-31': [{t:'Feriado bancario de primavera', tipo:'inamovible'}],
+        '2027-08-30': [{t:'Feriado bancario de verano (Inglaterra y Gales)', tipo:'inamovible'}],
+        '2027-12-25': [{t:'Navidad', tipo:'inamovible'}],
+        '2027-12-27': [{t:'Navidad (traslado)', tipo:'trasladable'}],
+        '2027-12-28': [{t:'Boxing Day (traslado)', tipo:'trasladable'}]
+      }
+    };
+  // Se suman los feriados 2027 de los países que tienen datos verificados.
+  Object.keys(FERIADOS_2027).forEach(function (p) {
+    if (!FERIADOS_POR_PAIS[p]) FERIADOS_POR_PAIS[p] = {};
+    Object.keys(FERIADOS_2027[p]).forEach(function (k) { FERIADOS_POR_PAIS[p][k] = FERIADOS_2027[p][k]; });
+  });
   window.FERIADOS_POR_PAIS = FERIADOS_POR_PAIS;
 
   var NOMBRE_PAIS = { ARG: 'Argentina', PY: 'Paraguay', BR: 'Brasil', FK: 'Islas Malvinas', UY: 'Uruguay', CL: 'Chile', BO: 'Bolivia', PE: 'Perú', EC: 'Ecuador', CO: 'Colombia', VE: 'Venezuela', MX: 'México', PA: 'Panamá', DO: 'República Dominicana', CR: 'Costa Rica', GT: 'Guatemala', HN: 'Honduras', SV: 'El Salvador', NI: 'Nicaragua', BZ: 'Belice', PR: 'Puerto Rico', JM: 'Jamaica', BS: 'Bahamas', AW: 'Aruba', CW: 'Curazao', BB: 'Barbados', CU: 'Cuba', ES: 'España', US: 'Estados Unidos', CA: 'Canadá', ZA: 'Sudáfrica', EG: 'Egipto', GB: 'Reino Unido', FR: 'Francia', AU: 'Australia', JP: 'Japón', RU: 'Rusia', TR: 'Turquía', KR: 'Corea del Sur', CN: 'China', TH: 'Tailandia', ID: 'Indonesia', AE: 'Emiratos Árabes Unidos', DE: 'Alemania', IT: 'Italia', PL: 'Polonia', GR: 'Grecia', HK: 'Hong Kong', IN: 'India', FI: 'Finlandia', SE: 'Suecia', NL: 'Países Bajos', NZ: 'Nueva Zelanda', SG: 'Singapur', MY: 'Malasia', TW: 'Taiwán', QA: 'Catar', MC: 'Mónaco', BH: 'Baréin', PH: 'Filipinas', CV: 'Cabo Verde', MA: 'Marruecos', KE: 'Kenia', NG: 'Nigeria', UA: 'Ucrania', DK: 'Dinamarca', IR: 'Irán', IL: 'Israel', MV: 'Maldivas', ZW: 'Zimbabue', NP: 'Nepal', IQ: 'Irak', BE: 'Bélgica', LU: 'Luxemburgo', VA: 'Vaticano', AT: 'Austria', CH: 'Suiza', NO: 'Noruega', HU: 'Hungría', GY: 'Guyana', SR: 'Surinam', GF: 'Guayana Francesa', PT: 'Portugal', PF: 'Polinesia Francesa', FJ: 'Fiyi', SC: 'Seychelles', MU: 'Mauricio', MG: 'Madagascar', SN: 'Senegal' };
@@ -15125,11 +15332,15 @@ document.addEventListener('DOMContentLoaded', function () {
     '2026-12-21': {emoji:'☀️', nombre:'Verano', tipo:'Solsticio'}
   };
 
+  // Estaciones para cualquier año (fechas convencionales: 21/03, 21/06, 21/09, 21/12).
+  var ESTACIONES_BASE = {'03-21':{emoji:'🍂', nombre:'Otoño', tipo:'Equinoccio'},'06-21':{emoji:'❄️', nombre:'Invierno', tipo:'Solsticio'},'09-21':{emoji:'🌸', nombre:'Primavera', tipo:'Equinoccio'},'12-21':{emoji:'☀️', nombre:'Verano', tipo:'Solsticio'}};
+  function estacionDe(key) { return ESTACIONES_BASE[key.slice(5)] || null; }
+
   var TIPO_COLOR = { inamovible:'#c0392b', trasladable:'#e87000', turistico:'#1e8449', nolaborable:'#2980b9' };
 
   var hoyCal = new Date();
   var calMesActual = hoyCal.getMonth();
-  var calAnoActual = 2026;
+  var calAnoActual = Math.max(2026, hoyCal.getFullYear());
 
   function pad2(n){ return n < 10 ? '0'+n : ''+n; }
   function keyFecha(anio, mes, dia){ return anio + '-' + pad2(mes+1) + '-' + pad2(dia); }
@@ -15153,6 +15364,50 @@ document.addEventListener('DOMContentLoaded', function () {
       btnMes.style.background = 'var(--card)'; btnMes.style.color = 'var(--text)';
       renderCalAno();
     }
+  }
+
+  function hayDatosAnio(pais, anio) {
+    var base = FERIADOS_POR_PAIS[pais];
+    if (!base) return false;
+    var pre = anio + '-';
+    return Object.keys(base).some(function (k) { return k.indexOf(pre) === 0; });
+  }
+  function calActualizarCabecera() {
+    var pais = 'ARG';
+    try { pais = getCiudadActual().pais || 'ARG'; } catch (e) {}
+    ['cal-anio-label','cal-anio-label2'].forEach(function (id) { var el = document.getElementById(id); if (el) el.textContent = calAnoActual; });
+    var inp = document.getElementById('cal-anio-input');
+    if (inp && document.activeElement !== inp) inp.value = calAnoActual;
+    var nota = document.getElementById('cal-nota-anio');
+    if (nota) {
+      var txt = '';
+      if (!hayDatosAnio(pais, calAnoActual)) {
+        txt = '📭 Todavía no tengo los feriados de ' + (NOMBRE_PAIS[pais] || 'este país') + ' para ' + calAnoActual + '. Igual se ven los días, las fases de la luna y las estaciones.';
+      } else if (pais === 'ARG' && calAnoActual === 2027) {
+        txt = 'ℹ️ Los días no laborables con fines turísticos de 2027 todavía no fueron decretados. El feriado del 20/11 cae sábado y su traslado aún no está definido.';
+      }
+      nota.textContent = txt;
+      nota.style.display = txt ? 'block' : 'none';
+    }
+  }
+  function calIrAnio(v) {
+    var el = document.getElementById('cal-anio-input');
+    var n = parseInt(v !== undefined ? v : (el ? el.value : ''), 10);
+    if (isNaN(n)) return;
+    if (n >= 0 && n < 100) n += 2000;
+    if (n < 1900 || n > 2100) { calActualizarCabecera(); return; }
+    calAnoActual = n;
+    renderCalMes();
+    var ano = document.getElementById('cal-ano-grid');
+    if (ano && ano.innerHTML) renderCalAno();
+    try { if (el) el.blur(); } catch (e) {}
+  }
+  function calHoy() {
+    calAnoActual = hoyCal.getFullYear();
+    calMesActual = hoyCal.getMonth();
+    renderCalMes();
+    var ano = document.getElementById('cal-ano-grid');
+    if (ano && ano.innerHTML) renderCalAno();
   }
 
   function calMesPrev() {
@@ -15197,6 +15452,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!titulo || !grid) return;
 
     titulo.textContent = MESES_CAL[calMesActual] + ' ' + calAnoActual;
+    calActualizarCabecera();
 
     var primerDia = new Date(calAnoActual, calMesActual, 1);
     var diasEnMes = new Date(calAnoActual, calMesActual + 1, 0).getDate();
@@ -15217,7 +15473,7 @@ document.addEventListener('DOMContentLoaded', function () {
     for (var dia = 1; dia <= diasEnMes; dia++) {
       var key = keyFecha(calAnoActual, calMesActual, dia);
       var info = feriadosActuales[key];
-      var estacion = ESTACIONES_2026[key];
+      var estacion = estacionDe(key);
       var esHoy = (calAnoActual === hoyCal.getFullYear() && calMesActual === hoyCal.getMonth() && dia === hoyCal.getDate());
       var bg = 'transparent', color = '#1c2a22', border = 'none';
       if (info) {
@@ -15294,10 +15550,13 @@ document.addEventListener('DOMContentLoaded', function () {
       html += '</div></div>';
     }
     grid.innerHTML = html;
+    calActualizarCabecera();
 
     actualizarLeyendaEstaciones(null);
   }
 
+  window.calIrAnio = calIrAnio;
+  window.calHoy = calHoy;
   window.calSetView = calSetView;
   window.calMesPrev = calMesPrev;
   window.calMesNext = calMesNext;
@@ -24422,13 +24681,13 @@ window.__leyendaMapsHtml = function (nombres) {
 #bt-card #bt-q{width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:1px solid #e8d5b5;background:#fff;color:#2c1a0e;font-size:15px;margin-bottom:12px}
 #bt-card #bt-q::placeholder{color:#9a8068}
 #bt-card #bt-res{text-align:left}
-#bt-card .bt-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-#bt-card .btb{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:12px;min-height:84px;background:#fff;border:1px solid #e8d5b5;border-radius:14px;padding:12px;color:#2c1a0e;font-size:15px;font-weight:800;line-height:1.2;font-family:inherit;text-align:left;cursor:pointer;box-shadow:0 1px 2px rgba(107,63,31,.08)}
+#bt-card .bt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#bt-card .btb{min-width:0;box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:12px;min-height:84px;background:#fff;border:1px solid #e8d5b5;border-radius:14px;padding:12px;color:#2c1a0e;font-size:15px;font-weight:800;line-height:1.2;font-family:inherit;text-align:left;cursor:pointer;box-shadow:0 1px 2px rgba(107,63,31,.08)}
 #bt-card .btb svg{stroke:#a0603a}
 #bt-card .btb:active{background:#f5e6cc}
 #bt-card .bt-sub{margin-top:12px;text-align:left}
 #bt-card .bt-sh{font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#7a5c3e;margin-bottom:8px}
-#bt-card .bt-g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#bt-card .bt-g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 #bt-card .bt-g2 a,#bt-card .bt-g2 button{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #e8d5b5;border-radius:12px;padding:11px 10px;color:#2c1a0e;text-decoration:none;font-size:13px;font-weight:700;line-height:1.2;font-family:inherit;text-align:left;cursor:pointer}
 #bt-card .bt-g2 a{background:#b3261e;border-color:#b3261e;color:#fff;justify-content:center;text-align:center}
 #bt-card .bt-g2 button span:first-child{font-size:20px}
@@ -24441,6 +24700,32 @@ window.__leyendaMapsHtml = function (nombres) {
 #bt-card .bt-nota{font-size:11px;color:#7a5c3e;line-height:1.45;margin-top:8px}
 #bt-card #bt-grid button{background:#fff!important;border:1px solid #e8d5b5!important;color:#2c1a0e!important}
 #bt-card .bt-pie{margin-top:18px;font-size:12px;color:#7a5c3e}#bt-card .bt-pie b{display:block;color:#3d1f0a;font-size:15px;margin-top:2px}
+</style>
+<style>
+/* Tamaño de texto: botones A- / A+ */
+body{--ts:1}
+.section{zoom:var(--ts)}
+#cortes,#misiones-turismo,#empresas,#juegos,#trivia-mundial,#crucigrama,#colectivos{zoom:1!important}
+#ts-box{position:fixed;right:8px;bottom:84px;z-index:350;display:flex;gap:2px;background:rgba(61,31,10,.88);border:1px solid #b8761d;border-radius:20px;padding:3px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+#ts-box button{display:flex;align-items:center;justify-content:center;background:transparent;border:0;color:#fff;font-weight:800;font-family:inherit;width:38px;height:34px;border-radius:16px;cursor:pointer;line-height:1}
+#ts-box button:active{background:rgba(255,255,255,.2)}
+#ts-box .ts-m{font-size:13px}#ts-box .ts-p{font-size:18px}
+#ts-box button[disabled]{opacity:.35}
+</style>
+<div id="ts-box" aria-label="Tamaño del texto"><button type="button" class="ts-m" id="ts-menos" onclick="tsCambiar(-1)" aria-label="Achicar texto"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><line x1="20" y1="20" x2="15.3" y2="15.3"/><line x1="7.5" y1="10.5" x2="13.5" y2="10.5"/></svg></button><button type="button" class="ts-p" id="ts-mas" onclick="tsCambiar(1)" aria-label="Agrandar texto"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><line x1="20" y1="20" x2="15.3" y2="15.3"/><line x1="7.5" y1="10.5" x2="13.5" y2="10.5"/><line x1="10.5" y1="7.5" x2="10.5" y2="13.5"/></svg></button></div>
+<script>
+var TS_NIVELES=[0.9,1,1.15,1.3],TS_I=1;
+function tsAplicar(){document.body.style.setProperty('--ts',TS_NIVELES[TS_I]);var a=document.getElementById('ts-menos'),b=document.getElementById('ts-mas');if(a)a.disabled=TS_I<=0;if(b)b.disabled=TS_I>=TS_NIVELES.length-1;try{localStorage.setItem('ts_nivel',String(TS_I))}catch(e){}}
+function tsCambiar(d){var n=TS_I+d;if(n<0||n>=TS_NIVELES.length)return;TS_I=n;tsAplicar()}
+try{var _t=parseInt(localStorage.getItem('ts_nivel'),10);if(_t>=0&&_t<TS_NIVELES.length)TS_I=_t}catch(e){}
+tsAplicar();
+</script>
+<style>
+.cal-ir-anio{display:flex;align-items:center;gap:8px;margin-bottom:12px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:8px 10px}
+.cal-ir-anio label{font-weight:800;font-size:12px;color:var(--oro2,#6b3f1f);white-space:nowrap}
+.cal-ir-anio input{flex:1;min-width:0;padding:9px 10px;border-radius:9px;border:1px solid var(--border);font-size:15px;font-weight:700;background:#fff;color:var(--text)}
+.cal-ir-anio button{background:var(--verde2);color:#fff;border:0;border-radius:9px;padding:9px 14px;font-weight:800;font-size:13px;cursor:pointer}
+.cal-ir-anio button.cal-hoy{background:var(--card);color:var(--text);border:1px solid var(--border)}
 </style>
 <style>/* cortes: página web incrustada */
 #cortes .ct-web,#misiones-turismo .ct-web{width:100%;height:78vh;min-height:480px;border:1px solid var(--border,#ddd);border-radius:12px;background:#fff;display:block;margin:0 0 6px}</style>
@@ -25599,7 +25884,7 @@ body.bnav-on{padding-bottom:64px;}
 </div>
 <script>
 (function(){
-  var SUG=['perro','auto','moto','remedio','plata','dólar','obra','supermercado','viaje','frontera','fiesta','brújula','colectivo','bomberos','feriado','clima'];
+  var SUG=['turismo','misiones','brasil','rutas','playas','saltos','perro','auto','moto','remedio','plata','dólar','obra','supermercado','viaje','frontera','fiesta','brújula','colectivo','bomberos','feriado','clima'];
   var ch=document.getElementById('bs-chips');
   if(ch){ SUG.forEach(function(t){ var b=document.createElement('button'); b.type='button'; b.textContent=t; b.onclick=function(){ var i=document.getElementById('bs-input'); i.value=t; bsEscribir(t); }; ch.appendChild(b); }); }
   window.bsAbrir=function(){
@@ -33285,6 +33570,7 @@ function eduCerrar(){var o=document.getElementById('edu-ov');if(o)o.style.displa
   };
 })();
 </script>
+
 <script>
 /* Medición (solo en GitHub Pages): Cloudflare + Google + pantalla por pantalla + ciudad */
 (function(){
