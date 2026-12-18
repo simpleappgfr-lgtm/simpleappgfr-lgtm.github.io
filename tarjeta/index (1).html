@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Felices Fiestas - Info SimpleApp</title>
+<meta name="theme-color" content="#07110b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Fiestas">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700;800&family=Bebas+Neue&display=swap">
+<style>
+:root{--bg:#07110b;--red:#d62828;--green:#4fc84a;--gold:#ffd166;--ink:#f6f3ea;--verde:#6b3f1f;--verde2:#a0603a;--oro:#b8761d;--oro2:#c48a3f;--border:#e8d5b5;--text:#2c1a0e;--muted:#7a5c3e;--cream:#fdf6ec}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#12301c 0%,var(--bg) 60%);color:var(--ink);font-family:'Barlow',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;justify-content:center;padding:calc(20px + env(safe-area-inset-top)) 14px calc(40px + env(safe-area-inset-bottom));overflow-x:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.snow i{position:absolute;top:-10px;border-radius:50%;background:#fff;opacity:.7;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(105vh) translateX(30px)}}
+.card{position:relative;width:100%;max-width:460px;text-align:center}
+.logo{width:190px;height:190px;border-radius:28px;margin:6px auto 0;display:block}
+.from{margin-top:6px;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:var(--green);font-weight:700}
+h1{margin:14px 0 6px;font-size:2.1rem;line-height:1.1;font-family:Georgia,"Times New Roman",serif}
+h1 span{color:var(--red);text-shadow:0 0 18px rgba(214,40,40,.45)}
+.year{display:inline-block;margin:4px 0 14px;padding:4px 16px;border:1px solid var(--gold);border-radius:99px;color:var(--gold);font-weight:700;letter-spacing:.1em}
+.msg{font-size:1.02rem;line-height:1.6;color:#e6e2d6;margin:0 4px 22px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:10px 12px;border-radius:14px;text-decoration:none;font-weight:700;font-size:1.05rem;transition:transform .15s}
+.btn:hover,.btn:focus-visible{transform:translateY(-2px);outline:none}
+.btn.web{background:linear-gradient(135deg,#3fae3a,#6bd45f);color:#072010;margin-top:18px}
+.sign{margin-top:24px;font-size:.9rem;color:#bdb8a8;line-height:1.5}
+.sign b{display:block;color:var(--ink);font-size:1rem}
+</style>
+<style>
+/* ---- Calendario (misma estructura que la app, colores de la tarjeta) ---- */
+.cal{background:linear-gradient(180deg,rgba(18,48,28,.85),rgba(7,17,11,.92));color:var(--ink);border-radius:18px;padding:14px 12px 12px;text-align:left;border:1.5px solid var(--gold);box-shadow:0 0 28px rgba(214,40,40,.18),0 8px 30px rgba(0,0,0,.5)}
+.cal-banner{display:flex;align-items:center;gap:8px;background:rgba(79,200,74,.14);border:1px solid rgba(79,200,74,.55);color:#bff0b8;border-radius:10px;padding:9px 11px;font-size:13px;font-weight:700;margin-bottom:12px}
+.cal-title{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:1.5px;color:var(--gold);margin-bottom:10px}
+.paises{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
+.paises button,.vista button{padding:9px 4px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:var(--ink);font-weight:800;font-size:12px;cursor:pointer;font-family:inherit}
+.paises button.on,.vista button.on{background:linear-gradient(135deg,#c81f1f,#e03a3a);color:#fff;border-color:#ff7b7b;box-shadow:0 0 12px rgba(214,40,40,.4)}
+.vista{display:flex;gap:8px;margin-bottom:12px}.vista button{flex:1}
+.ir{display:flex;align-items:center;gap:6px;margin-bottom:12px;font-size:12px;font-weight:700;color:#bdb8a8}
+.ir input{width:84px;padding:7px 8px;border:1px solid rgba(255,255,255,.2);border-radius:8px;font-family:inherit;font-size:13px;background:rgba(0,0,0,.35);color:var(--ink)}
+.ir button{padding:7px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);font-weight:800;font-size:12px;color:var(--gold);cursor:pointer;font-family:inherit}
+.ir .hoy{background:linear-gradient(135deg,#3fae3a,#6bd45f);color:#072010;border-color:transparent}
+.nota{display:none;background:rgba(255,209,102,.12);border:1px solid rgba(255,209,102,.5);border-radius:10px;padding:9px 11px;margin-bottom:12px;font-size:12px;color:#f3dfa6;line-height:1.4}
+.mes-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.mes-head button{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:var(--gold);border-radius:8px;padding:7px 14px;font-weight:800;cursor:pointer;font-size:14px}
+.mes-head div{font-family:'Bebas Neue',sans-serif;font-size:21px;letter-spacing:1px;color:var(--gold)}
+.grid-box{background:rgba(0,0,0,.3);border:1px solid rgba(255,209,102,.25);border-radius:12px;padding:10px}
+.g7{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.dow{text-align:center;font-size:11px;font-weight:800;color:#8fb59a}
+.dia{position:relative;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:8px;font-size:12px;font-weight:600;color:#ece7d8;background:rgba(255,255,255,.04)}
+.dia.fer{color:#fff;font-weight:800;box-shadow:0 0 10px rgba(255,255,255,.12)}
+.dia.hoy{outline:2px solid var(--gold);outline-offset:-2px}
+.dia small{font-size:9px;line-height:1;margin-top:1px;opacity:.85}
+.dia .est{position:absolute;top:-3px;right:-3px;font-size:11px}
+.det{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-left:4px solid;border-radius:10px;padding:10px 12px;margin-top:7px}
+.det b{display:block;font-size:12px;color:var(--gold)}
+.det span{display:block;font-size:12px;color:#e6e2d6;margin-top:2px}
+.vacio{font-size:12px;color:#bdb8a8;text-align:center;padding:10px}
+.ano{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.m{background:rgba(0,0,0,.3);border:1px solid rgba(255,209,102,.22);border-radius:10px;padding:8px}
+.m h4{text-align:center;font-size:12px;font-weight:800;color:var(--gold);margin-bottom:5px}
+.m .g7{gap:2px}
+.m .dow{font-size:8px;font-weight:500}
+.m .d{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:4px;font-size:8px;font-weight:500;color:#d6d2c4}
+.m .d.fer{color:#fff;font-weight:800}
+.leg-t{font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:1px;color:var(--gold);margin:16px 0 8px}
+.leg{display:flex;flex-direction:column;gap:7px}
+.leg div,.luna div{display:flex;align-items:center;gap:8px;font-size:12px;color:#e6e2d6}
+.leg i{width:14px;height:14px;border-radius:50%;display:inline-block}
+.luna{display:grid;grid-template-columns:1fr 1fr;gap:7px}.luna span{font-size:16px}
+</style>
+<style>
+/* Protección básica: sin selección, sin menú contextual, sin arrastrar */
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+img{-webkit-user-drag:none;user-drag:none;pointer-events:none}
+input{-webkit-user-select:text;user-select:text}
+</style>
+<div class="snow" id="snow" aria-hidden="true"></div>
+<main class="card">
+  <img class="logo" alt="Logo de Info SimpleApp con gorro de Papá Noel" src="logo.png">
+  <div class="from">Info SimpleApp</div>
+  <h1>¡Felices <span>Fiestas</span>!</h1>
+  <div class="year">2026 · 2027</div>
+  <p class="msg">Gracias por acompañarnos este año. Les deseamos una Navidad llena de paz y un Año Nuevo con salud, alegría y muchos proyectos cumplidos. ¡Nos vemos en 2027!</p>
+
+  <section class="cal" aria-label="Calendario de feriados">
+    <div class="cal-banner"><span>📆</span><span>Calendario de feriados <span id="lbl-anio"></span> — <span id="lbl-pais"></span></span></div>
+    <div class="cal-title">🗓️ Calendario de Feriados <span id="lbl-anio2"></span></div>
+
+    <div class="paises" id="paises">
+      <button data-p="ARG">🇦🇷 Argentina</button>
+      <button data-p="PY">🇵🇾 Paraguay</button>
+      <button data-p="UY">🇺🇾 Uruguay</button>
+      <button data-p="BR">🇧🇷 Brasil</button>
+    </div>
+    <div class="vista">
+      <button id="v-mes" class="on">📅 Vista Mes</button>
+      <button id="v-ano">🗓️ Vista Año</button>
+    </div>
+    <div class="ir">
+      <label for="anio-input">Ir al año</label>
+      <input id="anio-input" type="number" inputmode="numeric" min="2026" max="2100" placeholder="Ej: 2027">
+      <button id="ir-btn" type="button">Ir</button>
+      <button id="hoy-btn" type="button" class="hoy">Hoy</button>
+    </div>
+    <div class="nota" id="nota"></div>
+
+    <div id="vista-mes">
+      <div class="mes-head">
+        <button id="prev" aria-label="Mes anterior">◀</button>
+        <div id="mes-titulo"></div>
+        <button id="next" aria-label="Mes siguiente">▶</button>
+      </div>
+      <div class="grid-box" id="mes-grid"></div>
+      <div id="mes-det"></div>
+    </div>
+    <div id="vista-ano" style="display:none"><div class="ano" id="ano-grid"></div></div>
+
+    <div class="leg-t">🏷️ Referencias</div>
+    <div class="leg">
+      <div><i style="background:#c0392b"></i> Feriado inamovible</div>
+      <div><i style="background:#e87000"></i> Feriado trasladable</div>
+      <div><i style="background:#1e8449"></i> Día no laborable con fines turísticos</div>
+      <div><i style="background:#2980b9"></i> Día no laborable</div>
+    </div>
+    <div class="leg-t">🌙 Fases Lunares</div>
+    <div class="luna">
+      <div><span>🌑</span> Luna Nueva</div><div><span>🌕</span> Luna Llena</div>
+      <div><span>🌓</span> Cuarto Creciente</div><div><span>🌗</span> Cuarto Menguante</div>
+    </div>
+  </section>
+
+  <a class="btn web" href="https://simpleappgfr-lgtm.github.io/" target="_blank" rel="noopener">🌐 Visitá Info SimpleApp</a>
+  <p class="sign"><b>Guillermo F Rojas</b>Info SimpleApp</p>
+</main>
+
+<script>
+/* Feriados tomados de la app Info SimpleApp (2026 y 2027 donde la app tiene datos). */
+var FERIADOS = {
+  ARG: {
+    '2026-01-01': [{t:'Año Nuevo', tipo:'inamovible'}],
+    '2026-02-16': [{t:'Carnaval', tipo:'inamovible'}],
+    '2026-02-17': [{t:'Carnaval', tipo:'inamovible'}],
+    '2026-03-23': [{t:'Día no laborable con fines turísticos', tipo:'turistico'}],
+    '2026-03-24': [{t:'Día Nacional de la Memoria por la Verdad y la Justicia', tipo:'inamovible'}],
+    '2026-04-02': [{t:'Día Nacional del Veterano y de los Caídos en la Guerra de Malvinas', tipo:'inamovible'}],
+    '2026-04-03': [{t:'Viernes Santo', tipo:'inamovible'}],
+    '2026-05-01': [{t:'Día del Trabajador', tipo:'inamovible'}],
+    '2026-05-25': [{t:'Día de la Revolución de Mayo', tipo:'inamovible'}],
+    '2026-06-15': [{t:'Paso a la Inmortalidad del Gral. Martín Miguel de Güemes (traslado del 17/06)', tipo:'trasladable'}],
+    '2026-06-20': [{t:'Paso a la Inmortalidad del Gral. Manuel Belgrano', tipo:'inamovible'}],
+    '2026-07-09': [{t:'Día de la Independencia', tipo:'inamovible'}],
+    '2026-07-10': [{t:'Día no laborable con fines turísticos', tipo:'turistico'}],
+    '2026-08-17': [{t:'Paso a la Inmortalidad del Gral. José de San Martín (feriado trasladable)', tipo:'trasladable'}],
+    '2026-10-12': [{t:'Día del Respeto a la Diversidad Cultural', tipo:'trasladable'}],
+    '2026-11-09': [{t:'Visita del Papa León XIV (Decreto 1103/2026) · feriado nacional', tipo:'inamovible'}],
+    '2026-11-10': [{t:'Visita del Papa León XIV · asueto solo en CABA y Córdoba', tipo:'nolaborable'}],
+    '2026-11-11': [{t:'Visita del Papa León XIV · asueto solo en Provincia de Buenos Aires', tipo:'nolaborable'}],
+    '2026-11-23': [{t:'Día de la Soberanía Nacional (traslado del 20/11)', tipo:'trasladable'}],
+    '2026-12-07': [{t:'Día no laborable con fines turísticos', tipo:'turistico'}],
+    '2026-12-08': [{t:'Inmaculada Concepción de María', tipo:'inamovible'}],
+    '2026-12-25': [{t:'Navidad', tipo:'inamovible'}],
+    '2027-01-01': [{t:'Año Nuevo', tipo:'inamovible'}],
+    '2027-02-08': [{t:'Carnaval', tipo:'inamovible'}],
+    '2027-02-09': [{t:'Carnaval', tipo:'inamovible'}],
+    '2027-03-24': [{t:'Día Nacional de la Memoria por la Verdad y la Justicia', tipo:'inamovible'}],
+    '2027-03-25': [{t:'Jueves Santo (día no laborable)', tipo:'nolaborable'}],
+    '2027-03-26': [{t:'Viernes Santo', tipo:'inamovible'}],
+    '2027-04-02': [{t:'Día Nacional del Veterano y de los Caídos en la Guerra de Malvinas', tipo:'inamovible'}],
+    '2027-05-01': [{t:'Día del Trabajador', tipo:'inamovible'}],
+    '2027-05-25': [{t:'Día de la Revolución de Mayo', tipo:'inamovible'}],
+    '2027-06-20': [{t:'Paso a la Inmortalidad del Gral. Manuel Belgrano', tipo:'inamovible'}],
+    '2027-06-21': [{t:'Paso a la Inmortalidad del Gral. Martín Miguel de Güemes (traslado del 17/06)', tipo:'trasladable'}],
+    '2027-07-09': [{t:'Día de la Independencia', tipo:'inamovible'}],
+    '2027-08-16': [{t:'Paso a la Inmortalidad del Gral. José de San Martín (traslado del 17/08)', tipo:'trasladable'}],
+    '2027-10-11': [{t:'Día del Respeto a la Diversidad Cultural (traslado del 12/10)', tipo:'trasladable'}],
+    '2027-11-20': [{t:'Día de la Soberanía Nacional (cae sábado; su traslado aún no está definido)', tipo:'trasladable'}],
+    '2027-12-08': [{t:'Inmaculada Concepción de María', tipo:'inamovible'}],
+    '2027-12-25': [{t:'Navidad', tipo:'inamovible'}],
+  },
+  PY: {
+    '2026-01-01': [{t:'Año Nuevo', tipo:'inamovible'}],
+    '2026-03-01': [{t:'Día de los Héroes', tipo:'inamovible'}],
+    '2026-04-02': [{t:'Jueves Santo', tipo:'inamovible'}],
+    '2026-04-03': [{t:'Viernes Santo', tipo:'inamovible'}],
+    '2026-05-01': [{t:'Día del Trabajador', tipo:'inamovible'}],
+    '2026-05-14': [{t:'Día de la Independencia', tipo:'inamovible'}],
+    '2026-05-15': [{t:'Independencia Nacional y Día de la Madre', tipo:'inamovible'}],
+    '2026-06-12': [{t:'Día de la Paz del Chaco', tipo:'trasladable'}],
+    '2026-06-22': [{t:'Jura de la Constitución Nacional (trasladado del 20/06)', tipo:'trasladable'}],
+    '2026-08-15': [{t:'Fundación de Asunción', tipo:'inamovible'}],
+    '2026-09-29': [{t:'Victoria de Boquerón', tipo:'trasladable'}],
+    '2026-12-08': [{t:'Virgen de Caacupé', tipo:'inamovible'}],
+    '2026-12-25': [{t:'Navidad', tipo:'inamovible'}],
+  },
+  UY: {
+    '2026-01-01': [{t:'Año Nuevo', tipo:'inamovible'}],
+    '2026-01-06': [{t:'Día de Reyes / Día de los Niños', tipo:'turistico'}],
+    '2026-02-16': [{t:'Carnaval', tipo:'turistico'}],
+    '2026-02-17': [{t:'Carnaval', tipo:'turistico'}],
+    '2026-04-02': [{t:'Semana de Turismo (Jueves Santo)', tipo:'turistico'}],
+    '2026-04-03': [{t:'Viernes Santo', tipo:'inamovible'}],
+    '2026-04-19': [{t:'Desembarco de los 33 Orientales', tipo:'turistico'}],
+    '2026-05-01': [{t:'Día de los Trabajadores', tipo:'inamovible'}],
+    '2026-05-18': [{t:'Batalla de las Piedras', tipo:'turistico'}],
+    '2026-06-19': [{t:'Natalicio del Gral. Artigas', tipo:'turistico'}],
+    '2026-07-18': [{t:'Jura de la Constitución', tipo:'inamovible'}],
+    '2026-08-25': [{t:'Declaratoria de la Independencia', tipo:'inamovible'}],
+    '2026-10-12': [{t:'Día de la Diversidad Cultural', tipo:'turistico'}],
+    '2026-11-02': [{t:'Día de los Difuntos', tipo:'turistico'}],
+    '2026-12-25': [{t:'Navidad (Día de la Familia)', tipo:'inamovible'}],
+  },
+  BR: {
+    '2026-01-01': [{t:'Confraternização Universal (Ano Novo)', tipo:'inamovible'}],
+    '2026-02-16': [{t:'Carnaval (ponto facultativo)', tipo:'turistico'}],
+    '2026-02-17': [{t:'Carnaval (ponto facultativo)', tipo:'turistico'}],
+    '2026-04-03': [{t:'Paixão de Cristo (Sexta-feira Santa)', tipo:'inamovible'}],
+    '2026-04-21': [{t:'Tiradentes', tipo:'inamovible'}],
+    '2026-05-01': [{t:'Dia do Trabalho', tipo:'inamovible'}],
+    '2026-06-04': [{t:'Corpus Christi (ponto facultativo)', tipo:'turistico'}],
+    '2026-09-07': [{t:'Independência do Brasil', tipo:'inamovible'}],
+    '2026-10-12': [{t:'Nossa Senhora Aparecida', tipo:'inamovible'}],
+    '2026-11-02': [{t:'Finados', tipo:'inamovible'}],
+    '2026-11-15': [{t:'Proclamação da República', tipo:'inamovible'}],
+    '2026-11-20': [{t:'Dia Nacional de Zumbi e da Consciência Negra', tipo:'inamovible'}],
+    '2026-12-25': [{t:'Natal', tipo:'inamovible'}],
+    '2027-01-01': [{t:'Confraternização Universal (Ano Novo)', tipo:'inamovible'}],
+    '2027-02-08': [{t:'Carnaval (ponto facultativo)', tipo:'turistico'}],
+    '2027-02-09': [{t:'Carnaval (ponto facultativo)', tipo:'turistico'}],
+    '2027-03-26': [{t:'Paixão de Cristo (Sexta-feira Santa)', tipo:'inamovible'}],
+    '2027-04-21': [{t:'Tiradentes', tipo:'inamovible'}],
+    '2027-05-01': [{t:'Dia do Trabalho', tipo:'inamovible'}],
+    '2027-05-27': [{t:'Corpus Christi (ponto facultativo)', tipo:'turistico'}],
+    '2027-09-07': [{t:'Independência do Brasil', tipo:'inamovible'}],
+    '2027-10-12': [{t:'Nossa Senhora Aparecida', tipo:'inamovible'}],
+    '2027-11-02': [{t:'Finados', tipo:'inamovible'}],
+    '2027-11-15': [{t:'Proclamação da República', tipo:'inamovible'}],
+    '2027-11-20': [{t:'Dia Nacional de Zumbi e da Consciência Negra', tipo:'inamovible'}],
+    '2027-12-25': [{t:'Natal', tipo:'inamovible'}],
+  },
+};
+
+</script>
+<script>
+(function(){
+  var MESES=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+  var DIAS=['L','M','M','J','V','S','D'];
+  var NOMBRE={ARG:'Argentina',PY:'Paraguay',UY:'Uruguay',BR:'Brasil'};
+  var COLOR={inamovible:'#c0392b',trasladable:'#e87000',turistico:'#1e8449',nolaborable:'#2980b9'};
+  var EST={'03-21':{e:'🍂',n:'Otoño',t:'Equinoccio'},'06-21':{e:'❄️',n:'Invierno',t:'Solsticio'},'09-21':{e:'🌸',n:'Primavera',t:'Equinoccio'},'12-21':{e:'☀️',n:'Verano',t:'Solsticio'}};
+  var hoy=new Date();
+  var S={pais:'ARG',anio:Math.max(2026,hoy.getFullYear()),mes:hoy.getMonth(),vista:'mes'};
+  var $=function(i){return document.getElementById(i)};
+  function pad(n){return n<10?'0'+n:''+n}
+  function key(a,m,d){return a+'-'+pad(m+1)+'-'+pad(d)}
+  function lunes(f){var d=f.getDay();return d===0?6:d-1}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+  function luna(fecha){
+    var ref=Date.UTC(2000,0,6,18,14,0),ciclo=29.530588853*864e5;
+    var c=(fecha.getTime()-ref)/ciclo,e=(c-Math.floor(c))*29.530588853;
+    if(e<1.84566)return['🌑','Nueva'];if(e<5.53699)return['🌒','Creciente'];if(e<9.22831)return['🌓','Cuarto C.'];
+    if(e<12.91963)return['🌔','Gibosa C.'];if(e<16.61096)return['🌕','Llena'];if(e<20.30228)return['🌖','Gibosa M.'];
+    if(e<23.99361)return['🌗','Cuarto M.'];if(e<27.68493)return['🌘','Menguante'];return['🌑','Nueva'];
+  }
+  function hayDatos(p,a){var b=FERIADOS[p];return Object.keys(b).some(function(k){return k.indexOf(a+'-')===0})}
+
+  function cabecera(){
+    $('lbl-pais').textContent=NOMBRE[S.pais];
+    $('lbl-anio').textContent=S.anio;$('lbl-anio2').textContent=S.anio;
+    if(document.activeElement!==$('anio-input'))$('anio-input').value=S.anio;
+    var txt='';
+    if(!hayDatos(S.pais,S.anio))txt='📭 Todavía no tengo los feriados de '+NOMBRE[S.pais]+' para '+S.anio+'. Igual se ven los días, las fases de la luna y las estaciones.';
+    else if(S.pais==='ARG'&&S.anio===2027)txt='ℹ️ Los días no laborables con fines turísticos de 2027 todavía no fueron decretados. El feriado del 20/11 cae sábado y su traslado aún no está definido.';
+    var n=$('nota');n.textContent=txt;n.style.display=txt?'block':'none';
+    Array.prototype.forEach.call(document.querySelectorAll('#paises button'),function(b){b.className=b.dataset.p===S.pais?'on':''});
+    $('v-mes').className=S.vista==='mes'?'on':'';$('v-ano').className=S.vista==='ano'?'on':'';
+  }
+
+  function renderMes(){
+    $('mes-titulo').textContent=MESES[S.mes]+' '+S.anio;
+    var base=FERIADOS[S.pais],n=new Date(S.anio,S.mes+1,0).getDate(),off=lunes(new Date(S.anio,S.mes,1));
+    var h='<div class="g7" style="margin-bottom:6px">'+DIAS.map(function(d){return'<div class="dow">'+d+'</div>'}).join('')+'</div><div class="g7">';
+    for(var i=0;i<off;i++)h+='<div></div>';
+    var fers=[],ests=[];
+    for(var d=1;d<=n;d++){
+      var k=key(S.anio,S.mes,d),info=base[k],es=EST[k.slice(5)];
+      var esHoy=S.anio===hoy.getFullYear()&&S.mes===hoy.getMonth()&&d===hoy.getDate();
+      var f=luna(new Date(S.anio,S.mes,d,12));
+      if(info)fers.push({d:d,i:info});if(es)ests.push({d:d,e:es});
+      h+='<div class="dia'+(info?' fer':'')+(esHoy?' hoy':'')+'"'+(info?' style="background:'+COLOR[info[0].tipo]+'"':'')+'>'+
+        (es?'<span class="est" title="Inicio de '+es.n+'">'+es.e+'</span>':'')+'<span>'+d+'</span><small title="Luna '+f[1]+'">'+f[0]+'</small></div>';
+    }
+    $('mes-grid').innerHTML=h+'</div>';
+    var det=fers.map(function(x){return'<div class="det" style="border-left-color:'+COLOR[x.i[0].tipo]+'"><b>'+x.d+' de '+MESES[S.mes]+'</b><span>'+esc(x.i[0].t)+'</span></div>'}).join('')+
+      ests.map(function(x){return'<div class="det" style="border-left-color:#8e44ad"><b>'+x.d+' de '+MESES[S.mes]+' '+x.e.e+'</b><span>'+x.e.t+' · Comienza el '+x.e.n+'</span></div>'}).join('');
+    $('mes-det').innerHTML=det||'<div class="vacio">Sin feriados este mes.</div>';
+  }
+  function renderAno(){
+    var base=FERIADOS[S.pais],h='';
+    for(var m=0;m<12;m++){
+      var n=new Date(S.anio,m+1,0).getDate(),off=lunes(new Date(S.anio,m,1));
+      h+='<div class="m"><h4>'+MESES[m]+'</h4><div class="g7">'+DIAS.map(function(d){return'<div class="dow">'+d+'</div>'}).join('')+'</div><div class="g7" style="margin-top:2px">';
+      for(var i=0;i<off;i++)h+='<div></div>';
+      for(var d=1;d<=n;d++){var info=base[key(S.anio,m,d)];
+        h+='<div class="d'+(info?' fer':'')+'"'+(info?' style="background:'+COLOR[info[0].tipo]+'"':'')+'>'+d+'</div>';}
+      h+='</div></div>';
+    }
+    $('ano-grid').innerHTML=h;
+  }
+  function render(){
+    cabecera();
+    $('vista-mes').style.display=S.vista==='mes'?'block':'none';
+    $('vista-ano').style.display=S.vista==='ano'?'block':'none';
+    if(S.vista==='mes')renderMes();else renderAno();
+    try{window.claude&&window.claude.hot&&window.claude.hot.snapshot(function(){return{pais:S.pais,anio:S.anio,mes:S.mes,vista:S.vista}})}catch(e){}
+  }
+  function irAnio(){
+    var n=parseInt($('anio-input').value,10);if(isNaN(n))return;
+    if(n>=0&&n<100)n+=2000;
+    if(n<2026||n>2100){cabecera();return}
+    S.anio=n;render();$('anio-input').blur();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('#paises button'),function(b){b.onclick=function(){S.pais=b.dataset.p;render()}});
+  $('v-mes').onclick=function(){S.vista='mes';render()};
+  $('v-ano').onclick=function(){S.vista='ano';render()};
+  $('prev').onclick=function(){S.mes--;if(S.mes<0){S.mes=11;S.anio=Math.max(2026,S.anio-1)}render()};
+  $('next').onclick=function(){S.mes++;if(S.mes>11){S.mes=0;S.anio++}render()};
+  $('ir-btn').onclick=irAnio;
+  $('anio-input').onkeydown=function(e){if(e.key==='Enter')irAnio()};
+  $('anio-input').onchange=irAnio;
+  $('hoy-btn').onclick=function(){S.anio=hoy.getFullYear();S.mes=hoy.getMonth();render()};
+
+  /* nieve */
+  var sn=$('snow');
+  for(var i=0;i<28;i++){var d=document.createElement('i'),z=3+Math.random()*5;
+    d.style.cssText='left:'+Math.random()*100+'%;width:'+z+'px;height:'+z+'px;animation-duration:'+(7+Math.random()*9)+'s;animation-delay:'+(-Math.random()*12)+'s';
+    sn.appendChild(d);}
+
+  function start(d){if(d&&d.pais&&FERIADOS[d.pais]){S.pais=d.pais;S.anio=d.anio;S.mes=d.mes;S.vista=d.vista}render()}
+  var h=window.claude&&window.claude.hot;
+  if(h&&h.ready)h.ready(function(d){start(d)});else start(null);
+})();
+</script>
+<script>
+(function(){
+  function ok(e){var t=e.target;return t&&t.tagName==='INPUT'}
+  ['contextmenu','copy','cut','dragstart','selectstart'].forEach(function(n){
+    document.addEventListener(n,function(e){if(!ok(e))e.preventDefault()});
+  });
+})();
+</script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script>
+</body>
+</html>
