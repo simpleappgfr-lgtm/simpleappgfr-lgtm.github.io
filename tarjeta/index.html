@@ -190,6 +190,10 @@ details.acc.sub summary .pl{font-size:24px}
 details.acc.sub .cuerpo{padding:0 12px 12px}
 details.acc.sub ol{margin-top:2px}
 .sa{display:block;width:230px;margin:16px auto 10px}.sa1{display:block;font-weight:800;font-size:34px;line-height:1;letter-spacing:-1px}.sa .s{color:#27c6f6}.sa .p{color:#4f7cff}.sa2{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:3px}.sa2 .ln{display:block;flex:1 1 0;min-width:16px;height:2px;border-radius:2px;background:#19c8f5;opacity:.8}.sa2 em{font-style:italic;font-weight:500;font-size:15px;line-height:1;color:#cfe0ff;letter-spacing:.3px}.sa3{display:block;width:150px;height:10px;margin:5px auto 0}
+details.acc .cuerpo .bar+.bar{margin-top:8px}
+details.acc textarea{width:100%;box-sizing:border-box;margin-top:10px;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.35);color:var(--ink);font:13px/1.4 inherit;font-family:inherit;resize:vertical;min-height:70px}
+details.acc textarea::placeholder{color:#8f8b7c}
+details.acc #cp-file+.bar{margin-top:8px}
 </style>
 <div class="snow" id="snow" aria-hidden="true"></div>
 <main class="card">
@@ -243,7 +247,10 @@ details.acc.sub ol{margin-top:2px}
       <div class="cuerpo">
         <div class="bar"><button type="button" id="cp-save">⬇️ Guardar copia</button><button type="button" id="cp-load">⬆️ Restaurar copia</button></div>
         <input type="file" id="cp-file" accept=".json,application/json" style="display:none">
-        <p>Guarda todas tus anotaciones en un archivo. Si cambiás de celular o se borran los datos, tocá "Restaurar copia" y elegí ese archivo.</p>
+        <div class="bar"><button type="button" id="cp-copy">📋 Copiar texto</button><button type="button" id="cp-share">📤 Compartir texto</button></div>
+        <p>Guarda todas tus anotaciones en un archivo, o copialas como texto para pegarlas en WhatsApp (a vos mismo), Notas u otra app. Si cambiás de celular o se borran los datos, restaurá desde el archivo o pegá el texto abajo.</p>
+        <textarea id="cp-txt" rows="3" placeholder="Para restaurar: pegá acá el texto de la copia" spellcheck="false" autocomplete="off"></textarea>
+        <div class="bar"><button type="button" id="cp-pegar">✅ Restaurar desde texto</button></div>
       </div>
     </details>
   </section>
@@ -591,23 +598,47 @@ var FERIADOS = {
     alert(tr('Copia guardada. Guardá el archivo en un lugar seguro (por ejemplo Drive o WhatsApp a vos mismo).','Cópia salva. Guarde o arquivo em um lugar seguro (por exemplo Drive ou WhatsApp para você mesmo).'));
   };
   $('cp-load').onclick=function(){$('cp-file').value='';$('cp-file').click()};
+  function restaurar(j){
+    if(!j||j.app!=='calsimple'||!j.notas||typeof j.notas!=='object'||Array.isArray(j.notas)){alert(tr('Eso no es una copia válida de este calendario.','Isso não é uma cópia válida deste calendário.'));return}
+    var add=0;
+    Object.keys(j.notas).forEach(function(k){
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(k)||!Array.isArray(j.notas[k]))return;
+      var ex=NOTAS[k]=NOTAS[k]||[],ids={};ex.forEach(function(x){ids[x.id]=1});
+      j.notas[k].forEach(function(x){if(x&&typeof x.t==='string'&&x.t&&!ids[x.id]){ex.push({id:String(x.id||Date.now().toString(36)+Math.random().toString(36).slice(2,6)),t:x.t.slice(0,500)});add++}});
+      if(!ex.length)delete NOTAS[k];
+    });
+    if(!add){alert(tr('No se encontraron anotaciones nuevas en esa copia (ya estaban todas).','Nenhuma anotação nova nessa cópia (já estavam todas).'));return}
+    if(saveN()){renderPanel();render();alert(tr('Restaurado: ','Restaurado: ')+add+' '+tr('anotaciones agregadas.','anotações adicionadas.'))}
+  }
   $('cp-file').onchange=function(){
     var f=this.files&&this.files[0];if(!f)return;var r=new FileReader();
     r.onerror=function(){alert(tr('No se pudo leer el archivo.','Não foi possível ler o arquivo.'))};
-    r.onload=function(){
-      var j;try{j=JSON.parse(r.result)}catch(e){j=null}
-      if(!j||j.app!=='calsimple'||!j.notas||typeof j.notas!=='object'||Array.isArray(j.notas)){alert(tr('Ese archivo no es una copia válida de este calendario.','Esse arquivo não é uma cópia válida deste calendário.'));return}
-      var add=0;
-      Object.keys(j.notas).forEach(function(k){
-        if(!/^\d{4}-\d{2}-\d{2}$/.test(k)||!Array.isArray(j.notas[k]))return;
-        var ex=NOTAS[k]=NOTAS[k]||[],ids={};ex.forEach(function(x){ids[x.id]=1});
-        j.notas[k].forEach(function(x){if(x&&typeof x.t==='string'&&x.t&&!ids[x.id]){ex.push({id:String(x.id||Date.now().toString(36)+Math.random().toString(36).slice(2,6)),t:x.t.slice(0,500)});add++}});
-        if(!ex.length)delete NOTAS[k];
-      });
-      if(!add){alert(tr('No se encontraron anotaciones nuevas en ese archivo (ya estaban todas).','Nenhuma anotação nova nesse arquivo (já estavam todas).'));return}
-      if(saveN()){renderPanel();render();alert(tr('Restaurado: ','Restaurado: ')+add+' '+tr('anotaciones agregadas.','anotações adicionadas.'))}
-    };
+    r.onload=function(){var j;try{j=JSON.parse(r.result)}catch(e){j=null}restaurar(j)};
     r.readAsText(f);
+  };
+  /* ---- copia como texto (para WhatsApp, Notas, etc.) ---- */
+  function textoCopia(){return 'CALENDARIO SIMPLEAPP - COPIA DE ANOTACIONES\n'+JSON.stringify({app:'calsimple',version:1,fecha:new Date().toISOString(),notas:NOTAS})}
+  function copiarPortapapeles(s,ok){
+    function viejo(){var ta=document.createElement('textarea');ta.value=s;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;left:-9999px;top:0;opacity:0';document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,s.length);var r=false;try{r=document.execCommand('copy')}catch(e){}ta.remove();ok(r)}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(s).then(function(){ok(true)},viejo)}else viejo()
+  }
+  $('cp-copy').onclick=function(){
+    if(!nNotas(NOTAS)){alert(tr('Todavía no tenés anotaciones para copiar.','Você ainda não tem anotações para copiar.'));return}
+    copiarPortapapeles(textoCopia(),function(r){alert(r?tr('Texto copiado. Pegalo en WhatsApp (a vos mismo), Notas o donde quieras guardarlo.','Texto copiado. Cole no WhatsApp (para você mesmo), Notas ou onde quiser guardar.'):tr('No se pudo copiar automáticamente. Probá con "Compartir texto" o "Guardar copia".','Não foi possível copiar automaticamente. Tente "Compartilhar texto" ou "Salvar cópia".'))})
+  };
+  $('cp-share').onclick=function(){
+    if(!nNotas(NOTAS)){alert(tr('Todavía no tenés anotaciones para compartir.','Você ainda não tem anotações para compartilhar.'));return}
+    var s=textoCopia();
+    if(navigator.share){navigator.share({text:s}).catch(function(){})}
+    else copiarPortapapeles(s,function(r){alert(r?tr('Tu navegador no permite compartir directo. El texto quedó copiado: pegalo donde quieras.','Seu navegador não permite compartilhar direto. O texto foi copiado: cole onde quiser.'):tr('No se pudo compartir ni copiar.','Não foi possível compartilhar nem copiar.'))})
+  };
+  $('cp-pegar').onclick=function(){
+    var v=($('cp-txt').value||'').trim();
+    if(!v){alert(tr('Primero pegá el texto de la copia en el cuadro.','Primeiro cole o texto da cópia na caixa.'));return}
+    var a=v.indexOf('{'),b=v.lastIndexOf('}'),j=null;
+    if(a>=0&&b>a){try{j=JSON.parse(v.slice(a,b+1))}catch(e){j=null}}
+    if(!j){alert(tr('No pude leer ese texto. Pegalo completo, tal como lo copiaste.','Não consegui ler esse texto. Cole completo, como foi copiado.'));return}
+    restaurar(j);if(!$('cp-txt').dataset.keep)$('cp-txt').value=''
   };
 
   function tieneN(k){return !!(NOTAS[k]&&NOTAS[k].length)}
