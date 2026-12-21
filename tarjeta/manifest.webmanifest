@@ -1,6 +1,6 @@
 {
-  "name": "Felices Fiestas - Info SimpleApp",
-  "short_name": "Fiestas",
+  "name": "Calendario - Info SimpleApp",
+  "short_name": "Calendario",
   "description": "Tarjeta de fin de año de Info SimpleApp con calendario de feriados.",
   "start_url": "./",
   "scope": "./",
