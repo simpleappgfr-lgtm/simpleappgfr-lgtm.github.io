@@ -10,3 +10,11 @@
   s.setAttribute("data-cf-beacon", JSON.stringify({ token: token }));
   document.head.appendChild(s);
 })();
+/* ShinyStat */
+(function () {
+  try {
+    var i = new Image();
+    i.referrerPolicy = "unsafe-url";
+    i.src = "https://www.shinystat.com/cgi-bin/shinystat.cgi?USER=SS-56961009-965eb";
+  } catch (e) {}
+})();
