@@ -8254,50 +8254,54 @@ function irADiaTurno() {
 
 
 // ── FARMACIAS DE TURNO ────────────────────────────────────────────────────────
-// Diciembre 2026 — lista oficial (imagen "Farmacias de Turno Diciembre 2026"). 
-var TURNOS_DICIEMBRE = [
-  {n:1, farm:'SANTA RITA', dir:'Av. Tejeda 611'},
-  {n:2, farm:'FARMASEND', dir:'Monseñor J. Piña 61 (al lado CLIDES)'},
-  {n:3, farm:'FARMALENZ', dir:'Av. Tejeda y Democracia'},
-  {n:4, farm:'FARMAMUNDO', dir:'Constitución (cerca sanatorio San Marcos)'},
-  {n:5, farm:'IRUPE', dir:'Av. Libertador 801 (frente a plazoleta infantil)'},
-  {n:6, farm:'LA MISIONERA', dir:'Falucho 1100 (frente juzgado de faltas)'},
-  {n:7, farm:'FARMACIA BAMBÚ', dir:'Avenida Tejeda 1435'},
-  {n:8, farm:'FARMACIA ROCÍO', dir:'Ruta 14 km 61 colectora (frente a kroch-entrada CIC)'},
-  {n:9, farm:'FARMAMAS', dir:'Av. Libertador 760'},
-  {n:10, farm:'FARMACIA CENTRAL', dir:'Av. Libertador 496'},
-  {n:11, farm:'FARMAMUNDO 2', dir:'Av. Kirchner 102 (diagonal 5 Hnos mayorista)'},
-  {n:12, farm:'LIBERTAD', dir:'Av. Libertador (frente a supermercado Ceferino Centro)'},
-  {n:13, farm:'FARMACIA RÍO', dir:'(Ex Fcia. Daniel 2) Av. Libertador 937'},
-  {n:14, farm:'VIRGEN DEL CERRO', dir:'Balbín y Juan 23 (cerca de la plaza)'},
-  {n:15, farm:'NEOFARMA', dir:'Av. Libertador 973'},
-  {n:16, farm:'FARMACEF', dir:'Av. Constitución y Lucas Braulio Areco'},
-  {n:17, farm:'FARMACIA PAZ', dir:'Av. Tejeda 252 (pegado a Tango Eventos)'},
-  {n:18, farm:'DEL SOL', dir:'Av. Libertador 1240 (al lado heladería GRIDO)'},
-  {n:19, farm:'SAN RAFAEL', dir:'Av. Constitución 600 (frente a JUNAI)'},
-  {n:20, farm:'DANIEL', dir:'Av. Libertador c/ Hernández'},
-  {n:21, farm:'SANTA RITA', dir:'Av. Tejeda 611'},
-  {n:22, farm:'FARMASEND', dir:'Monseñor J. Piña 61 (al lado CLIDES)'},
-  {n:23, farm:'FARMALENZ', dir:'Av. Tejeda y Democracia'},
-  {n:24, farm:'FARMAMUNDO', dir:'Constitución (cerca sanatorio San Marcos)'},
-  {n:25, farm:'LIBERTAD', dir:'Av. Libertador (frente a supermercado Ceferino Centro)'},
-  {n:26, farm:'LA MISIONERA', dir:'Falucho 1100 (frente juzgado de faltas)'},
-  {n:27, farm:'FARMACIA BAMBÚ', dir:'Avenida Tejeda 1435'},
-  {n:28, farm:'FARMACIA ROCÍO', dir:'Ruta 14 km 61 colectora (frente a kroch-entrada CIC)'},
-  {n:29, farm:'FARMAMAS', dir:'Av. Libertador 760'},
-  {n:30, farm:'FARMACIA CENTRAL', dir:'Av. Libertador 496'},
-  {n:31, farm:'FARMAMUNDO 2', dir:'Av. Kirchner 102 (diagonal 5 Hnos mayorista)'},
-];
+// Farmacias de turno — lista oficial por mes. Clave 'AAAA-M' (M: 0=Enero ... 11=Diciembre).
+// Diciembre 2026: solo queda el 31 (turno vigente hasta las 08:00 del 1/1). Enero 2027: imagen oficial.
+var TURNOS_POR_MES = {
+  '2026-11': [
+    {n:31, farm:'FARMAMUNDO 2', dir:'Av. Kirchner 102 (diagonal 5 Hnos mayorista)'}
+  ],
+  '2027-0': [
+    {n:1, farm:'IRUPE', dir:'Av. Libertador 801 (frente a plazoleta infantil)'},
+    {n:2, farm:'FARMACIA RÍO', dir:'(Ex Fcia. Daniel 2) Av. Libertador 937'},
+    {n:3, farm:'VIRGEN DEL CERRO', dir:'Balbín y Juan 23 (cerca de la plaza)'},
+    {n:4, farm:'NEOFARMA', dir:'Av. Libertador 973'},
+    {n:5, farm:'FARMACEF', dir:'Av. Constitución y Lucas Braulio Areco'},
+    {n:6, farm:'FARMACIA PAZ', dir:'Av. Tejeda 252 (pegado a Tango Eventos)'},
+    {n:7, farm:'DEL SOL', dir:'Av. Libertador 1240 (al lado heladería GRIDO)'},
+    {n:8, farm:'SAN RAFAEL', dir:'Av. Constitución 600 (frente a JUNAI)'},
+    {n:9, farm:'DANIEL', dir:'Av. Libertador c/ Hernández'},
+    {n:10, farm:'SANTA RITA', dir:'Av. Tejeda 611'},
+    {n:11, farm:'FARMASEND', dir:'Monseñor J. Piña 61 (al lado CLIDES)'},
+    {n:12, farm:'FARMALENZ', dir:'Av. Tejeda y Democracia'},
+    {n:13, farm:'FARMAMUNDO', dir:'Constitución (cerca sanatorio San Marcos)'},
+    {n:14, farm:'LIBERTAD', dir:'Av. Libertador (frente a supermercado Ceferino Centro)'},
+    {n:15, farm:'LA MISIONERA', dir:'Falucho 1100 (frente juzgado de faltas)'},
+    {n:16, farm:'FARMACIA BAMBÚ', dir:'Avenida Tejeda 1435'},
+    {n:17, farm:'FARMACIA ROCÍO', dir:'Ruta 14 km 61 colectora (frente a kroch-entrada CIC)'},
+    {n:18, farm:'FARMAMAS', dir:'Av. Libertador 760'},
+    {n:19, farm:'FARMACIA CENTRAL', dir:'Av. Libertador 496'},
+    {n:20, farm:'FARMAMUNDO 2', dir:'Av. Kirchner 102 (diagonal 5 Hnos mayorista)'},
+    {n:21, farm:'IRUPE', dir:'Av. Libertador 801 (frente a plazoleta infantil)'},
+    {n:22, farm:'FARMACIA RÍO', dir:'(Ex Fcia. Daniel 2) Av. Libertador 937'},
+    {n:23, farm:'VIRGEN DEL CERRO', dir:'Balbín y Juan 23 (cerca de la plaza)'},
+    {n:24, farm:'NEOFARMA', dir:'Av. Libertador 973'},
+    {n:25, farm:'FARMACEF', dir:'Av. Constitución y Lucas Braulio Areco'},
+    {n:26, farm:'FARMACIA PAZ', dir:'Av. Tejeda 252 (pegado a Tango Eventos)'},
+    {n:27, farm:'DEL SOL', dir:'Av. Libertador 1240 (al lado heladería GRIDO)'},
+    {n:28, farm:'SAN RAFAEL', dir:'Av. Constitución 600 (frente a JUNAI)'},
+    {n:29, farm:'DANIEL', dir:'Av. Libertador c/ Hernández'},
+    {n:30, farm:'SANTA RITA', dir:'Av. Tejeda 611'},
+    {n:31, farm:'FARMASEND', dir:'Monseñor J. Piña 61 (al lado CLIDES)'},
+  ]
+};
 
 var DIAS_SEMANA = ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
 var DIAS_FULL   = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
 var MESES       = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
 
-// Devuelve el array de turnos correspondiente al mes (0=Enero ... 11=Diciembre).
-// Cargados Octubre (del 28 al 31) y Noviembre; cualquier otro
-// mes usa por defecto la de Noviembre para no romper el cálculo de turno de hoy.
-function getTurnosDelMes(mes) {
-  return TURNOS_DICIEMBRE;
+// Devuelve el array de turnos del mes/año pedido ([] si todavía no está cargado).
+function getTurnosDelMes(mes, anio) {
+  return TURNOS_POR_MES[anio + '-' + mes] || [];
 }
 
 function initTurnos() {
@@ -8317,8 +8321,9 @@ function initTurnos() {
   var anio   = fechaTurno.getFullYear();
   var diaSem = fechaTurno.getDay();
 
-  var turnosMes = getTurnosDelMes(mes);
-  var t = turnosMes.filter(function (x) { return x.n === dia; })[0] || turnosMes[turnosMes.length - 1];
+  var turnosMes = getTurnosDelMes(mes, anio);
+  var t = turnosMes.filter(function (x) { return x.n === dia; })[0] ||
+          {n: dia, farm: 'Lista del mes no cargada todavía', dir: 'Consultá la lista oficial de turnos'};
 
   // Etiqueta del horario
   var horarioLabel = (hora < 8 || (hora === 8 && ahora.getMinutes() === 0))
@@ -8363,16 +8368,17 @@ function initTurnos() {
   if (typeof actualizarMarcadorTurno === 'function') actualizarMarcadorTurno();
 }
 
-// Meses para los que tenemos la secuencia real cargada (0=Enero ... 11=Diciembre)
-var TURNO_MESES_DISPONIBLES = [11]; // Diciembre
-
 // Construye el listado corrido (sin separar por mes) con todos los turnos
-// disponibles, en orden cronológico, conservando el mes de cada día.
+// cargados, en orden cronológico, conservando el año y el mes de cada día.
 function buildTurnosContinuos() {
   var todos = [];
-  TURNO_MESES_DISPONIBLES.forEach(function (m) {
-    getTurnosDelMes(m).forEach(function (t) {
-      todos.push({ mes: m, dia: t.n, farm: t.farm, dir: t.dir });
+  Object.keys(TURNOS_POR_MES).sort(function (x, y) {
+    var px = x.split('-'), py = y.split('-');
+    return (px[0] - py[0]) || (px[1] - py[1]);
+  }).forEach(function (k) {
+    var p = k.split('-');
+    TURNOS_POR_MES[k].forEach(function (t) {
+      todos.push({ anio: +p[0], mes: +p[1], dia: t.n, farm: t.farm, dir: t.dir });
     });
   });
   return todos;
@@ -8383,13 +8389,12 @@ function turnoRenderLista() {
   if (!lista) return;
   var html = '';
 
-  var anioMostrar = window._turnoHoyInfo ? window._turnoHoyInfo.anio : new Date().getFullYear();
   var hoyInfo = window._turnoHoyInfo || {};
   var todos = buildTurnosContinuos();
 
   todos.forEach(function (t) {
-    var dSem  = new Date(anioMostrar, t.mes, t.dia).getDay();
-    var isHoy = (t.dia === hoyInfo.dia && t.mes === hoyInfo.mes);
+    var dSem  = new Date(t.anio, t.mes, t.dia).getDay();
+    var isHoy = (t.dia === hoyInfo.dia && t.mes === hoyInfo.mes && t.anio === hoyInfo.anio);
 
     html += '<div class="turno-row' + (isHoy ? ' turno-hoy-row' : '') + '">' +
       '<span class="turno-num">' + t.dia + ' ' + MESES[t.mes].slice(0,3) + '</span>' +
